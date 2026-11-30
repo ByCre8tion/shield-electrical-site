@@ -17,16 +17,16 @@ const path = geoPath(proj);
 const grat = geoGraticule().step([1, 1]).extent([[-121, 29], [-102, 40]])();
 
 const cities: [string, number, number, 'l' | 'r'][] = [
-  ['Scottsdale', 33.4942, -111.9261, 'r'], ['Chandler office', 33.3062, -111.8413, 'r'], ['Gilbert', 33.3528, -111.789, 'r'], ['Mesa', 33.4152, -111.8315, 'r'],
-  ['Tempe', 33.4255, -111.94, 'l'], ['Phoenix', 33.4484, -112.074, 'l'],
-  ['Queen Creek', 33.2487, -111.6343, 'r'], ['San Tan Valley', 33.1911, -111.528, 'l'], ['Ahwatukee', 33.3417, -111.9845, 'l'],
-  ['Sun Lakes', 33.2111, -111.8754, 'l'], ['Apache Junction', 33.4151, -111.5496, 'l'], ['Paradise Valley', 33.5431, -111.9426, 'r'],
-  ['Goodyear', 33.4353, -112.3577, 'r'], ['Peoria', 33.5806, -112.2374, 'l'], ['Glendale', 33.5387, -112.186, 'l'], ['Avondale', 33.4656, -112.3496, 'l'],
+  ['Scottsdale', 33.4942, -111.9261, 'r'], ['Chandler office', 33.3062, -111.8413, 'r'], ['Paradise Valley', 33.5431, -111.9426, 'r'],
+  ['Phoenix', 33.4484, -112.074, 'l'], ['Fountain Hills', 33.6117, -111.7174, 'r'], ['Cave Creek', 33.8333, -111.9507, 'l'],
+  ['Rio Verde', 33.7225, -111.6757, 'r'], ['Anthem', 33.8673, -112.1468, 'l'], ['Tempe', 33.4255, -111.94, 'l'],
+  ['Gilbert', 33.3528, -111.789, 'r'], ['Mesa', 33.4152, -111.8315, 'r'], ['Peoria', 33.5806, -112.2374, 'l'],
+  ['Glendale', 33.5387, -112.186, 'l'], ['Gold Canyon', 33.3714, -111.4368, 'l'], ['Coolidge', 32.9778, -111.5176, 'r'],
 ];
 // Valley inset box
-const box = { w: -112.48, e: -111.42, s: 33.12, n: 33.64 };
+const box = { w: -112.34, e: -111.36, s: 32.92, n: 33.93 };
 const [bx0, by0] = proj([box.w, box.n])!, [bx1, by1] = proj([box.e, box.s])!;
-const VW = 640, VH = 420;
+const VW = 640, VH = 620;
 const vp = geoMercator().fitExtent([[30, 30], [VW - 30, VH - 30]], { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[box.w, box.s], [box.w, box.n], [box.e, box.n], [box.e, box.s], [box.w, box.s]]] } } as any);
 const vgrat = geoGraticule().step([.1, .1]).extent([[box.w, box.s], [box.e + .01, box.n + .01]])();
 const vpath = geoPath(vp);
@@ -65,7 +65,7 @@ const hq = cities[0];
         );
       })}
     </svg>
-    <p class="gm-note">Focused on Scottsdale, with our office in Chandler. Not on the map? We travel for commercial work and larger residential projects.</p>
+    <p class="gm-note">Focused on Scottsdale, with our office in Chandler. Not on the map? We travel more than 100 miles for the right job.</p>
   </figure>
 </div>
 <style is:global>

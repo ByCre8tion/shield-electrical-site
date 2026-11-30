@@ -58,6 +58,16 @@
         "source": "/reviews{,/**}",
         "destination": "/#reviews",
         "type": 301
+      },
+      {
+        "source": "/services/custom-lighting{,/**}",
+        "destination": "/services/lighting/",
+        "type": 301
+      },
+      {
+        "source": "/services/emergency-repairs{,/**}",
+        "destination": "/services/troubleshooting-repairs/",
+        "type": 301
       }
     ],
     "rewrites": [

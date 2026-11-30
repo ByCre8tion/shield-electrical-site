@@ -5,7 +5,7 @@ export function initSteps() {
     const steps = [...form.querySelectorAll('[data-step]')];
     const back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), send = form.querySelector('button[type=submit]');
     const note = form.querySelector('[data-step-note]');
-    const notes = ['Step 1 of 3. About a minute.', 'Step 2 of 3. Plain words are fine.', 'Step 3 of 3. We reply within one business day.'];
+    const notes = ['Step 1 of 3. About a minute.', 'Step 2 of 3. Plain words are fine.', 'Step 3 of 3. Then we call or text you back.'];
     let at = 1;
     const fieldsIn = (s) => [...s.querySelectorAll('input, textarea, select')].filter((f) => f.dataset.msg);
     const valid = (s) => { const bad = fieldsIn(s).filter((f) => !(form._check ? form._check(f) : true)); if (bad.length) { bad[0].focus(); return false; } return true; };

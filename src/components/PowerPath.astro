@@ -3,10 +3,10 @@
    utility feed through the meter and main panel out to the circuits, and the current step grows.
    Progress is written to --p by site.js (powerPath). Fully drawn without scripts or with reduced motion. */
 const steps = [
-  { n: '01', t: 'Service and meter', d: 'Where the utility hands power to you. We coordinate with SRP or APS for new service and upgrades.' },
-  { n: '02', t: 'Main panel', d: 'The heart of the system. 100 to 200 amp upgrades, often with power back the same day.' },
-  { n: '03', t: 'Branch circuits', d: 'New dedicated circuits for AC, kitchens, spas, shops and casitas, sized by load calculation.' },
-  { n: '04', t: 'At the device', d: 'EV chargers, lighting, fans and outlets. Finished clean, tested and inspected.' },
+  { n: '01', t: 'Service and meter', d: 'Where the utility hands power to you. Service upgrades start here when your home needs more capacity.' },
+  { n: '02', t: 'Main panel', d: 'The heart of the system. We check what it carries before recommending a repair or an upgrade.' },
+  { n: '03', t: 'Branch circuits', d: 'Where most trips start. Dedicated circuits stop overloads from appliances, shops and chargers.' },
+  { n: '04', t: 'At the device', d: 'EV chargers, lighting, fans and outlets. Finished clean and tested before we leave.' },
 ];
 const loads = [
   { y: 110, k: 'LIGHTING' }, { y: 240, k: 'EV CHARGER' }, { y: 370, k: 'AC CONDENSER' }, { y: 500, k: 'OUTLETS' },

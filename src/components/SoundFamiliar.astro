@@ -1,0 +1,32 @@
+---
+/* The problems customers describe, in their own words, each with the plain answer. */
+import { problems } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="sec sf" aria-labelledby="sf-h">
+  <div class="wrap sf-grid">
+    <div class="sf-side">
+      <h2 id="sf-h" class="t-h2" data-on>Sound familiar?</h2>
+      <p class="lead" data-on>Most calls start with one of these. Each one has a cause, and finding it is the first thing we do.</p>
+      <a class="btn btn-line" href="/services/troubleshooting-repairs/" data-on>How we troubleshoot <Icon name="arrow-right" size={18} class="ico-go" /></a>
+    </div>
+    <ul class="sf-list">
+      {problems.map((p, i) => (
+        <li data-on style={`--d:${i * 70}ms`}>
+          <p class="sf-q">“{p.q}”</p>
+          <p class="sf-a"><span class="led on" aria-hidden="true"></span>{p.a}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style is:global>
+.sf-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.sf-side{position:sticky;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.sf-list{list-style:none;border-top:1px solid var(--seam)}
+.sf-list li{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--seam)}
+.sf-q{font-size:clamp(1.25rem,2vw,1.625rem);font-weight:400;line-height:1.3;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.sf-a{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:1rem;line-height:1.55}
+.sf-a .led.on{background:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.14),0 0 10px rgba(242,207,74,.5)}
+@media (max-width:900px){.sf-grid{grid-template-columns:minmax(0,1fr)}.sf-side{position:static}}
+</style>

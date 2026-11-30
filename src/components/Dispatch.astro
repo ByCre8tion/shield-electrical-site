@@ -9,7 +9,7 @@ const routes = [
   { k: 'book', t: 'Book a service visit', d: 'Something to fix, add or upgrade' },
   { k: 'price', t: 'Get a price on a project', d: 'Panels, chargers, lighting, build outs' },
   { k: 'ask', t: 'Ask a quick question', d: 'Answers from our electricians' },
-  { k: 'sos', t: 'Sparks, smoke or a hot smell', d: 'What to do right now' },
+  { k: 'sos', t: 'Urgent problem', d: 'Sparks, smoke, a burning smell or no power' },
 ];
 ---
 <div class="dp" id="dp" data-sms-endpoint="" data-ai-endpoint="">
@@ -71,8 +71,8 @@ const routes = [
       <div class="dp-view" data-view="sos" hidden>
         <button type="button" class="dp-back" data-back><Icon name="arrow-left" size={16} /><span>Back</span></button>
         <div class="dp-sos">
-          <p class="dp-sos-t"><span class="led fault" aria-hidden="true"></span>Leave the area and call 911 first</p>
-          <p>If anything is sparking, smoking or smells like burning, do not text. Once everyone is safe, call us and we will walk you through next steps.</p>
+          <p class="dp-sos-t"><span class="led fault" aria-hidden="true"></span>Call for urgent problems</p>
+          <p>If anything is sparking, smoking or smells like burning, leave the area and call 911 first. For any other urgent problem, call us and we will tell you how soon we can come.</p>
           <a class="dp-send dp-call" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call {company.phone}</a>
         </div>
       </div>
@@ -83,7 +83,7 @@ const routes = [
         <p class="dp-sent-t">Request sent</p>
         <p class="dp-sent-d" id="dpSentD">Jason will text you soon.</p>
         <ol class="dp-track">
-          <li class="on">Received</li><li>We text you back</li><li>Written price</li>
+          <li class="on">Received</li><li>We text you back</li><li>A price first</li>
         </ol>
         <button type="button" class="dp-back" data-home>Start over</button>
       </div>

@@ -7,34 +7,52 @@ import FieldGallery from '../components/FieldGallery.astro';
 import Coverage from '../components/Coverage.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import Socials from '../components/Socials.astro';
-import { values } from '../data/site';
+import Promises from '../components/Promises.astro';
+import { values, team } from '../data/site';
 ---
-<Base title="About" description="Shield Electrical is a licensed commercial and residential electrical contractor serving Scottsdale and the Phoenix Valley.">
-  <PageHead title='Built on precision. Backed by power.' lead="A licensed electrical contractor for Scottsdale homes and Valley businesses that need it done right." current="About" />
+<Base title="About" description="Shield Electrical LLC is a licensed Arizona electrical contractor, ROC #366080, founded by Jason Kohlscheen with partners Matthew and Spencer Richards.">
+  <PageHead title='Honest work. Done right.' lead="A licensed Arizona electrical company built on finding the real problem, explaining it clearly and treating every job like it matters." current="About" />
   <TrustBar />
 
   <section class="sec" aria-labelledby="story-h">
     <div class="wrap ab-story">
-      <div class="ab-portrait" data-on><Photo k="jason" ratio="4 / 5" tag="Owner" sizes="(max-width: 900px) 100vw, 40vw" /></div>
+      <div class="ab-portrait" data-on><Photo k="jason" ratio="4 / 5" tag="Founder" sizes="(max-width: 900px) 100vw, 40vw" /></div>
       <div class="ab-copy">
-        <h2 id="story-h" class="t-h2" data-on>An electrician who answers the phone</h2>
-        <p class="ab-body" data-on>[Jason's story: how Shield started, the year, the kind of work that built the company and what he wants every customer to feel when the job is done. To be written with Jason.]</p>
+        <h2 id="story-h" class="t-h2" data-on>Why Jason started Shield</h2>
+        <div class="ab-body" data-on>
+          <p>Jason Kohlscheen moved to Arizona without a job, without knowing anyone and with almost no money. He has since started three businesses and sold one.</p>
+          <p>He built Shield Electrical around one belief: electrical service should solve the customer’s problem, not find ways to sell more work. Too many people have dealt with contractors who do not call back, show up late or push upgrades without explaining why.</p>
+          <p>So Shield works the other way. We find the actual cause, explain what is happening and give you options when there are options. A small service call gets the same care as a large project, because every customer and every job matters.</p>
+        </div>
         <dl class="ab-spec" data-on>
-          <div><dt class="label">Focus</dt><dd>Scottsdale and Paradise Valley</dd></div>
+          <div><dt class="label">License</dt><dd>ROC #366080</dd></div>
           <div><dt class="label">Office</dt><dd>Chandler, Arizona</dd></div>
-          <div><dt class="label">Work</dt><dd>Commercial and residential</dd></div>
+          <div><dt class="label">Experience</dt><dd>11 years combined</dd></div>
         </dl>
-        <figure class="sig" data-on><img src="/brand/jason.webp" alt="" width="52" height="52" /><figcaption><b>Jason</b><span>Owner, Shield Electrical</span></figcaption></figure>
+        <figure class="sig" data-on><img src="/brand/jason.webp" alt="" width="52" height="52" /><figcaption><b>Jason Kohlscheen</b><span>Founder and President</span></figcaption></figure>
         <div data-on><Socials /></div>
       </div>
     </div>
   </section>
 
+  <section class="sec tight" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="head"><h2 id="team-h" class="t-h2" data-on>The owners</h2><p class="lead" data-on>The people behind every Shield job, and the ones you will talk to when you call.</p></div>
+      <ul class="ab-team">
+        {team.map((m) => (
+          <li data-on><Photo k={m.slot} ratio="4 / 5" tag={m.role} sizes="(max-width: 700px) 100vw, 33vw" /><p class="ab-name">{m.name}</p><p class="ab-role">{m.role}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Promises />
+
   <FieldGallery title="The team, on the job" />
 
   <section class="sec gridbg" aria-labelledby="val-h">
     <div class="wrap ab-vals">
-      <div class="ab-vals-h"><h2 id="val-h" class="t-h2" data-on>What you can count on</h2></div>
+      <div class="ab-vals-h"><h2 id="val-h" class="t-h2" data-on>What we stand for</h2></div>
       <ol class="ab-list">
         {values.map((v, i) => (
           <li data-on><span class="val">0{i + 1}</span><h3 class="t-h3">{v.t}</h3><p>{v.d}</p></li>
@@ -45,12 +63,18 @@ import { values } from '../data/site';
 
   <Coverage />
 
-  <CtaPanel title='Work with a crew that shows up.' text="Tell us what you need. A written price comes before any work starts." />
+  <CtaPanel title='Work with a team that shows up.' text="Tell us what is going on. We find the cause and give you a price before any work starts." />
 </Base>
 <style is:global>
 .ab-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
 .ab-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.ab-body{font-size:1.125rem;color:var(--ink-2);max-width:56ch}
+.ab-body{display:flex;flex-direction:column;gap:14px;font-size:1.0625rem;line-height:1.65;color:var(--ink-2);max-width:58ch}
+.ab-team{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ab-team li{display:flex;flex-direction:column;gap:6px}
+.ab-team .photo{margin-bottom:10px}
+.ab-name{font-size:1.1875rem;font-weight:500;color:var(--ink)}
+.ab-role{font-size:.9375rem;color:var(--ink-3)}
+@media (max-width:700px){.ab-team{grid-template-columns:minmax(0,1fr)}}
 .ab-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;align-self:stretch;border-top:1px solid var(--seam);border-bottom:1px solid var(--seam)}
 .ab-spec div{padding:16px 16px 16px 0}
 .ab-spec div+div{padding-left:16px;border-left:1px solid var(--seam)}

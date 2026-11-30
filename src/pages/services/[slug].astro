@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Photo from '../../components/Photo.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import QA from '../../components/QA.astro';
+import PanelCheck from '../../components/PanelCheck.astro';
 import Icon from '../../components/Icon.astro';
 import { services, company, type Service } from '../../data/site';
 export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
@@ -12,17 +13,10 @@ const i = services.findIndex((x) => x.slug === s.slug);
 const next = services[(i + 1) % services.length];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base title={s.title} description={`${s.short} Shield Electrical, licensed electricians serving Scottsdale and the Phoenix Valley.`}>
+<Base title={s.title} description={`${s.short} Shield Electrical, licensed Arizona electricians serving Scottsdale and the Valley.`}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <PageHead title={s.title} lead={s.lead} crumbs={[{ label: 'Services', href: '/services/' }]} current={s.title} word={s.n}>
-    {s.emergency ? (
-      <div class="panel em-alert" data-on>
-        <span class="led fault" aria-hidden="true"></span>
-        <p><b>Smoke, fire or sparking?</b> Leave the building and call 911 first. Then call us at <a class="val link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
-      </div>
-    ) : (
-      <div class="btn-row" data-on><a class="btn btn-gold" href="#book">Book service <Icon name="arrow-right" size={18} class="ico-go" /></a><a class="btn btn-line" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call <span class="val">{company.phone}</span></a></div>
-    )}
+    <div class="btn-row" data-on><a class="btn btn-gold" href="#book">Book a service call <Icon name="arrow-right" size={18} class="ico-go" /></a><a class="btn btn-line" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call <span class="val">{company.phone}</span></a></div>
   </PageHead>
 
   <section class="sec tight" aria-labelledby="inc-h">
@@ -42,6 +36,15 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
+  {s.slug === 'panel-upgrades' && (
+    <section class="sec tight" aria-labelledby="pc-h">
+      <div class="wrap">
+        <div class="head"><h2 id="pc-h" class="t-h2" data-on>Is your panel ready for more?</h2><p class="lead" data-on>Three questions for a quick read on whether your panel can take a charger, spa or new appliance. We confirm it in person before recommending anything.</p></div>
+        <div data-on><PanelCheck /></div>
+      </div>
+    </section>
+  )}
+
   <section class="sec tight" aria-labelledby="sfaq-h">
     <div class="wrap split-7-5">
       <QA items={s.faq} />
@@ -54,7 +57,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <QuoteForm preset={s.slug} />
       <div class="book-side">
         <h2 id="sq-h" class="t-h2">Book {/^[A-Z][a-z]/.test(s.title) ? s.title.charAt(0).toLowerCase() + s.title.slice(1) : s.title}</h2>
-        <p class="lead">We reply within one business day.</p>
+        <p class="lead">Tell us what is going on. We will call or text you back to talk it through.</p>
         <a class="panel next-svc" href={`/services/${next.slug}/`}><span class="small">Next service</span><span class="t-h3">{next.title}</span><Icon name="arrow-right" size={20} /></a>
       </div>
     </div>

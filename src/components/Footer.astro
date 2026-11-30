@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="foot-cols">
       <div class="foot-brand">
         <img src="/brand/shield-logo.svg" alt="Shield Electrical" width="190" height="43" />
-        <p>Licensed commercial and residential electrical contractor. Written price before any work starts.</p>
+        <p>Licensed residential and commercial electrical contractor. We find the real cause and quote every job before work starts.</p>
         <Socials />
       </div>
       <nav aria-label="Services" class="foot-col"><h2 class="label">Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul></nav>
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
       <div class="foot-trust"><BbbSeal /><span class="val">{company.roc}</span></div>
     </div>
   </div>
-  <div class="wrap foot-base"><span class="label">© {year} {company.legal}</span><span class="label">Bonded and insured in Arizona</span></div>
+  <div class="wrap foot-base"><span class="label">© {year} {company.legal}</span><span class="label">ROC #366080</span></div>
 </footer>
 <style is:global>
 .foot{position:relative;padding-top:clamp(48px,8vw,120px);border-top:1px solid var(--seam);overflow:hidden}

@@ -1,7 +1,7 @@
 ---
 /* Panel schedule: the printed directory inside every breaker door. Each circuit is a service. */
 import { services } from '../data/site';
-const slots = [...services.map((s) => ({ s })), { s: null }, { s: null }];
+const slots = services.map((s) => ({ s }));
 ---
 <nav class="sched" aria-label="Services">
       <div class="sched-head">

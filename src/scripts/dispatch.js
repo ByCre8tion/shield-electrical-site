@@ -81,7 +81,7 @@ export function initDispatch() {
       const ep = root.dataset.smsEndpoint, data = { topic: TOPIC[topic], message: msg.value.trim(), name: name.value.trim(), phone: digits, page: location.pathname };
       if (ep) { const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error('send'); }
       else await new Promise((r) => setTimeout(r, 700)); /* Not connected yet */
-      $('#dpSentD').textContent = `Jason will text you at ${fmtPhone(digits)} within one business day. If it is urgent, call ${company.phone}.`;
+      $('#dpSentD').textContent = `Jason will text you at ${fmtPhone(digits)} to talk it through. If it is urgent, call ${company.phone}.`;
       form.reset(); show('sent');
     } catch { err.textContent = `That did not send. Please call ${company.phone}.`; }
     btn.disabled = false; lab.textContent = 'Send text';

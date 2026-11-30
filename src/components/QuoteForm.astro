@@ -7,7 +7,7 @@ import { services, company } from '../data/site';
 import Icon from './Icon.astro';
 interface Props { preset?: string; compact?: boolean }
 const { preset = '', compact = false } = Astro.props;
-const icon: Record<string, string> = { commercial: 'buildings', residential: 'house-line', 'panel-upgrades': 'gauge', 'ev-charging': 'plug-charging', 'custom-lighting': 'lightbulb-filament', 'emergency-repairs': 'warning' };
+const icon: Record<string, string> = { 'troubleshooting-repairs': 'wrench', residential: 'house-line', commercial: 'buildings', 'panel-upgrades': 'gauge', 'ev-charging': 'plug-charging', 'circuits-outlets': 'plugs-connected', lighting: 'lightbulb-filament', 'construction-remodels': 'briefcase' };
 const opts = [...services.map((s) => ({ v: s.title, slug: s.slug, i: icon[s.slug] || 'lightning', em: !!s.emergency })), { v: 'Not sure yet', slug: '', i: 'question', em: false }];
 const steps = ['The job', 'Details', 'Your info'];
 ---
@@ -57,6 +57,6 @@ const steps = ['The job', 'Details', 'Your info'];
   <div class="qf-done" data-done hidden tabindex="-1">
     <span class="qf-tick" aria-hidden="true"><Icon name="check" size={22} /></span>
     <h3 class="t-h3">Request received</h3>
-    <p>We will call or text you within one business day. If it is urgent, call <a class="tel link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
+    <p>Jason will call or text you to talk it through and set a time. If it is urgent, call <a class="tel link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
   </div>
 </div>

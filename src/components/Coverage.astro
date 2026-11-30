@@ -4,12 +4,12 @@
 import { areas, services, company } from '../data/site';
 import Icon from './Icon.astro';
 const R = 200, C = 2 * Math.PI * R, seg = C / services.length, gap = 14;
-const tones = ['#F2CF4A', '#D9B944', '#B39B45', '#8A8A8A', '#686868', '#4A4A4A'];
+const tones = ['#F2CF4A', '#E2C247', '#CDB045', '#B39B45', '#8A8A8A', '#737373', '#5E5E5E', '#4A4A4A'];
 const facts = [
-  { k: 'Reply', v: '1 day', d: 'Every request answered within one business day.' },
-  { k: 'Price', v: 'Written', d: 'Before any work starts. No surprise invoice.' },
-  { k: 'Permits', v: 'Pulled', d: 'Inspected and signed off by the city.' },
-  { k: 'License', v: 'ROC', d: `${company.roc}. Bonded and insured in Arizona.` },
+  { k: 'Price', v: 'Quoted', d: 'Every job priced before any repair starts.' },
+  { k: 'Cause', v: 'Found first', d: 'We troubleshoot before we replace parts.' },
+  { k: 'Experience', v: `${company.experience} years`, d: 'Combined, across homes and businesses.' },
+  { k: 'License', v: 'ROC', d: `${company.roc}. Licensed in Arizona.` },
 ];
 ---
 <section class="sec cov gridbg" aria-labelledby="cov-h">
@@ -22,10 +22,10 @@ const facts = [
           <circle cx="260" cy="260" r="236" class="cov-thin" />
           <circle cx="260" cy="260" r="168" class="cov-thin" />
           {services.map((s, i) => (
-            <circle cx="260" cy="260" r={R} class="cov-seg" stroke={tones[i]} style={`--len:${seg - gap};--d:${i * 90}ms;stroke-dasharray:${seg - gap} ${C};transform:rotate(${i * 60 - 90}deg)`}><title>{s.title}</title></circle>
+            <circle cx="260" cy="260" r={R} class="cov-seg" stroke={tones[i]} style={`--len:${seg - gap};--d:${i * 90}ms;stroke-dasharray:${seg - gap} ${C};transform:rotate(${i * (360 / services.length) - 90}deg)`}><title>{s.title}</title></circle>
           ))}
         </svg>
-        <div class="cov-mid"><span class="cov-n">{areas.length}</span><span class="cov-l">cities across the Valley</span><span class="hud">Six services, one crew</span></div>
+        <div class="cov-mid"><span class="cov-n">{areas.length}</span><span class="cov-l">cities we serve</span><span class="hud">Eight services, one team</span></div>
       </div>
       {facts.slice(2).map((f) => <div class="cov-card panel"><span class="label">{f.k}</span><b>{f.v}</b><p>{f.d}</p></div>)}
     </div>
