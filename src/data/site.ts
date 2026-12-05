@@ -14,6 +14,7 @@ export const company = {
   hours: 'Mon to Fri, 7am to 5pm', /* TODO confirm hours with Jason */
   open: { days: [1, 2, 3, 4, 5], from: 7, to: 17 }, /* Arizona time, no daylight saving */
   experience: 11, /* combined years, from onboarding */
+  customers: 'Hundreds of satisfied customers', /* Jason's Instagram bio stat, approved by Ben 2026-12-05 */
   site: 'https://shieldelectrical.com',
   instagram: 'https://www.instagram.com/shieldele/',
 };
@@ -26,6 +27,7 @@ export const team = [
 ];
 
 export const nav = [
+  { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'About', href: '/about/' },
@@ -45,6 +47,9 @@ export const media: Record<string, { src: string; alt: string; need?: string }> 
   lighting: { src: '', need: 'Landscape lighting at dusk', alt: 'A desert modern home with landscape lighting at dusk' },
   crew: { src: '', need: 'Crew on a job', alt: 'Electricians pulling wire through a commercial ceiling' },
   before1: { src: '', need: 'Old panel, before', alt: 'An old 100 amp panel before the upgrade' },
+  'panel-work': { src: '', need: 'Panel upgrade in progress', alt: 'An electrician installing breakers in a new 200 amp panel' },
+  'ba-before': { src: '', need: 'Old panel, before', alt: 'An old rusted 100 amp panel with tangled wiring before the upgrade' },
+  'ba-after': { src: '', need: 'New panel, after', alt: 'A new 200 amp panel with labeled breakers and neat wiring after the upgrade' },
   after1: { src: '', need: 'New panel, after', alt: 'A new 200 amp panel after the upgrade' },
   project1: { src: '', need: 'Office tenant improvement', alt: 'Office tenant improvement lighting and power' },
   project2: { src: '', need: '200 amp service upgrade', alt: 'A 200 amp service upgrade' },
@@ -60,9 +65,10 @@ export const media: Record<string, { src: string; alt: string; need?: string }> 
   jason: { src: '', need: 'Portrait of Jason', alt: 'Jason Kohlscheen, founder of Shield Electrical' },
   matthew: { src: '', need: 'Portrait of Matthew', alt: 'Matthew Richards, partner at Shield Electrical' },
   spencer: { src: '', need: 'Portrait of Spencer', alt: 'Spencer Richards, partner at Shield Electrical' },
-  troubleshooting: { src: '', need: 'Testing a circuit', alt: 'An electrician testing a breaker with a multimeter' },
+  troubleshooting: { src: '', need: 'Testing a circuit', alt: 'An electrician in safety glasses testing a wall outlet with a multimeter' },
   circuits: { src: '', need: 'New outlet or circuit', alt: 'A new dedicated outlet installed for an appliance' },
   construction: { src: '', need: 'Rough in wiring', alt: 'Rough in wiring in the open framing of a new build' },
+  'commercial-buildout': { src: '', need: 'Commercial build out', alt: 'An electrician on a step ladder fastening conduit to a strut rack in an office build out with bare metal stud walls' },
 };
 
 export type Service = {
@@ -74,29 +80,29 @@ export const services: Service[] = [
   {
     slug: 'troubleshooting-repairs', n: '01', title: 'Troubleshooting and repairs', img: 'troubleshooting',
     short: 'Tripping breakers, dead outlets, flickering lights and power loss. We find the cause before we replace anything.',
-    lead: 'A breaker that keeps tripping is a warning, not the problem. We test the circuit, find what is actually causing it, explain it in plain words and give you a price before we fix it.',
+    lead: 'A breaker that keeps tripping is a warning, not the problem. We test the circuit, find the cause and price the fix before we start.',
     includes: ['Breakers that keep tripping', 'Outlets and switches that stopped working', 'Flickering or dimming lights', 'Partial or full power loss', 'Warm switches and buzzing outlets', 'Faulty wiring and loose connections'],
     specs: [['First step', 'Find the cause before replacing parts'], ['Pricing', 'Quoted before any repair starts'], ['Testing', 'Fluke meters and circuit tracers'], ['When you are done', 'Tested, explained and cleaned up']],
     faq: [
-      { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that trips again and again is warning you about something: an overloaded circuit, faulty wiring, a damaged appliance or another problem. A bigger breaker without checking the circuit can create a fire hazard.' },
-      { q: 'Can you find the problem and give me a price before doing the work?', a: 'Yes. That is how every job works. We troubleshoot, show you what we found and give you a price. Nothing else happens until you say yes.' },
+      { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that keeps tripping is warning you about something, like an overloaded circuit, faulty wiring or a damaged appliance. A bigger breaker without checking the circuit can create a fire hazard.' },
+      { q: 'Can you find the problem and give me a price before doing the work?', a: 'Yes, every time. We troubleshoot, show you what we found and give you a price. Nothing happens until you say yes.' },
     ],
   },
   {
     slug: 'residential', n: '02', title: 'Residential electrical', img: 'residential',
     short: 'Repairs, outlets, switches, lighting and upgrades for older homes, new homes, condos and rentals.',
-    lead: 'Small jobs get the same care as big ones. Whether it is one outlet or a list of fixes, we show up when we say we will, protect your home and leave the work area clean.',
+    lead: 'One outlet or a list of fixes, small jobs get the same care as big ones. We show up when we say we will and leave the work area clean.',
     includes: ['Repairs and troubleshooting', 'Outlets and switches', 'Ceiling fans and fixtures', 'Smart switches and dimmers', 'Smoke and CO detectors', 'Home electrical upgrades'],
     specs: [['Pricing', 'Quoted before work starts'], ['Homes', 'Older, newer, condos and rentals'], ['Respect', 'Your home protected, work area cleaned'], ['After', 'We walk you through what we did']],
     faq: [
       { q: 'If an outlet still works, is it safe?', a: 'Not always. Outlets can have loose connections or damaged wiring and still work. Warm covers, buzzing or scorch marks mean it needs a look.' },
-      { q: 'Is a small job worth a call?', a: 'Yes. Small problems are easier and cheaper to fix before they grow, and every job gets the same attention.' },
+      { q: 'Is a small job worth a call?', a: 'Yes. Small problems are easier and cheaper to fix before they grow.' },
     ],
   },
   {
     slug: 'commercial', n: '03', title: 'Commercial electrical', img: 'commercial',
     short: 'Installations, repairs, tenant improvements, maintenance and build outs for shops and offices.',
-    lead: 'Your business needs power it can count on. We troubleshoot, repair and build out commercial spaces, and we plan the work around how you operate.',
+    lead: 'We troubleshoot, repair and build out commercial spaces, and plan the work around how you operate.',
     includes: ['Tenant improvements', 'Commercial build outs', 'Repairs and troubleshooting', 'Lighting and LED upgrades', 'Dedicated equipment circuits', 'Ongoing maintenance'],
     specs: [['Spaces', 'Offices, shops and retail'], ['Pricing', 'Every job quoted'], ['Planning', 'Work scheduled around your business'], ['Materials', 'Square D, Siemens, Eaton and Leviton']],
     faq: [
@@ -105,9 +111,9 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'panel-upgrades', n: '04', title: 'Panel upgrades', img: 'panel',
+    slug: 'panel-upgrades', n: '04', title: 'Panel upgrades', img: 'panel-work',
     short: 'Panel replacements, service upgrades and breaker replacements when your home needs more capacity.',
-    lead: 'Not every tripping breaker means you need a new panel. We check what your panel carries first, then tell you honestly whether you need an upgrade, a repair or nothing at all.',
+    lead: 'Not every tripping breaker means a new panel. We check what your panel carries, then tell you honestly if you need an upgrade, a repair or nothing at all.',
     includes: ['Panel replacements', 'Service upgrades', 'Breaker replacements', 'More capacity for new appliances', 'Whole home surge protection', 'Generator connections and transfer switches'],
     specs: [['First step', 'Check the load before recommending anything'], ['Pricing', 'Quoted before work starts'], ['Equipment', 'Square D, Siemens and Eaton'], ['When you are done', 'Tested and walked through']],
     faq: [
@@ -118,12 +124,12 @@ export const services: Service[] = [
   {
     slug: 'ev-charging', n: '05', title: 'EV charger installation', img: 'ev',
     short: 'Home and commercial EV chargers, with a check of your panel before we install.',
-    lead: 'Charge where you park. We check whether your panel can carry a charger first, then install it on its own circuit and test it with your car.',
+    lead: 'We check that your panel can carry a charger, then install it on its own circuit and test it with your car.',
     includes: ['Home Level 2 chargers', 'Commercial charging stations', 'Dedicated charger circuits', 'Panel capacity checks', 'Panel upgrades when needed', 'Charger outlets'],
     specs: [['First step', 'Check your panel capacity'], ['Homes and businesses', 'Residential and commercial'], ['Pricing', 'Quoted before work starts'], ['When you are done', 'Tested before we leave']],
     faq: [
       { q: 'Will my panel handle a charger?', a: 'Often it will. We check your panel first, and if it cannot carry a charger we explain your options before quoting anything.' },
-      { q: 'Do you install commercial chargers?', a: 'Yes. We install charging stations for businesses as well as homes.' },
+      { q: 'Do you install commercial chargers?', a: 'Yes, for businesses as well as homes.' },
     ],
   },
   {
@@ -139,11 +145,11 @@ export const services: Service[] = [
   {
     slug: 'lighting', n: '07', title: 'Lighting installation', img: 'lighting',
     short: 'Interior, exterior, recessed, LED and security lighting.',
-    lead: 'Better light inside and around your home or business. We install recessed and LED lighting, exterior and security lights, and the switches and sensors that control them.',
+    lead: 'Recessed, LED, exterior and security lighting for homes and businesses, plus the switches and sensors that control it.',
     includes: ['Recessed lighting', 'LED upgrades', 'Interior fixtures', 'Exterior and security lighting', 'Motion sensor lighting', 'Smart switches and dimmers'],
     specs: [['Inside and out', 'Interior and exterior'], ['Controls', 'Dimmers, smart switches and motion sensors'], ['Brands', 'Lutron and Leviton'], ['Pricing', 'Quoted before work starts']],
     faq: [
-      { q: 'Are flickering lights a big deal?', a: 'Sometimes it is a loose bulb or a bad dimmer. Flickering that keeps happening or affects several rooms can mean a loose connection or circuit problem, and it should be checked.' },
+      { q: 'Are flickering lights a big deal?', a: 'Sometimes it is a loose bulb or a bad dimmer. If it keeps happening or affects several rooms, it can mean a loose connection or circuit problem and should be checked.' },
       { q: 'Do you install smart switches?', a: 'Yes, including Lutron and Leviton, set up and tested before we leave.' },
     ],
   },
@@ -164,53 +170,63 @@ export const addons = ['Surge protection', 'Whole home surge protectors', 'Smart
 
 /* How a service call works, from the onboarding journey */
 export const steps = [
-  { t: 'You reach out', d: 'Call, text or send the form and tell us what is going on. A photo helps.' },
-  { t: 'We ask the right questions', d: 'We learn about the problem, explain how the service call works and set a time that fits your schedule.' },
-  { t: 'We find the cause', d: 'We show up at the scheduled time, troubleshoot, explain what we found and give you a price before any repair.' },
-  { t: 'We fix it right', d: 'Once you approve, we do the work, test it, clean up and walk you through what we did.' },
-  { t: 'We follow up', d: 'We check that everything is still working and stay your electrician for whatever comes next.' },
+  { t: 'You reach out', d: 'Call, text or send the form. A photo helps.' },
+  { t: 'We ask the right questions', d: 'We learn about the problem and set a time that fits your schedule.' },
+  { t: 'We find the cause', d: 'We troubleshoot, explain what we found and give you a price before any repair.' },
+  { t: 'We fix it right', d: 'Once you approve, we fix it, test it, clean up and walk you through it.' },
+  { t: 'We follow up', d: 'We check that everything is still working.' },
 ];
 
-/* What customers say, in their own words (from onboarding). Used for "Sound familiar?" */
+/* What customers say, in their own words (from onboarding). "Sound familiar?" shows the first 6 */
 export const problems = [
   { q: 'My breaker keeps tripping and I cannot figure out why.', a: 'It is a warning. We find out what it is warning you about.' },
   { q: 'My lights keep flickering.', a: 'Sometimes it is simple. When it keeps happening, it needs a look.' },
+  { q: 'The lights dim every time the AC kicks on.', a: 'A small dip can be normal. A big or growing one is worth checking.' },
   { q: 'An outlet stopped working, or it feels warm.', a: 'Working is not the same as safe. We check the connection behind it.' },
+  { q: 'The bathroom outlet keeps shutting off.', a: 'That outlet is reacting to something. We find out what.' },
+  { q: 'Half the house lost power, but nothing looks tripped.', a: 'Partial power loss has a cause we can trace. We start at the panel.' },
+  { q: 'I want an EV charger. Can my panel handle it?', a: 'We check your panel first, so you know before you buy.' },
+  { q: 'The house is older and I am not sure the wiring is safe.', a: 'We look at what you have and tell you plainly what needs work.' },
   { q: 'I do not want a small problem turning into something bigger.', a: 'Neither do we. Small jobs get the same care as big ones.' },
 ];
 
-/* What we will not do: the gap competitors leave, in Jason's words */
+/* How every job goes: four standards, said as what you get */
 export const promises = [
-  { t: 'No selling work you do not need', d: 'We look for the actual cause and recommend only the work that fixes it.' },
-  { t: 'No surprise charges', d: 'You hear what we found and what it costs before any repair starts.' },
-  { t: 'No treating small jobs as small', d: 'One outlet gets the same care as a full panel.' },
-  { t: 'No mess left behind', d: 'We protect your home and clean the work area before we go.' },
+  { t: 'Only the work that fixes it', d: 'We find the cause and recommend what solves it. Nothing extra.' },
+  { t: 'The price before we start', d: 'You see the number before any repair begins, so there are no surprises.' },
+  { t: 'Small jobs get full care', d: 'One outlet gets the same attention as a full panel.' },
+  { t: 'Your home left clean', d: 'We protect your space while we work and clean up before we go.' },
 ];
 
 export const areas = ['Scottsdale', 'Paradise Valley', 'Phoenix', 'Fountain Hills', 'Cave Creek', 'Rio Verde', 'Anthem', 'Tempe', 'Chandler', 'Gilbert', 'Mesa', 'Peoria', 'Glendale', 'Gold Canyon', 'Coolidge'];
 
 export const values = [
-  { t: 'Integrity', d: 'Honest answers, accurate information and only the work you actually need.' },
-  { t: 'Transparency', d: 'The problem, the fix and the price, explained before we move forward.' },
-  { t: 'Quality workmanship', d: 'Every repair and install done right, no matter how big or small.' },
-  { t: 'Reliability', d: 'We show up when we say we will, keep you informed and follow through.' },
+  { t: 'Integrity', d: 'Honest answers and only the work you need.' },
+  { t: 'Transparency', d: 'The problem, the options and the price, before we start.' },
+  { t: 'Safety first', d: 'Your family, property and business come before speed.' },
+  { t: 'Quality workmanship', d: 'Every job done right, big or small.' },
+  { t: 'Reliability', d: 'We show up when we say we will and follow through.' },
+  { t: 'Respect for your property', d: 'We treat your space with care and leave it clean.' },
+  { t: 'Accountability', d: 'We own the work we do and the calls we make.' },
+  { t: 'Always learning', d: 'We stay current on codes, tools and technology.' },
 ];
 
 export const faqGroups = [
   { g: 'Pricing and booking', items: [
-    { q: 'How much do you charge to come out and look at a problem?', a: 'Every job is quoted. When you call or text, we ask about the problem and explain how the service call works and what to expect before we schedule. We never quote a repair before we know what is causing it.' },
-    { q: 'How soon can you get someone out?', a: 'It depends on the day and the problem. Call or text and we will give you the earliest time we can come. For urgent problems, call and we will tell you how soon we can be there.' },
-    { q: 'Can you find the problem and give me a price before doing the work?', a: 'Yes. That is how every job works. We troubleshoot, explain what we found and give you a price. Nothing else happens until you approve it.' },
-    { q: 'Will you try to sell me work I do not need?', a: 'No. We look for the actual cause and recommend only the work that fixes it. When there is more than one way to fix it, we explain your options.' },
+    { q: 'How much do you charge to come out and look at a problem?', a: 'Every job is quoted. When you call or text, we ask about the problem and explain how the service call works before we schedule. We never quote a repair before we know the cause.' },
+    { q: 'How soon can you get someone out?', a: 'It depends on the day and the problem. Call or text and we will give you the earliest time we can come.' },
+    { q: 'Can you find the problem and give me a price before doing the work?', a: 'Yes, every time. We troubleshoot, explain what we found and give you a price. Nothing happens until you approve it.' },
+    { q: 'Will you try to sell me work I do not need?', a: 'No. We recommend only the work that fixes the cause, and explain your options when there is more than one.' },
   ]},
   { g: 'Licensing and safety', items: [
-    { q: 'Are you licensed?', a: `Yes. Shield Electrical LLC is a licensed Arizona electrical contractor, ROC #366080. You can look up any contractor on the Arizona Registrar of Contractors website.` },
-    { q: 'Should I try to fix it myself?', a: 'Resetting a breaker once is fine. Anything inside the panel or near live wiring should be handled by a licensed electrician. A fix that looks simple in a video can create a fire hazard when it misses the real cause.' },
+    { q: 'Are you licensed?', a: `Yes. Shield Electrical LLC is a licensed Arizona electrical contractor, ROC #366080. You can check it on the Arizona Registrar of Contractors website.` },
+    { q: 'Should I try to fix it myself?', a: 'Resetting a breaker once is fine. Anything inside the panel or near live wiring needs a licensed electrician. A fix that misses the real cause can create a fire hazard.' },
   ]},
   { g: 'Common myths', items: [
-    { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that trips again and again may be warning you about an overloaded circuit, faulty wiring or a damaged appliance. Installing a bigger breaker without checking the circuit can create a serious fire hazard.' },
+    { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that keeps tripping may be warning you about an overloaded circuit, faulty wiring or a damaged appliance. A bigger breaker without checking the circuit can create a serious fire hazard.' },
     { q: 'If the outlet still works, is it safe?', a: 'Not always. Outlets can have loose connections or damaged wiring and still work.' },
-    { q: 'Are flickering lights a big deal?', a: 'Occasional flickering can have a simple cause. Flickering that keeps happening or spreads across rooms may mean a loose connection or circuit problem that needs attention.' },
+    { q: 'Are flickering lights a big deal?', a: 'Occasional flickering can have a simple cause. If it keeps happening or spreads across rooms, it may mean a loose connection or circuit problem.' },
+    { q: 'Which warning signs should I not ignore?', a: 'Flickering lights, buzzing outlets, warm switches and breakers that keep tripping. Each can have a simple cause, but get it checked before it gets worse.' },
     { q: 'Is the cheapest electrician the best deal?', a: 'Price matters, but a repair that misses the cause costs more when the problem comes back. Ask how they will find the cause, and get the price before the work starts.' },
   ]},
 ];
@@ -222,15 +238,14 @@ export const roles = [
 ];
 /* Jason to confirm roles, pay ranges and benefits */
 
-export const perks = ['Work you can be proud of', 'Customers treated with respect', 'A small team where every job matters', 'Residential and commercial experience'];
 
 export const projects = [
-  { slug: 'p1', title: 'Troubleshooting and repairs', city: '', scope: 'Repairs', img: 'project1', spec: '' },
-  { slug: 'p2', title: 'Panel upgrade', city: '', scope: 'Panels', img: 'project2', spec: '' },
-  { slug: 'p3', title: 'Lighting installation', city: '', scope: 'Lighting', img: 'project3', spec: '' },
-  { slug: 'p4', title: 'EV charger installation', city: '', scope: 'EV charging', img: 'project4', spec: '' },
-  { slug: 'p5', title: 'Commercial build out', city: '', scope: 'Commercial', img: 'project5', spec: '' },
-  { slug: 'p6', title: 'New construction', city: '', scope: 'Construction', img: 'project6', spec: '' },
+  { slug: 'p1', title: 'Troubleshooting and repairs', city: '', scope: 'Repairs', img: 'troubleshooting', spec: '' },
+  { slug: 'p2', title: 'Panel upgrade', city: '', scope: 'Panels', img: 'ba-after', spec: '' },
+  { slug: 'p3', title: 'Lighting installation', city: '', scope: 'Lighting', img: 'lighting', spec: '' },
+  { slug: 'p4', title: 'EV charger installation', city: '', scope: 'EV charging', img: 'ev', spec: '' },
+  { slug: 'p5', title: 'Commercial build out', city: '', scope: 'Commercial', img: 'commercial-buildout', spec: '' },
+  { slug: 'p6', title: 'New construction', city: '', scope: 'Construction', img: 'construction', spec: '' },
 ];
 /* Real Shield jobs only. Titles describe the slot; add city and detail once Jason sends the job. */
 

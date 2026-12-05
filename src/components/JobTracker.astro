@@ -1,10 +1,11 @@
 ---
+import { company } from '../data/site';
 /* What happens after you send the form. Order Tracking pattern (21st.dev), rebuilt as a quiet promise. */
 const steps = [
   ['Request received', 'Jason gets your details and any photos.'],
-  ['We call or text you', 'To ask about the problem and explain how the service call works.'],
-  ['A time that fits', 'We set an appointment around your schedule.'],
-  ['A price first', 'We find the cause and quote the repair before doing it.'],
+  ['We call or text you', 'To learn about the problem.'],
+  ['A time that fits', 'Set around your schedule.'],
+  ['A price first', 'We find the cause and quote the repair first.'],
 ];
 ---
 <div class="panel trk" data-on>
@@ -17,9 +18,14 @@ const steps = [
       </li>
     ))}
   </ol>
+  <p class="trk-call">Rather talk now? Call or text <a class="val" href={`tel:${company.tel}`}>{company.phone}</a></p>
 </div>
 <style is:global>
-.trk{padding:24px 26px}
+.trk{padding:24px 26px;display:flex;flex-direction:column}
+.trk-call{margin-top:auto;padding-top:22px;border-top:1px dashed var(--seam-2);font-size:.9375rem;color:var(--ink-2)}
+.trk-call a{display:inline-block;margin-top:4px;color:var(--ink);border-bottom:1px solid var(--seam-2);transition:border-color .2s var(--ease-out)}
+@media (hover:hover){.trk-call a:hover{border-color:var(--volt)}}
+.trk-list{margin-bottom:28px}
 .trk-t{font:500 .8125rem/1 var(--mono);color:var(--ink-2);margin-bottom:20px}
 .trk-list{list-style:none;display:flex;flex-direction:column}
 .trk-list li{position:relative;display:flex;gap:16px;padding-bottom:22px}

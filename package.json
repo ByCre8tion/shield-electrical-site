@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "kb": "node scripts/build-kb.mjs"
   },
   "dependencies": {
     "@fontsource-variable/sora": "^5.2.8",

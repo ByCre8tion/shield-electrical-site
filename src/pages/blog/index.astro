@@ -2,7 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CtaPanel from '../../components/CtaPanel.astro';
-import posts from '../../data/posts.json';
+import published from '../../data/posts.json';
+import starters from '../../data/starter-posts.json';
+/* Until the first post is published from the editor, three starter guides fill the list */
+const posts = published.length ? published : starters;
 import { card } from '../../scripts/blog-render.js';
 ---
 <Base title="Blog" description="Plain answers from Shield Electrical on tripping breakers, flickering lights, panels, EV chargers and electrical safety for Arizona homes and businesses.">
@@ -16,7 +19,7 @@ import { card } from '../../scripts/blog-render.js';
       </div>
     </div>
   </section>
-  <CtaPanel title="Have a question we should write about?" text="Send it over. If it helps you, it probably helps your neighbors too." />
+  <CtaPanel title="Have a question we should write about?" text="Send it over." />
 </Base>
 <script>
   import { initBlogList } from '../../scripts/blog.js';

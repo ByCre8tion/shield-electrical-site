@@ -4,7 +4,7 @@ import icons from '../data/icons.json';
 const { label = 'Shield Electrical on social media' } = Astro.props as { label?: string };
 ---
 <ul class="socials" aria-label={label}>
-  {socials.map((s) => (
+  {socials.filter((s) => s.href).map((s) => (
     <li><a href={s.href || '#'} target={s.href ? '_blank' : undefined} rel={s.href ? 'noopener' : undefined} aria-label={s.label + (s.href ? ' (opens in a new tab)' : '')}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={(icons as Record<string, string>)[s.key]} fill="currentColor" /></svg>
     </a></li>

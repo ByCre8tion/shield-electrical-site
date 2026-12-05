@@ -1,35 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Photo from '../components/Photo.astro';
 import TrustBar from '../components/TrustBar.astro';
-import FieldGallery from '../components/FieldGallery.astro';
-import Coverage from '../components/Coverage.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import Socials from '../components/Socials.astro';
-import Promises from '../components/Promises.astro';
 import { values, team } from '../data/site';
+/* No empty photo frames on this page: portraits come back once Jason sends real ones. */
+const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");
 ---
 <Base title="About" description="Shield Electrical LLC is a licensed Arizona electrical contractor, ROC #366080, founded by Jason Kohlscheen with partners Matthew and Spencer Richards.">
-  <PageHead title='Honest work. Done right.' lead="A licensed Arizona electrical company built on finding the real problem, explaining it clearly and treating every job like it matters." current="About" />
+  <PageHead title="Honest work. Done right." lead="A licensed Arizona electrical company that finds the real problem and treats every job like it matters." current="About" />
   <TrustBar />
 
   <section class="sec" aria-labelledby="story-h">
     <div class="wrap ab-story">
-      <div class="ab-portrait" data-on><Photo k="jason" ratio="4 / 5" tag="Founder" sizes="(max-width: 900px) 100vw, 40vw" /></div>
+      <figure class="ab-big" data-on>
+        <blockquote><p>“I want customers to remember Shield not because we were the cheapest, but because we were dependable, honest and did the job right.”</p></blockquote>
+        <figcaption><span class="ab-mono val" aria-hidden="true">JK</span><span><b>Jason Kohlscheen</b><small>Founder and President</small></span></figcaption>
+      </figure>
       <div class="ab-copy">
-        <h2 id="story-h" class="t-h2" data-on>Why Jason started Shield</h2>
+        <h2 id="story-h" class="t-h3" data-on>Why Jason started Shield</h2>
         <div class="ab-body" data-on>
-          <p>Jason Kohlscheen moved to Arizona without a job, without knowing anyone and with almost no money. He has since started three businesses and sold one.</p>
-          <p>He built Shield Electrical around one belief: electrical service should solve the customer’s problem, not find ways to sell more work. Too many people have dealt with contractors who do not call back, show up late or push upgrades without explaining why.</p>
-          <p>So Shield works the other way. We find the actual cause, explain what is happening and give you options when there are options. A small service call gets the same care as a large project, because every customer and every job matters.</p>
+          <p>Jason Kohlscheen moved to Arizona with no job, no contacts and almost no money. He has since started three businesses and sold one.</p>
+          <p>Too many contractors do not call back, show up late or push upgrades without explaining why. Jason built Shield to work the other way: find the actual cause, explain it, give you options and give a small service call the same care as a large project.</p>
         </div>
         <dl class="ab-spec" data-on>
-          <div><dt class="label">License</dt><dd>ROC #366080</dd></div>
+          <div><dt class="label">License</dt><dd class="val">ROC #366080</dd></div>
           <div><dt class="label">Office</dt><dd>Chandler, Arizona</dd></div>
           <div><dt class="label">Experience</dt><dd>11 years combined</dd></div>
+          <div><dt class="label">Customers</dt><dd>Hundreds satisfied</dd></div>
         </dl>
-        <figure class="sig" data-on><img src="/brand/jason.webp" alt="" width="52" height="52" /><figcaption><b>Jason Kohlscheen</b><span>Founder and President</span></figcaption></figure>
         <div data-on><Socials /></div>
       </div>
     </div>
@@ -37,60 +37,75 @@ import { values, team } from '../data/site';
 
   <section class="sec tight" aria-labelledby="team-h">
     <div class="wrap">
-      <div class="head"><h2 id="team-h" class="t-h2" data-on>The owners</h2><p class="lead" data-on>The people behind every Shield job, and the ones you will talk to when you call.</p></div>
+      <div class="ab-head"><h2 id="team-h" class="t-h2" data-on>The owners</h2><p class="lead" data-on>Jason runs Shield with partners Matthew and Spencer Richards.</p></div>
       <ul class="ab-team">
-        {team.map((m) => (
-          <li data-on><Photo k={m.slot} ratio="4 / 5" tag={m.role} sizes="(max-width: 700px) 100vw, 33vw" /><p class="ab-name">{m.name}</p><p class="ab-role">{m.role}</p></li>
+        {team.map((m, i) => (
+          <li class="panel ab-person" data-on>
+            <span class="ab-mono val" aria-hidden="true">{initials(m.name)}</span>
+            <span class="ab-who"><span class="ab-name">{m.name}</span><span class="ab-role">{m.role}</span></span>
+            <span class="ab-n val" aria-hidden="true">0{i + 1}</span>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <Promises />
-
-  <FieldGallery title="The team, on the job" />
 
   <section class="sec gridbg" aria-labelledby="val-h">
-    <div class="wrap ab-vals">
-      <div class="ab-vals-h"><h2 id="val-h" class="t-h2" data-on>What we stand for</h2></div>
-      <ol class="ab-list">
+    <div class="wrap">
+      <div class="ab-head"><h2 id="val-h" class="t-h2" data-on>What we stand for</h2><p class="lead" data-on>The standards Jason holds every job to.</p></div>
+      <ol class="ab-vals" data-on>
         {values.map((v, i) => (
-          <li data-on><span class="val">0{i + 1}</span><h3 class="t-h3">{v.t}</h3><p>{v.d}</p></li>
+          <li><span class="val">0{i + 1}</span><h3>{v.t}</h3><p>{v.d}</p></li>
         ))}
       </ol>
     </div>
   </section>
 
-  <Coverage />
-
-  <CtaPanel title='Work with a team that shows up.' text="Tell us what is going on. We find the cause and give you a price before any work starts." />
+  <CtaPanel title="Work with a team that shows up." />
 </Base>
 <style is:global>
-.ab-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
-.ab-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.ab-story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ab-big{margin:0;display:flex;flex-direction:column;gap:28px;padding-left:clamp(20px,2.4vw,32px);border-left:2px solid var(--volt)}
+.ab-big blockquote{margin:0}
+.ab-big p{font-size:clamp(1.625rem,3.1vw,2.75rem);font-weight:380;line-height:1.2;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.ab-big figcaption{display:flex;align-items:center;gap:14px}
+.ab-big figcaption>span:last-child{display:flex;flex-direction:column;gap:2px}
+.ab-big b{font-weight:500;color:var(--ink)}.ab-big small{font-size:.875rem;color:var(--ink-3)}
+.ab-mono{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,207,74,.5);background:radial-gradient(circle at 30% 25%,rgba(242,207,74,.18),transparent 70%),var(--deck-2);color:var(--volt-hi);font-size:.9375rem;letter-spacing:.04em}
+.ab-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .ab-body{display:flex;flex-direction:column;gap:14px;font-size:1.0625rem;line-height:1.65;color:var(--ink-2);max-width:58ch}
-.ab-team{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.ab-team li{display:flex;flex-direction:column;gap:6px}
-.ab-team .photo{margin-bottom:10px}
-.ab-name{font-size:1.1875rem;font-weight:500;color:var(--ink)}
-.ab-role{font-size:.9375rem;color:var(--ink-3)}
-@media (max-width:700px){.ab-team{grid-template-columns:minmax(0,1fr)}}
-.ab-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;align-self:stretch;border-top:1px solid var(--seam);border-bottom:1px solid var(--seam)}
-.ab-spec div{padding:16px 16px 16px 0}
-.ab-spec div+div{padding-left:16px;border-left:1px solid var(--seam)}
+.ab-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;align-self:stretch;border-top:1px solid var(--seam);border-bottom:1px solid var(--seam)}
+.ab-spec div{padding:14px 16px 14px 0}
+.ab-spec div:nth-child(even){padding-left:16px;border-left:1px solid var(--seam)}
+.ab-spec div:nth-child(n+3){border-top:1px solid var(--seam)}
 .ab-spec dd{margin:6px 0 0;font-size:.9375rem;color:var(--ink)}
-.sig{display:flex;align-items:center;gap:14px;margin:0}
-.sig img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--volt)}
-.sig figcaption{display:flex;flex-direction:column;font-size:.875rem;color:var(--ink-2)}
-.sig b{font-weight:500;color:var(--ink);font-size:1rem}
-.ab-vals{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.ab-vals-h{display:flex;flex-direction:column;gap:18px;position:sticky;top:110px}
-.ab-list{list-style:none;display:flex;flex-direction:column}
-.ab-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 20px;padding:28px 0;border-top:1px solid var(--seam)}
-.ab-list li:last-child{border-bottom:1px solid var(--seam)}
-.ab-list .val{grid-row:span 2;font-size:.875rem;color:var(--volt);padding-top:6px}
-.ab-list h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:380;letter-spacing:-.025em}
-.ab-list p{color:var(--ink-2);max-width:52ch}
-@media (max-width:900px){.ab-story,.ab-vals{grid-template-columns:minmax(0,1fr)}.ab-vals-h{position:static}.ab-portrait{max-width:460px}}
-@media (max-width:520px){.ab-spec{grid-template-columns:minmax(0,1fr)}.ab-spec div+div{padding-left:0;border-left:0;border-top:1px solid var(--seam)}}
+.ab-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;margin-bottom:clamp(24px,3vw,40px)}
+.ab-head .lead{max-width:44ch}
+.ab-team{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ab-person{display:flex;align-items:center;gap:16px;padding:22px 24px;transition:translate .4s var(--ease-out),border-color .4s var(--ease-out)}
+.ab-who{display:flex;flex-direction:column;gap:2px;flex:1}
+.ab-name{font-size:1.125rem;font-weight:500;color:var(--ink)}
+.ab-role{font-size:.875rem;color:var(--ink-3)}
+.ab-n{align-self:flex-start;font-size:.75rem;color:var(--ink-3)}
+.ab-person .ab-mono{transition:box-shadow .4s var(--ease-out),border-color .4s var(--ease-out)}
+.ab-vals{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--seam);border-radius:var(--r-panel);background:var(--deck);box-shadow:var(--hl);overflow:hidden}
+.ab-vals li{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.2vw,30px);transition:background-color .35s var(--ease-out)}
+.ab-vals li:not(:nth-child(4n)){border-right:1px solid var(--seam)}
+.ab-vals li:nth-child(n+5){border-top:1px solid var(--seam)}
+.ab-vals li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--volt);box-shadow:0 0 10px rgba(242,207,74,.55);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+.ab-vals .val{font-size:.75rem;color:var(--ink-3);transition:color .35s var(--ease-out)}
+.ab-vals h3{font-size:clamp(1.125rem,1.4vw,1.3125rem);font-weight:450;letter-spacing:-.015em;color:var(--ink)}
+.ab-vals p{font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){
+  .ab-person:hover{border-color:rgba(242,207,74,.35)}
+  .ab-person:hover .ab-mono{border-color:var(--volt);box-shadow:0 0 0 4px rgba(242,207,74,.12),0 0 20px rgba(242,207,74,.35)}
+  .ab-vals li:hover{background:rgba(255,255,255,.02)}
+  .ab-vals li:hover::before{transform:scaleX(1)}
+  .ab-vals li:hover .val{color:var(--volt)}
+}
+@media (max-width:1000px){.ab-vals{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-vals li:nth-child(n){border-right:0;border-top:0}.ab-vals li:nth-child(odd){border-right:1px solid var(--seam)}.ab-vals li:nth-child(n+3){border-top:1px solid var(--seam)}}
+@media (max-width:900px){.ab-story{grid-template-columns:minmax(0,1fr)}.ab-team{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.ab-spec{grid-template-columns:minmax(0,1fr)}.ab-spec div:nth-child(n){padding-left:0;border-left:0}.ab-spec div+div{border-top:1px solid var(--seam)}.ab-vals{grid-template-columns:minmax(0,1fr)}.ab-vals li:nth-child(n){border-right:0}.ab-vals li:nth-child(n+2){border-top:1px solid var(--seam)}.ab-vals li{padding:18px 20px}}
+@media (prefers-reduced-motion:reduce){.ab-person,.ab-vals li,.ab-vals li::before{transition:none}.ab-person:hover{translate:none}}
 </style>

@@ -29,7 +29,8 @@ export async function initBlogList() {
     const shown = [...ul.querySelectorAll('[data-post]')].map((li) => li.dataset.post).join();
     const sig = list.map((p) => p.slug).join();
     // Redraw when posts were added, removed or reordered; static covers stay when nothing changed
-    if (shown !== sig) drawList(list);
+    // An empty live list keeps the built list (the starter guides) instead of blanking the page
+    if (list.length && shown !== sig) drawList(list);
   } catch { /* keep the built list */ }
 }
 

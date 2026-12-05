@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import TrustBar from '../components/TrustBar.astro';
 import Directory from '../components/Directory.astro';
 import SoundFamiliar from '../components/SoundFamiliar.astro';
-import ServiceCall from '../components/ServiceCall.astro';
 import Promises from '../components/Promises.astro';
 import Coverage from '../components/Coverage.astro';
 import Reviews from '../components/Reviews.astro';
@@ -13,7 +12,6 @@ import FieldGallery from '../components/FieldGallery.astro';
 import Icon from '../components/Icon.astro';
 import JobTracker from '../components/JobTracker.astro';
 import FaqSection from '../components/FaqSection.astro';
-import { addons } from '../data/site';
 ---
 <Base>
   <Hero />
@@ -23,17 +21,14 @@ import { addons } from '../data/site';
 
   <section class="sec" aria-labelledby="svc-h">
     <div class="wrap">
-      <div class="head svc-head"><h2 id="svc-h" class="t-h2" data-on>Homes and businesses, every kind of electrical work</h2></div>
-      <Directory />
-      <div class="addons" data-on>
-        <h3 class="addons-t">Add to any visit</h3>
-        <ul>{addons.map((a) => <li>{a}</li>)}</ul>
+      <div class="svc-head">
+        <h2 id="svc-h" class="t-h2" data-on>From a single outlet to a full build out</h2>
+        <a class="btn btn-line" href="/services/" data-on>See every service <Icon name="arrow-right" size={18} class="ico-go" /></a>
       </div>
-      <div class="svc-more"><a class="btn btn-line" href="/services/">See every service <Icon name="arrow-right" size={18} class="ico-go" /></a></div>
+      <Directory compact />
     </div>
   </section>
 
-  <ServiceCall />
 
   <Promises />
 
@@ -46,23 +41,26 @@ import { addons } from '../data/site';
   <FaqSection />
 
   <section class="sec" id="book" aria-labelledby="book-h">
-    <div class="wrap split-7-5">
-      <div data-on><QuoteForm /></div>
-      <div class="book-side">
+    <div class="wrap">
+      <div class="book-head">
         <h2 id="book-h" class="t-h2" data-on>Tell us what is going on</h2>
-        <p class="lead" data-on>Tell us the problem in your own words. A photo helps. We will call or text you back to talk it through and set a time.</p>
+        <p class="lead" data-on>A photo helps. We call or text you back to set a time.</p>
+      </div>
+      <div class="book-grid">
+        <div class="book-form" data-on><QuoteForm /></div>
         <JobTracker />
       </div>
     </div>
   </section>
 </Base>
 <style is:global>
-.svc-more{display:flex;justify-content:center;margin-top:32px}
-.addons{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px 40px;margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--seam)}
-.addons-t{font-size:1rem;font-weight:500;color:var(--ink)}
-.addons ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
-.addons li{padding:8px 14px;border:1px solid var(--seam);border-radius:999px;font-size:.875rem;color:var(--ink-2)}
-@media (max-width:760px){.addons{grid-template-columns:minmax(0,1fr)}}
-.book-side{display:flex;flex-direction:column;gap:22px;position:sticky;top:104px}
-@media (max-width:900px){.book-side{position:static;order:-1}}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.svc-head .t-h2{max-width:16ch}
+.svc-head .btn{flex:none}
+/* Booking: heading on top, then the form and what happens next side by side at the same height */
+.book-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px clamp(32px,6vw,96px);margin-bottom:clamp(28px,4vw,48px)}
+.book-head .lead{max-width:44ch}
+.book-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px;align-items:stretch}
+.book-form,.book-form>.sc{height:100%}
+@media (max-width:980px){.book-grid{grid-template-columns:minmax(0,1fr)}}
 </style>

@@ -6,15 +6,17 @@
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import { services } from '../data/site';
+/* compact: names only (home page); the services page shows each one's short description */
+const { compact = false } = Astro.props as { compact?: boolean };
 ---
-<div class="dir" data-dir>
+<div class:list={['dir', { 'dir-compact': compact }]} data-dir>
   <ol class="dir-list">
     {services.map((s, i) => (
       <li class:list={['dir-row', { 'dir-em': s.emergency }]}>
         <a href={`/services/${s.slug}/`} data-dir-row={i}>
           <span class="dir-n val">{String(i + 1).padStart(2, '0')}</span>
           <span class="dir-t"><span class="dir-roll"><span>{s.title}</span><span aria-hidden="true">{s.title}</span></span></span>
-          <span class="dir-d">{s.emergency ? <><span class="led fault" aria-hidden="true"></span>Call first, do not book online</> : s.short}</span>
+          {(!compact || s.emergency) && <span class="dir-d">{s.emergency ? <><span class="led fault" aria-hidden="true"></span>Call first, do not book online</> : s.short}</span>}
           <Icon name="arrow-right" size={20} class="dir-go" />
           <span class="dir-line" aria-hidden="true"></span>
         </a>
@@ -36,7 +38,7 @@ import { services } from '../data/site';
 .dir-row{border-bottom:1px solid var(--seam)}
 .dir-row a{position:relative;display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr) 24px;align-items:center;gap:24px;padding:28px 8px;min-height:104px}
 .dir-n{font-size:.875rem;color:var(--ink-3);transition:color .15s var(--ease-out)}
-.dir-t{display:block;overflow:hidden;font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:380;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.dir-t{display:block;overflow:hidden;text-wrap:balance;font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:380;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
 .dir-roll{position:relative;display:block}
 .dir-roll>span{display:block;transition:translate .35s var(--ease-out)}
 .dir-roll>span+span{position:absolute;inset:0;translate:0 105%;color:var(--volt-hi)}
@@ -50,9 +52,10 @@ import { services } from '../data/site';
 .dir-row a:focus-visible .dir-roll>span{translate:0 -105%}
 .dir-row a:focus-visible .dir-roll>span+span{translate:0 0}
 .dir-em a:focus-visible .dir-roll>span+span{color:var(--ink)}
-.dir-row a:focus-visible .dir-go{color:var(--ink);translate:4px 0}
+.dir-row a:focus-visible .dir-go{rotate:-45deg;background:var(--volt);color:#0A0A0B}
+.dir-em a:focus-visible .dir-go{background:var(--fault);color:#fff}
 .dir-row a:focus-visible .dir-line{transform:scaleX(1)}
-@media (hover:hover){.dir-row a:hover .dir-n{color:var(--volt)}.dir-em a:hover .dir-n{color:var(--fault)}.dir-row a:hover .dir-roll>span{translate:0 -105%}.dir-row a:hover .dir-roll>span+span{translate:0 0}.dir-em a:hover .dir-roll>span+span{color:var(--ink)}.dir-row a:hover .dir-go{color:var(--ink);translate:4px 0}.dir-row a:hover .dir-line{transform:scaleX(1)}}
+@media (hover:hover){.dir-row a:hover .dir-n{color:var(--volt)}.dir-em a:hover .dir-n{color:var(--fault)}.dir-row a:hover .dir-roll>span{translate:0 -105%}.dir-row a:hover .dir-roll>span+span{translate:0 0}.dir-em a:hover .dir-roll>span+span{color:var(--ink)}.dir-row a:hover .dir-line{transform:scaleX(1)}}
 .dir-row a:focus-visible{outline:2px solid var(--volt-hi);outline-offset:-2px;border-radius:4px}
 /* Spec card that follows the cursor */
 .dir-peek{position:absolute;left:0;top:0;width:280px;pointer-events:none;opacity:0;scale:.96;translate:var(--px,0) var(--py,0);transition-property:opacity,scale;transition-duration:.2s;transition-timing-function:ease-out;z-index:3}
@@ -64,7 +67,10 @@ import { services } from '../data/site';
 .dir-card dl{margin:0;padding:12px 8px 6px;display:flex;flex-direction:column;gap:8px}
 .dir-card dt{font-size:.75rem;color:var(--ink-3)}
 .dir-card dd{margin:2px 0 0;font-size:.875rem;color:var(--ink)}
-@media (hover:none),(pointer:coarse){.dir-peek{display:none}}
-@media (max-width:900px){.dir-row a{grid-template-columns:28px minmax(0,1fr) 20px;grid-template-areas:"n t go" "n d go";gap:6px 12px;padding:20px 0;min-height:0}.dir-n{grid-area:n;align-self:start;padding-top:8px}.dir-t{grid-area:t}.dir-d{grid-area:d}.dir-go{grid-area:go}}
+@media (hover:none),(pointer:coarse),(max-width:1100px){.dir-peek{display:none}}
+@media (max-width:900px){.dir-row a{grid-template-columns:28px minmax(0,1fr) 20px;grid-template-areas:"n t go" "n d go";gap:6px 12px;padding:20px 10px 20px 0;min-height:0}.dir-n{grid-area:n;align-self:start;padding-top:8px}.dir-t{grid-area:t}.dir-d{grid-area:d}.dir-go{grid-area:go}}
 @media (prefers-reduced-motion:reduce){.dir-roll>span,.dir-line{transition:none}}
+/* compact (home): number, name, arrow */
+.dir-compact .dir-row a{grid-template-columns:64px minmax(0,1fr) 24px;min-height:88px;padding:22px 8px}
+@media (max-width:900px){.dir-compact .dir-row a{grid-template-columns:28px minmax(0,1fr) 20px;grid-template-areas:"n t go";padding:18px 10px 18px 0}}
 </style>

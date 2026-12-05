@@ -40,9 +40,9 @@ const steps = ['The job', 'Details', 'Your info'];
     <fieldset class="sc-step" data-step="3" hidden>
       <legend class="sc-q">Where should we reach you?</legend>
       <div class="sc-grid">
-        <div class="sc-f"><label for="qf-name">Full name</label><input class="sc-in" id="qf-name" name="name" autocomplete="name" required data-msg="Add your name so we know who to ask for." aria-describedby="qf-name-err" /><span class="err" id="qf-name-err"></span></div>
-        <div class="sc-f"><label for="qf-phone">Mobile number</label><input class="sc-in" id="qf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-msg="Add a 10 digit number so we can call or text you back." aria-describedby="qf-phone-err" /><span class="err" id="qf-phone-err"></span></div>
-        <div class="sc-f"><label for="qf-zip">ZIP code</label><input class="sc-in" id="qf-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required data-msg="Add your ZIP so we know where the job is." aria-describedby="qf-zip-err" /><span class="err" id="qf-zip-err"></span></div>
+        <div class="sc-f"><label for="qf-name">Full name</label><input class="sc-in" id="qf-name" name="name" autocomplete="name" required data-msg="Add your name." aria-describedby="qf-name-err" /><span class="err" id="qf-name-err"></span></div>
+        <div class="sc-f"><label for="qf-phone">Mobile number</label><input class="sc-in" id="qf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-msg="Add a 10 digit number." aria-describedby="qf-phone-err" /><span class="err" id="qf-phone-err"></span></div>
+        <div class="sc-f"><label for="qf-zip">ZIP code</label><input class="sc-in" id="qf-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required data-msg="Add your ZIP code." aria-describedby="qf-zip-err" /><span class="err" id="qf-zip-err"></span></div>
         <div class="sc-f"><label for="qf-email">Email <span class="opt">optional</span></label><input class="sc-in" id="qf-email" name="email" type="email" autocomplete="email" spellcheck="false" data-msg="That email does not look complete." aria-describedby="qf-email-err" /><span class="err" id="qf-email-err"></span></div>
       </div>
     </fieldset>
@@ -57,6 +57,6 @@ const steps = ['The job', 'Details', 'Your info'];
   <div class="qf-done" data-done hidden tabindex="-1">
     <span class="qf-tick" aria-hidden="true"><Icon name="check" size={22} /></span>
     <h3 class="t-h3">Request received</h3>
-    <p>Jason will call or text you to talk it through and set a time. If it is urgent, call <a class="tel link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
+    <p>Jason will call or text you to set a time. Urgent? Call <a class="tel link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
   </div>
 </div>

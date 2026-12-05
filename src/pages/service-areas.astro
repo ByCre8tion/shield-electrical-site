@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Office from '../components/Office.astro';
-import GridMap from '../components/GridMap.astro';
+import CoverageMap from '../components/CoverageMap.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 ---
-<Base title="Service areas" description="Shield Electrical serves Scottsdale, Paradise Valley, Phoenix, Fountain Hills, Cave Creek, Rio Verde, Anthem, Tempe, Chandler, Gilbert, Mesa, Peoria, Glendale, Gold Canyon and Coolidge.">
-  <PageHead title='Scottsdale first. Valley wide.' lead="Based in Chandler and focused on Scottsdale, we serve 15 cities across the Valley and travel farther when the job calls for it." current="Service areas" />
-  <section class="sec tight gridbg"><div class="wrap"><GridMap /></div></section>
+<Base title="Service areas" description="Shield Electrical is based in Chandler and serves Scottsdale, Phoenix, Paradise Valley, Fountain Hills, Cave Creek, Rio Verde, Anthem, Tempe, Gilbert, Mesa, Peoria, Glendale, Gold Canyon and Coolidge.">
+  <PageHead title='Based in Chandler. Valley wide.' lead="Our office is in Chandler, and we serve 15 cities across the Valley, led by Scottsdale, Phoenix and Paradise Valley." current="Service areas" place="Chandler, AZ" coords="33.3062° N 111.8413° W" />
+  <section class="sec tight gridbg"><div class="wrap"><CoverageMap /></div></section>
   <section class="sec tight"><div class="wrap"><Office /></div></section>
   <CtaPanel title='Not on the list? Ask anyway.' text="We travel more than 100 miles for the right job. Call or text and we will tell you if we can help." />
 </Base>

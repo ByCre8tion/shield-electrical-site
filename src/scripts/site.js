@@ -5,29 +5,7 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initSite(company) {
   document.documentElement.classList.add('js');
-  scrolled(); menu(); openStatus(company); reveals(); meters(); forms(); reviews(); conductor(); panelCheck(); odometers(); spotlights(); compares(); powerPath(); clock(); rings(); directory();
-}
-
-/* Path of power: scroll progress through the pinned story, written to --p.
-   A passive listener is attached only while the section is on screen. */
-function powerPath() {
-  $$('[data-powerpath]').forEach((el) => {
-    const steps = [...el.querySelectorAll('[data-step]')];
-    const set = (p) => {
-      el.style.setProperty('--p', p.toFixed(3));
-      const s = p < .2 ? 0 : p < .45 ? 1 : p < .7 ? 2 : 3;
-      if (el.dataset.s !== String(s)) { el.dataset.s = s; steps.forEach((li, i) => li.classList.toggle('on', i === s)); }
-    };
-    if (reduce || matchMedia('(max-width: 900px)').matches) return set(1);
-    let ticking = false, active = false;
-    const upd = () => { ticking = false; const r = el.getBoundingClientRect(); set(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); };
-    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !active) { active = true; addEventListener('scroll', on, { passive: true }); upd(); }
-      else if (!e.isIntersecting && active) { active = false; removeEventListener('scroll', on); }
-    }).observe(el);
-    set(0);
-  });
+  scrolled(); menu(); openStatus(company); reveals(); meters(); forms(); reviews(); conductor(); panelCheck(); odometers(); spotlights(); compares(); clock(); rings(); directory();
 }
 
 /* Circuit directory: a spec card follows the cursor over the service rows (pointer devices only) */
@@ -39,7 +17,8 @@ function directory() {
     const place = () => { raf = 0; peek.style.setProperty('--px', `${x}px`); peek.style.setProperty('--py', `${y}px`); };
     dir.addEventListener('pointermove', (e) => {
       const r = dir.getBoundingClientRect();
-      x = Math.min(e.clientX - r.left + 28, r.width - 290); y = e.clientY - r.top - 90;
+      /* keep the card inside the list and clear of the row arrows on the right */
+      x = Math.min(e.clientX - r.left + 28, r.width - peek.offsetWidth - 64); y = Math.min(Math.max(0, e.clientY - r.top - 90), r.height - peek.offsetHeight);
       if (!raf) raf = requestAnimationFrame(place);
     });
     $$('[data-dir-row]', dir).forEach((a) => a.addEventListener('pointerenter', () => {
@@ -199,8 +178,12 @@ function spotlights() {
 function compares() {
   $$('[data-compare]').forEach((el) => {
     const r = el.querySelector('input[type=range]');
-    const upd = () => el.style.setProperty('--pos', `${r.value}%`);
-    r.addEventListener('input', upd); upd();
+    /* the divider glides to where the pointer is instead of jumping (eased each frame) */
+    let cur = +r.value, raf = 0;
+    const set = (v) => el.style.setProperty('--pos', `${v}%`);
+    const tick = () => { const t = +r.value; cur += (t - cur) * 0.25; if (Math.abs(t - cur) < 0.05) { cur = t; raf = 0; } else raf = requestAnimationFrame(tick); set(cur); };
+    r.addEventListener('input', () => { if (reduce) { cur = +r.value; set(cur); } else if (!raf) raf = requestAnimationFrame(tick); });
+    set(cur);
   });
 }
 
@@ -272,4 +255,13 @@ function forms() {
 function reviews() {
   const rows = $('[data-rv-rows]'), btn = $('[data-rv-toggle]'); if (!rows || !btn) return;
   btn.addEventListener('click', () => { const p = rows.classList.toggle('paused'); btn.setAttribute('aria-pressed', p); btn.textContent = p ? 'Play' : 'Pause'; });
+}
+
+/* Cards: the hover light follows the cursor (see Hover v2 in global.css) */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.addEventListener('pointermove', (e) => {
+    const c = e.target instanceof Element && e.target.closest('.panel, a.post'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
 }

@@ -11,7 +11,7 @@
   --ease-out:cubic-bezier(.22,1,.36,1);--ease:var(--ease-out);--snap:var(--ease-out);--t-fast:.15s;--t-med:.25s;--t-slow:.5s;
   --r-panel:20px;--r-input:14px;--r-pill:999px;
   --gut:clamp(16px,4vw,48px);--max:1440px;
-  --sec:clamp(64px,9vw,128px);
+  --sec:clamp(64px,8vw,112px);
   --glow:0 0 0 1px rgba(242,207,74,.35);
   --bloom:0 0 12px rgba(242,207,74,.55);
   --hl:inset 0 1px 0 rgba(255,255,255,.04);
@@ -126,8 +126,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Power on reveal: visible at rest, flickers on when scripts run */
 .js [data-on]{opacity:0}
-.js [data-on].lit{animation:power-on .76s var(--ease) both}
-@keyframes power-on{0%{opacity:0;transform:translateY(10px)}12%{opacity:.7}22%{opacity:.25}34%{opacity:1}100%{opacity:1;transform:none}}
+/* Two layers so the flicker never looks steppy: the light eases through two soft dips (ease in and out
+   between every step), while the rise runs one long ease out underneath it. */
+.js [data-on].lit{animation:power-on 1s cubic-bezier(.45,0,.55,1) both,power-rise 1s var(--ease-out) both}
+@keyframes power-on{0%{opacity:0}16%{opacity:.62}26%{opacity:.34}42%{opacity:.92}52%{opacity:.78}68%{opacity:1}100%{opacity:1}}
+@keyframes power-rise{from{translate:0 12px}to{translate:0 0}}
 
 /* Forms */
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -150,25 +153,26 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .qa summary{position:relative;list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:center;gap:16px;padding:24px 0;cursor:pointer}
 .qa summary::-webkit-details-marker{display:none}
 .qa-n{font-size:.8125rem;color:var(--ink-3);transition:color var(--t-fast) var(--ease-out)}
-.qa-q{font-size:clamp(1.0625rem,1.4vw,1.25rem);font-weight:400;line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.qa-q{font-size:clamp(1.0625rem,1.4vw,1.25rem);font-weight:400;line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-wrap:balance;transition:translate .45s var(--ease-out),color .3s var(--ease-out)}
 .qa-x{position:relative;width:16px;height:16px;justify-self:end}
 .qa-x::before,.qa-x::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--ink-2);transition-property:rotate,background-color;transition-duration:var(--t-med);transition-timing-function:var(--ease-out)}
 .qa-x::after{rotate:90deg}
 .qa details[open] .qa-x::after{rotate:0deg}
 .qa details[open] .qa-x::before,.qa details[open] .qa-x::after{background:var(--volt)}
 .qa details[open] .qa-n{color:var(--volt)}
-.qa-line{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform var(--t-slow) var(--ease-out)}
-.qa details[open] .qa-line{transform:scaleX(1)}
-@media (hover:hover){.qa summary:hover .qa-n{color:var(--ink)}.qa summary:hover .qa-x::before,.qa summary:hover .qa-x::after{background:var(--ink)}}
+.qa-line{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform var(--t-slow) var(--ease-out),opacity var(--t-slow) var(--ease-out)}
+.qa details[open] .qa-line{transform:scaleX(1);opacity:1}
+@media (hover:hover) and (pointer:fine){.qa summary:hover .qa-n{color:var(--volt)}.qa summary:hover .qa-q{color:#fff;translate:6px 0}.qa summary:hover .qa-x::before,.qa summary:hover .qa-x::after{background:var(--volt)}.qa details:not([open]) summary:hover .qa-line{transform:scaleX(1);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.qa-q{transition:color .3s var(--ease-out)}.qa summary:hover .qa-q{translate:none}}
 .qa summary:focus-visible{outline:2px solid var(--volt-hi);outline-offset:4px;border-radius:6px}
-.qa .ans{padding:0 40px 28px 60px;color:var(--ink-2);font-size:1rem;line-height:1.65;max-width:68ch}
+.qa .ans{padding:0 40px 28px 60px;color:var(--ink-2);font-size:1rem;line-height:1.65;max-width:44rem}
 @media (max-width:640px){.qa summary{grid-template-columns:28px minmax(0,1fr) 16px;gap:12px;padding:20px 0}.qa .ans{padding:0 0 24px 40px}}
 
 /* Spec cards (no ruled tables) */
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .spec-c{padding:22px;display:flex;flex-direction:column;gap:10px}
 .spec-c .k{font-size:.875rem;color:var(--ink-3)}
-.spec-c .v{font-size:1.25rem;font-weight:400;letter-spacing:-.015em;line-height:1.3}
+.spec-c .v{font-size:1.25rem;font-weight:400;letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
 @media (max-width:640px){.specs{grid-template-columns:minmax(0,1fr)}}
 
 /* Chips */
@@ -187,7 +191,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 ::view-transition-old(root){animation:vt-out .18s ease-in both}
-::view-transition-new(root){animation:power-on .6s var(--ease) both}
+::view-transition-new(root){animation:power-on .7s cubic-bezier(.45,0,.55,1) both}
 @keyframes vt-out{to{opacity:0}}
 .nav{view-transition-name:nav}
 
@@ -231,7 +235,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .drop{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px dashed var(--seam-2);border-radius:10px;cursor:pointer;font-size:.9375rem;color:var(--ink-2);transition-property:border-color,background-color;transition-duration:.15s;transition-timing-function:ease-out}
 .drop .ico{color:var(--ink-2)}
 .drop b{font-weight:500;color:var(--ink)}
-@media (hover:hover){.drop:hover{border-color:rgba(255,255,255,.4)}}
+@media (hover:hover) and (pointer:fine){.drop:hover,.sc-drop:hover{border-color:rgba(242,207,74,.5);background:rgba(242,207,74,.04)}.drop:hover .ico,.sc-drop:hover .ico{color:var(--volt)}}
 .field:has(input[type=file]:focus-visible) .drop{outline:2px solid var(--volt-hi);outline-offset:2px}
 .qf-submit{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:20px clamp(20px,3vw,32px) 28px;border-top:1px solid var(--seam)}
 .wo-note{flex:1 1 240px;font-size:.8125rem;color:var(--ink-3);max-width:46ch}
@@ -262,7 +266,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .bl-row>a{grid-template-rows:auto auto 1fr}
 .bl-cover.ph{display:none}
 .bl-row>a:has(.bl-cover.ph){grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"m go" "t go" "d go"}
-@media (hover:hover){.bl-row>a:hover .bl-t{color:var(--volt-hi)}.bl-row>a:hover .bl-go{color:var(--ink);translate:4px 0}}
+.bl-cover img{transition:filter .5s var(--ease-out),scale 1.2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.bl-row>a:hover .bl-t{color:var(--volt-hi)}.bl-row>a:hover .bl-go{color:var(--ink);translate:4px 0}.bl-row>a:hover .bl-cover img{filter:grayscale(.15) contrast(1.05) brightness(.95);scale:1.04}}
+@media (prefers-reduced-motion:reduce){.bl-row>a:hover .bl-cover img{scale:none}}
 .bl-row>a:focus-visible{outline:2px solid var(--volt-hi);outline-offset:4px;border-radius:8px}
 @media (max-width:760px){
   .bl-row>a,.bl-lead>a{grid-template-columns:minmax(0,1fr) 20px;grid-template-areas:"c c" "m go" "t go" "d go";row-gap:10px}
@@ -279,7 +285,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .post-in{display:flex;flex-direction:column;align-items:center;gap:clamp(32px,5vw,56px);padding-block:clamp(40px,6vw,72px) var(--sec)}
 .post-cover{width:100%;max-width:1100px;aspect-ratio:16/9;margin:0}
 .post-cover[hidden]{display:none}
-.post-in>.bed-tools,.prose,.post-foot{width:100%;max-width:68ch}
+.post-in>.bed-tools,.prose,.post-foot{width:100%;max-width:40rem}
 .post-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid var(--seam)}
 .prose{font-size:1.0625rem;line-height:1.7;color:var(--ink-2)}
 .prose>*+*{margin-top:1.1em}
@@ -295,9 +301,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .prose blockquote{margin-inline:0;padding:4px 0 4px 20px;border-left:2px solid var(--volt);color:var(--ink);font-size:1.125rem}
 
 /* Home FAQ */
-.hfaq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.hfaq-side{position:sticky;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-@media (max-width:900px){.hfaq{grid-template-columns:minmax(0,1fr)}.hfaq-side{position:static}}
+.hfaq{display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+.hfaq-side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.hfaq-side .btn{flex:none}
+
 
 /* Page header (also used by blog posts) */
 .phd{position:relative;overflow:hidden;margin-top:-72px;padding-top:72px}
@@ -307,9 +314,14 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .phd-h{max-width:15ch;font-size:clamp(2.6rem,5.6vw,5.25rem)}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:.875rem;color:var(--ink-3)}
 .crumbs li+li::before{content:"/";margin-right:8px;color:var(--ink-3)}
-.crumbs a{color:var(--ink-3);transition:color .15s var(--ease-out)}
+.crumbs a{position:relative;color:var(--ink-3);transition:color .15s var(--ease-out)}
+.crumbs a::before{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
 .crumbs [aria-current]{color:var(--volt)}
-@media (hover:hover){.crumbs a:hover{color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--ink)}.crumbs a:hover::before{transform:scaleX(1)}}
+.phd-flow .phd-in{padding-bottom:clamp(40px,5vw,64px)}
+.phd-after{position:relative;padding-bottom:clamp(64px,8vw,112px)}
+.phd-flow .phd-word{bottom:auto;top:clamp(150px,16vw,230px)}
+.phd-flow.gridbg::before{-webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
 .phd-line{position:relative;height:1px;background:var(--seam);overflow:hidden}
 .phd-line span{position:absolute;top:0;left:var(--gut);width:96px;height:1px;background:var(--volt)}
 @media (max-width:640px){.phd-geo{display:none}}
@@ -359,12 +371,13 @@ a,button,label,summary{touch-action:manipulation}
 .sc-step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:20px}
 .sc-step:not([hidden]){animation:sc-in .35s var(--ease-out) both}
 @keyframes sc-in{from{opacity:0;translate:12px 0}}
-.sc-q{float:left;width:100%;padding:0;margin-bottom:6px;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:400;line-height:1.15;letter-spacing:-.025em;color:var(--ink)}
+.sc-q{float:left;width:100%;padding:0;margin-bottom:6px;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:400;line-height:1.15;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
 .sc-q+*{clear:both}
-.sc-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.sc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.sc-tiles label{display:flex}.sc-tiles label>span{flex:1}
 .sc-tiles label{position:relative;cursor:pointer}
 .sc-tiles input{position:absolute;opacity:0;pointer-events:none}
-.sc-tiles span{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:112px;padding:16px;border-radius:14px;border:1px solid var(--seam);background:var(--deck-2);color:var(--ink-2);transition-property:border-color,background-color,color,scale;transition-duration:var(--t-fast);transition-timing-function:var(--ease-out)}
+.sc-tiles span{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:112px;padding:16px;border-radius:14px;border:1px solid var(--seam);background:var(--deck-2);color:var(--ink-2);transition-property:border-color,background-color,color,scale,translate;transition-duration:var(--t-fast);transition-timing-function:var(--ease-out)}
 .sc-tiles .ico{color:var(--ink-3);transition:color var(--t-fast) var(--ease-out)}
 .sc-tiles b{font-size:1rem;font-weight:500;line-height:1.25;color:var(--ink)}
 .sc-tiles input:checked+span{border-color:rgba(242,207,74,.7);background:#1f1e18;box-shadow:inset 0 0 0 1px rgba(242,207,74,.35)}
@@ -373,7 +386,7 @@ a,button,label,summary{touch-action:manipulation}
 .sc-tiles .em input:checked+span .ico{color:var(--fault)}
 .sc-tiles input:focus-visible+span{outline:2px solid var(--volt-hi);outline-offset:2px}
 .sc-tiles label:active span{scale:.97}
-@media (hover:hover){.sc-tiles label:hover span{border-color:rgba(255,255,255,.3)}.sc-tiles label:hover .ico{color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.sc-tiles label:hover span{border-color:rgba(242,207,74,.45);background:#1c1c1a;translate:0 -2px}.sc-tiles label:hover .ico{color:var(--volt)}}
 .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 .sc-f{display:flex;flex-direction:column;gap:8px;min-width:0}
 .sc-f>label:not(.sc-drop){font-size:.875rem;font-weight:500;color:var(--ink)}
@@ -384,17 +397,86 @@ textarea.sc-in{min-height:132px;resize:vertical}
 .sc-in:focus-visible{outline:none;border-color:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.18)}
 .sc-in[aria-invalid=true]{border-color:var(--fault)}
 @media (hover:hover){.sc-in:hover:not(:focus){border-color:rgba(255,255,255,.35)}}
-.sc-drop{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px dashed var(--seam-2);border-radius:12px;cursor:pointer;font-size:.9375rem;color:var(--ink-2)}
+.sc-drop{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px dashed var(--seam-2);border-radius:12px;cursor:pointer;font-size:.9375rem;color:var(--ink-2);transition:border-color .25s var(--ease-out),background-color .25s var(--ease-out)}
+.sc-drop .ico{transition:color .25s var(--ease-out)}
 .sc-drop b{font-weight:500;color:var(--ink)}
 .sc-f:has(input[type=file]:focus-visible) .sc-drop{outline:2px solid var(--volt-hi);outline-offset:2px}
 .sc-ferr:empty{display:none}
 .sc-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--seam)}
 .sc-back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;border:0;background:none;color:var(--ink-2);font:500 .9375rem var(--display);cursor:pointer}
-@media (hover:hover){.sc-back:hover{color:var(--ink)}}
+.sc-back .ico{transition:translate .25s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.sc-back:hover{color:var(--ink)}.sc-back:hover .ico{translate:-3px 0}}
 .sc-back[hidden],.sc-nav .btn[hidden]{display:none}
 .sc-note{margin-left:auto;font-size:.8125rem;color:var(--ink-3)}
 .sc .qf-done{padding:clamp(28px,4vw,48px) clamp(20px,3vw,40px)}
-@media (max-width:560px){.sc-grid{grid-template-columns:minmax(0,1fr)}.sc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-tiles span{min-height:96px}.sc-note{width:100%;margin-left:0;order:3}.sc-rail{font-size:.75rem}}
-@media (prefers-reduced-motion:reduce){.sc-step:not([hidden]){animation:none}.sc-meter span{transition:none}}
+@media (max-width:560px){.sc-grid{grid-template-columns:minmax(0,1fr)}.sc-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.sc-tiles span{min-height:56px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px}.sc-note{width:100%;margin-left:0;order:3}.sc-rail{font-size:.75rem}}
+@media (prefers-reduced-motion:reduce){.sc-step:not([hidden]){animation:none}.sc-meter span{transition:none}.sc-tiles label:hover span{translate:none}.sc-back:hover .ico{translate:none}}
 .menu-open .dp{display:none}
 .qa .ans{padding-top:16px}
+
+/* Hover, site wide (Dec 2026). Everything you can press answers the pointer the same way:
+   a small lift, current flowing in (a soft yellow charge), and the arrow nudging forward.
+   Pointer devices only; reduced motion keeps the colour change and drops the movement. */
+.btn{transition-property:background-color,border-color,color,box-shadow,scale,translate;transition-duration:.25s;transition-timing-function:var(--ease-out)}
+.btn .ico-go{transition-property:background-color,color,translate,box-shadow!important;transition-duration:.3s!important}
+.socials a{transition-property:color,background-color,border-color,box-shadow,translate!important;transition-duration:.25s!important;transition-timing-function:var(--ease-out)!important}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(:disabled):hover{translate:0 -2px}
+  .btn:not(:disabled):active{translate:0 0}
+  .btn-gold:not(:disabled):hover{box-shadow:0 10px 28px -10px rgba(242,207,74,.55),0 0 0 4px rgba(242,207,74,.08)}
+  .btn-gold:hover .ico-go{box-shadow:0 0 0 4px rgba(242,207,74,.18),0 0 18px rgba(242,207,74,.55);animation:charge 1.6s var(--ease-out) .25s infinite}
+  .btn-line:not(:disabled):hover{background:rgba(242,207,74,.06);box-shadow:0 10px 28px -14px rgba(242,207,74,.45),inset 0 0 18px rgba(242,207,74,.06)}
+  .btn-line:hover::before{animation:beam 1.2s cubic-bezier(.45,0,.55,1)}
+  .btn:hover .ico-go,.btn:hover .ico{translate:3px 0}
+  .socials a:hover{translate:0 -2px;box-shadow:0 8px 22px -8px rgba(242,207,74,.6)}
+  /* plain text links: a thin yellow line draws in under them */
+  .nav-links a::before,.foot-col a::before{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--volt);box-shadow:0 0 8px rgba(242,207,74,.7);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out);pointer-events:none}
+  .foot-col a{position:relative;display:inline-block}
+  .foot-col a::before{left:0;right:0;bottom:-2px}
+  .nav-links a:hover::before,.foot-col a:hover::before{transform:scaleX(1)}
+  .nav-links a[aria-current]::before{display:none}
+  /* cards and panels that are links lift a little and catch the light */
+  a.panel,a.post,.rv-card,.next-svc,.trustrow{transition-property:translate,border-color,box-shadow,background-color;transition-duration:.3s;transition-timing-function:var(--ease-out)}
+  a.panel:hover,a.post:hover,.next-svc:hover{translate:0 -3px;border-color:rgba(242,207,74,.35);box-shadow:0 18px 40px -22px rgba(242,207,74,.35)}
+}
+@keyframes charge{0%,100%{box-shadow:0 0 0 4px rgba(242,207,74,.18),0 0 18px rgba(242,207,74,.55)}50%{box-shadow:0 0 0 7px rgba(242,207,74,.06),0 0 26px rgba(242,207,74,.75)}}
+@media (prefers-reduced-motion:reduce){.btn:hover,.socials a:hover,a.panel:hover,a.post:hover,.next-svc:hover{translate:none!important}.btn-gold:hover .ico-go{animation:none!important}}
+
+
+/* Hover v2 (Dec 2026), after studying how premium studio sites answer the pointer. Rebuilt for Shield:
+   - Gold button: yellow floods out of the arrow chip, the arrow turns to point up and away.
+   - Line button: a soft yellow wash fills from the centre.
+   - Service rows: the others dim, the row slides in on a sweep of light, its arrow chip fills yellow.
+   - Cards: a soft light and a lit edge follow the cursor (site.js sets --mx and --my). */
+.btn-gold::after,.btn-line::after{content:"";position:absolute;top:50%;z-index:-1;border-radius:50%;pointer-events:none;transition:transform .65s var(--ease-out)}
+.btn-gold::after{right:6px;width:40px;height:40px;margin-top:-20px;background:var(--volt);transform:scale(0)}
+.btn-gold:not(:has(.ico-go))::after{right:auto;left:50%;margin-left:-20px}
+.btn-line::after{left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;background:rgba(242,207,74,.14);transform:scale(0)}
+.btn .ico-go{rotate:0deg;transition-property:background-color,color,translate,box-shadow,rotate!important;transition-duration:.45s!important;transition-timing-function:var(--ease-out)!important}
+.dir-go{box-sizing:content-box;padding:9px;margin:-9px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--seam-2);rotate:0deg;transition-property:color,background-color,box-shadow,rotate,translate;transition-duration:.4s;transition-timing-function:var(--ease-out)}
+.dir-row a::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(242,207,74,.09),rgba(242,207,74,0) 70%);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease-out)}
+.dir-row a{isolation:isolate;transition:opacity .35s var(--ease-out)}
+.dir-t,.dir-n{transition-property:translate,color;transition-duration:.45s;transition-timing-function:var(--ease-out)}
+.panel,a.post{isolation:isolate}
+.panel::after,a.post::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s var(--ease-out);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,207,74,.07),transparent 65%)}
+.panel::before,a.post::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--ease-out);
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,230,138,.85),rgba(242,207,74,.3) 40%,transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (hover:hover) and (pointer:fine){
+  .btn-gold:not(:disabled):hover{background:var(--ink)}
+  .btn-gold:not(:disabled):hover::after{transform:scale(14)}
+  .btn-gold:hover .ico-go{animation:none;background:#0A0A0B;color:var(--volt-hi);translate:0 0;rotate:-45deg;box-shadow:0 0 0 0 transparent}
+  .btn-gold:not(:disabled):hover{box-shadow:0 18px 40px -16px rgba(242,207,74,.7),0 0 0 1px rgba(255,230,138,.5)}
+  .btn-line:not(:disabled):hover::after{transform:scale(16)}
+  .btn-line:hover .ico-go{translate:0 0;rotate:-45deg}
+  .dir-list:hover .dir-row a{opacity:.4}
+  .dir-list .dir-row a:hover{opacity:1}
+  .dir-row a:hover::before{transform:scaleX(1)}
+  .dir-row a:hover .dir-t{translate:14px 0}
+  .dir-row a:hover .dir-n{translate:6px 0}
+  .dir-list .dir-row a:hover .dir-go{translate:0 0;rotate:-45deg;background:var(--volt);color:#0A0A0B;box-shadow:0 0 18px rgba(242,207,74,.5)}
+  .dir-list .dir-em a:hover .dir-go{background:var(--fault);color:#fff;box-shadow:none}
+  a.panel:hover::after,a.panel:hover::before,a.post:hover::after,a.post:hover::before{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.btn-gold::after,.btn-line::after,.dir-row a::before{transition:none}.dir-row a:hover .dir-t,.dir-row a:hover .dir-n{translate:none}}

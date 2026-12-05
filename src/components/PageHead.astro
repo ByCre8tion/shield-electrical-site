@@ -1,20 +1,22 @@
 ---
 /* Page header v3: grid texture, HUD line with breadcrumb and coordinates, a giant outlined word
    behind the title, and a hairline of current running along the bottom edge. */
-interface Props { title: string; lead?: string; crumbs?: { label: string; href: string }[]; current?: string; word?: string }
-const { title, lead, crumbs = [], current, word } = Astro.props;
+/* flow: the header runs straight into the content in the "after" slot, as one block with no divider */
+interface Props { title: string; lead?: string; crumbs?: { label: string; href: string }[]; current?: string; word?: string; flow?: boolean; place?: string; coords?: string }
+/* place and coords: the location line in the HUD; Service areas shows the Chandler office */
+const { title, lead, crumbs = [], current, word, flow = false, place = 'Scottsdale, AZ', coords = '33.4942° N 111.9261° W' } = Astro.props;
 const big = (word ?? current ?? '').toUpperCase();
 ---
-<section class="phd gridbg">
+<section class:list={['phd gridbg', { 'phd-flow': flow }]}>
   {big && <div class="phd-word" aria-hidden="true">{big}</div>}
   <div class="wrap phd-in">
     <div class="phd-hud">
       {current && <nav aria-label="Breadcrumb" class="crumbs"><ol>{[{ label: 'Home', href: '/' }, ...crumbs].map((c) => <li><a href={c.href}>{c.label}</a></li>)}<li aria-current="page">{current}</li></ol></nav>}
-      <span class="hud phd-geo" aria-hidden="true">Scottsdale, AZ <b>33.4942° N 111.9261° W</b></span>
+      <span class="hud phd-geo" aria-hidden="true">{place} <b>{coords}</b></span>
     </div>
     <h1 class="t-display phd-h" data-on set:html={title} />
     {lead && <p class="lead" data-on>{lead}</p>}
     <slot />
   </div>
-  <div class="phd-line" aria-hidden="true"><span></span></div>
+  {flow ? <div class="wrap phd-after"><slot name="after" /></div> : <div class="phd-line" aria-hidden="true"><span></span></div>}
 </section>

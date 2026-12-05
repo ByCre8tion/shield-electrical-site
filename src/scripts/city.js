@@ -1,6 +1,6 @@
 /* Hero scene: a wireframe city at night. A line of current leaves the utility feed, runs the streets
    and powers one building: its edges and windows light and a radar ring pulses from its base.
-   Then it moves to the next building. The word SHIELD sits behind the towers. */
+   Then it moves to the next building. The Shield mark in the hero sits above it. */
 import { stage, seeded, reduceMotion } from './stage.js';
 
 const C = 10, G = 3.4, B = C - G, N = 5;
@@ -37,8 +37,16 @@ export function initCity() {
       build(st) {
         mobile = st.w <= 1100 && st.w / st.h < 2.2;
         const span = (2 * N + 1) * C;
-        F = (mobile ? Math.min(st.w * 1.05, st.h * 1.5) : Math.min(st.w * .7, st.h * 1.2)) / span;
-        ox = mobile ? st.w * .5 : st.w * .68; oy = mobile ? st.h * .62 : st.h * .6;
+        if (mobile) {
+          /* behind the hero, smaller, sitting on the bottom right: the city is about 150F wide and its
+             ground reaches about 56F below the origin */
+          const phone = st.w <= 640;
+          F = (phone ? st.w * 1.1 : Math.min(st.w * .7, 720)) / 150;
+          ox = st.w * (phone ? .56 : .7); oy = st.h - 56 * F - (phone ? 0 : 12);
+        } else {
+          F = Math.min(st.w * .7, st.h * 1.2) / span;
+          ox = st.w * .68; oy = st.h * .6;
+        }
         fontPx = mobile ? st.w * .34 : Math.min(st.w * .2, 300);
       },
       draw(st, isStill) {
@@ -51,23 +59,6 @@ export function initCity() {
           const depth = D - Z * cp - y * sp, s = F * D / depth;
           return [ox + X * s, oy + (Z * sp - y * cp) * s, depth];
         };
-
-        // The word behind the skyline
-        ctx.save();
-        ctx.font = `600 ${fontPx}px "Sora Variable", Sora, system-ui, sans-serif`;
-        ctx.letterSpacing = '-0.04em';
-        // Stacked layouts: fit the whole word inside the screen with a margin so every letter reads
-        if (mobile) {
-          const fit = fontPx * (w * .84) / ctx.measureText('SHIELD').width;
-          if (Math.abs(fit - fontPx) > .5) { fontPx = fit; ctx.font = `600 ${fontPx}px "Sora Variable", Sora, system-ui, sans-serif`; }
-        }
-        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-        const wy = mobile ? Math.max(h * .29, fontPx * .86) : h * .34;
-        const grad = ctx.createLinearGradient(0, wy - fontPx * .8, 0, wy);
-        grad.addColorStop(0, 'rgba(255,255,255,.16)'); grad.addColorStop(1, 'rgba(255,255,255,.03)');
-        ctx.fillStyle = grad; ctx.letterSpacing = '-0.04em';
-        ctx.fillText('SHIELD', ox, wy);
-        ctx.restore();
 
         // Streets: faint ground lines
         ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.beginPath();

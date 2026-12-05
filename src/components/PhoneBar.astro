@@ -1,0 +1,30 @@
+---
+/* Phone bar: Call and Book pinned to the bottom of the screen on phones, so the next step is
+   always one tap away. Hidden while the hero (which has its own buttons) is in view, while the menu
+   is open, and on desktop. On the booking page only Call shows. */
+import Icon from './Icon.astro';
+import { company } from '../data/site';
+const onBook = Astro.url.pathname.startsWith('/contact');
+---
+<nav class="pbar" aria-label="Call or book">
+  <a class="btn btn-line pbar-call" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call <span class="val">{company.phone}</span></a>
+  {!onBook && <a class="btn btn-gold pbar-book" href="/contact/">Book</a>}
+</nav>
+<style is:global>
+.pbar{display:none}
+@media (max-width:640px){
+  .pbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(11,11,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--seam);
+    transition:translate .3s var(--ease-out)}
+  .pbar .btn{flex:1;justify-content:center;min-height:48px;padding:0 14px;font-size:.9375rem}
+  .pbar .pbar-call{flex:2;gap:6px;padding:0 10px}
+  .pbar-call .val{font-size:.75rem;white-space:nowrap}
+  /* the hero already shows both buttons; the bar slides in once it scrolls away */
+  .in-hero .pbar,.menu-open .pbar{translate:0 110%}
+  /* chat launcher sits just above the bar */
+  .dp{bottom:calc(82px + env(safe-area-inset-bottom))!important;transition:bottom .3s var(--ease-out)}
+  .in-hero .dp{bottom:max(14px,env(safe-area-inset-bottom))!important}
+  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.pbar,.dp{transition:none}}
+</style>

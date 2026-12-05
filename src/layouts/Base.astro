@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Dispatch from '../components/Dispatch.astro';
+import PhoneBar from '../components/PhoneBar.astro';
 import Icon from '../components/Icon.astro';
 import { areas, company, services } from '../data/site';
 interface Props { title?: string; description?: string; noChat?: boolean; image?: string; ogType?: string; noindex?: boolean }
@@ -55,6 +56,7 @@ const schema = {
     <slot />
   </main>
   <Footer />
+  <PhoneBar />
   {!noChat && <Dispatch />}
   <script>
     import { initSite } from '../scripts/site.js';
@@ -68,6 +70,10 @@ const schema = {
     import { company } from '../data/site';
     initSite(company); initSteps(); initDispatch();
     document.fonts.ready.then(() => { initCity(); initFields(); initGlobes(); initWordmarks(); });
+    // Design review: ?sections numbers every block of the page (see src/scripts/sections.js)
+    if (/[?&]sections\b/.test(location.search)) import('../scripts/sections.js').then((m) => m.showBadges());
+    // Dev preview only: the Shot button (screenshots the section on screen for Claude). Not in the live build.
+    if (import.meta.env.DEV) { const s = document.createElement('script'); s.src = 'http://127.0.0.1:4599/button.js'; s.async = true; document.head.appendChild(s); } // Shot button (tools/site-shot), dev only
     const heroEl = document.querySelector('.hero');
     if (heroEl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('in-hero', e.intersectionRatio > .35), { threshold: [0, .35, 1] }).observe(heroEl);
     loadPhotos().finally(() => {
@@ -75,10 +81,7 @@ const schema = {
     });
   </script>
   <style is:global>
-    /* Phones: room under the footer for the text launcher */
-    @media (max-width:640px){
-      body{padding-bottom:88px}
-    }
+    /* Phones: room under the footer for the phone bar and text launcher is set in PhoneBar.astro */
   </style>
 </body>
 </html>

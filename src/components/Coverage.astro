@@ -1,20 +1,22 @@
 ---
 /* Coverage ring: one number at the center of a segmented ring, four facts around it.
    Each segment is one of the six services. Draws in once when seen. */
-import { areas, services, company } from '../data/site';
+import { areas, services } from '../data/site';
 import Icon from './Icon.astro';
 const R = 200, C = 2 * Math.PI * R, seg = C / services.length, gap = 14;
 const tones = ['#F2CF4A', '#E2C247', '#CDB045', '#B39B45', '#8A8A8A', '#737373', '#5E5E5E', '#4A4A4A'];
+/* The 15 cities from onboarding, grouped by where they sit in the Valley. The trust plates above already
+   carry price, license and experience, so the ring shows where we work instead. */
 const facts = [
-  { k: 'Price', v: 'Quoted', d: 'Every job priced before any repair starts.' },
-  { k: 'Cause', v: 'Found first', d: 'We troubleshoot before we replace parts.' },
-  { k: 'Experience', v: `${company.experience} years`, d: 'Combined, across homes and businesses.' },
-  { k: 'License', v: 'ROC', d: `${company.roc}. Licensed in Arizona.` },
+  { k: 'Our office', v: 'Chandler', d: 'Plus Tempe, Gilbert, Mesa and Gold Canyon in the East Valley.' },
+  { k: 'Main cities', v: 'Scottsdale', d: 'Phoenix and Paradise Valley too, plus Fountain Hills and Rio Verde.' },
+  { k: 'North and West', v: 'Glendale', d: 'Peoria, Cave Creek and Anthem.' },
+  { k: 'Farther out', v: '100+ miles', d: 'Coolidge and beyond. Ask us, we travel.' },
 ];
 ---
 <section class="sec cov gridbg" aria-labelledby="cov-h">
   <div class="wrap">
-    <div class="cov-head"><h2 id="cov-h" class="t-h2" data-on>Scottsdale first, the whole Valley</h2></div>
+    <div class="cov-head"><h2 id="cov-h" class="t-h2" data-on>From Chandler to the whole Valley</h2></div>
     <div class="cov-grid" data-ring>
       {facts.slice(0, 2).map((f) => <div class="cov-card panel"><span class="label">{f.k}</span><b>{f.v}</b><p>{f.d}</p></div>)}
       <div class="cov-ring">
@@ -56,5 +58,5 @@ const facts = [
   .cov-ring{grid-column:1 / -1;grid-row:1}
   .cov-grid>.cov-card:nth-child(n){grid-column:auto;grid-row:auto;align-self:stretch}
 }
-@media (max-width:520px){.cov-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.cov-grid{grid-template-columns:minmax(0,1fr);gap:10px}.cov-card{padding:16px 18px}.cov-card b{font-size:1.625rem}}
 </style>

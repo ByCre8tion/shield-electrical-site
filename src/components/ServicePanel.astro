@@ -1,0 +1,106 @@
+---
+/* Services as a breaker panel: the panel schedule on the left is the list, the readout on the right
+   shows the circuit you point at (photo, what it covers, what is included, link). One list, no repeats.
+   Pointer: hover throws the breaker. Keyboard: focus does the same. Phones: the schedule only, each
+   circuit links straight to its page. */
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { services } from '../data/site';
+---
+<div class="spn" data-spn>
+  <nav class="sched spn-sched" aria-label="Services">
+    <div class="sched-head">
+      <span class="sched-t">Panel schedule</span>
+      <span class="sched-main"><span class="led on" aria-hidden="true"></span>Main <span class="val">200A</span></span>
+    </div>
+    <ol class="sched-grid">
+      {services.map((s, i) => (
+        <li class:list={[{ fault: s.emergency }]}>
+          <a href={`/services/${s.slug}/`} data-spn-i={i} class:list={[{ on: i === 0 }]}>
+            <span class="sched-n val">{String(i + 1).padStart(2, '0')}</span>
+            <span class="sched-l">{s.title}</span>
+            <span class="sched-h" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="sched-foot"><span class="sched-fine">Point at a circuit to read it. Click to open the service.</span><span class="sched-touch">Tap a circuit to open the service.</span></p>
+  </nav>
+  <div class="spn-read" aria-hidden="true">
+    {services.map((s, i) => (
+      <article class:list={['spn-card', { on: i === 0 }]} data-spn-card={i}>
+        <div class="spn-ph"><Photo k={s.img} ratio="16 / 10" sizes="(max-width: 900px) 100vw, 40vw" tag={`Circuit ${String(i + 1).padStart(2, '0')}`} /></div>
+        <div class="spn-body">
+          <h3 class="t-h3">{s.title}</h3>
+          <p>{s.short}</p>
+          <ul class="spn-inc">{s.includes.slice(0, 4).map((x) => <li><Icon name="check" size={14} />{x}</li>)}</ul>
+          <a class="btn btn-line spn-go" href={`/services/${s.slug}/`} tabindex="-1">See {s.title.toLowerCase()} <Icon name="arrow-right" size={18} class="ico-go" /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spn]').forEach((root) => {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-spn-i]')], cards = [...root.querySelectorAll<HTMLElement>('[data-spn-card]')];
+    const pick = (i: number) => { rows.forEach((r, k) => r.classList.toggle('on', k === i)); cards.forEach((c, k) => c.classList.toggle('on', k === i)); };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
+  });
+</script>
+<style is:global>
+/* Panel schedule card */
+.sched{position:relative;padding:22px;border-radius:24px;background:rgba(18,19,20,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--seam);box-shadow:var(--hl)}
+.sched::before{content:"";position:absolute;inset:10px;pointer-events:none;--c:rgba(242,207,74,.55);background:
+  linear-gradient(var(--c),var(--c)) 0 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 14px,
+  linear-gradient(var(--c),var(--c)) 100% 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 14px,
+  linear-gradient(var(--c),var(--c)) 0 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 14px,
+  linear-gradient(var(--c),var(--c)) 100% 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 14px;background-repeat:no-repeat}
+.sched-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 6px 16px;border-bottom:1px dashed var(--seam-2)}
+.sched-t{font:500 .8125rem/1 var(--mono);color:var(--ink-2)}
+.sched-main{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--ink-2)}
+.sched-main .val{color:var(--ink)}
+.sched-grid{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:16px}
+.sched-grid a,.sched-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:56px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--deck-2);border:1px solid var(--seam);transition-property:border-color,background-color;transition-duration:.15s;transition-timing-function:ease-out}
+.sched-n{font-size:.75rem;color:var(--ink-3)}
+.sched-l{font-size:.875rem;line-height:1.25;color:var(--ink)}
+/* Breaker handle: a small rocker that throws when the circuit is hovered */
+.sched-h{position:relative;width:14px;height:26px;border-radius:4px;background:#0e0e0f;border:1px solid var(--seam-2)}
+.sched-h::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:10px;border-radius:2px;background:#3c3d40;transition:translate .22s var(--ease-out),background-color .22s var(--ease-out)}
+.sched-grid a:focus-visible{outline-offset:2px}
+@media (hover:hover){
+  .sched-grid a:hover{border-color:rgba(242,207,74,.45);background:#1f1f1d}
+  .sched-grid a:hover .sched-h::after{translate:0 10px;background:var(--volt)}
+  .sched-grid a:hover .sched-n{color:var(--volt-hi)}
+}
+.sched-grid a:focus-visible .sched-h::after{translate:0 10px;background:var(--volt)}
+.fault .sched-h::after{background:var(--fault)}
+.sched-foot{padding:16px 6px 2px;font-size:.8125rem;color:var(--ink-3)}
+/* the panel layout */
+.spn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,2.4vw,32px);align-items:stretch}
+.spn-sched .sched-grid{grid-template-columns:1fr}
+.spn-sched .sched-grid a{min-height:52px}
+.spn-sched .sched-grid a.on{border-color:rgba(242,207,74,.45);background:#1f1f1d}
+.spn-sched .sched-grid a.on .sched-h::after{translate:0 10px;background:var(--volt);box-shadow:0 0 8px rgba(242,207,74,.7)}
+.spn-sched .sched-grid a.on .sched-n{color:var(--volt-hi)}
+.spn-sched .fault a.on .sched-h::after{background:var(--fault);box-shadow:none}
+.spn-read{position:relative;border-radius:24px;border:1px solid var(--seam);background:var(--deck);box-shadow:var(--hl);overflow:hidden;min-height:100%}
+.spn-card{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .14s ease-out,visibility 0s .14s}
+.spn-card.on{position:relative;opacity:1;visibility:visible;transition:opacity .3s var(--ease-out) .12s,visibility 0s}
+.spn-ph .photo{border-radius:0}
+.spn-card .photo img{transition:scale 1.2s var(--ease-out),filter .5s var(--ease-out);scale:1.04}
+.spn-card.on .photo img{scale:1}
+.spn-body{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(20px,2.4vw,32px)}
+.spn-body p{color:var(--ink-2);max-width:52ch}
+.spn-inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:.875rem;color:var(--ink-2)}
+.spn-inc li{display:flex;gap:8px;align-items:flex-start}
+.spn-inc .ico{color:var(--volt);flex:none;margin-top:3px}
+.spn-go{margin-top:6px}
+.spn-card.on .spn-body>*{animation:spn-in .45s var(--ease-out) both}
+.spn-card.on .spn-body>*:nth-child(2){animation-delay:.04s}.spn-card.on .spn-body>*:nth-child(3){animation-delay:.08s}.spn-card.on .spn-body>*:nth-child(4){animation-delay:.12s}
+@keyframes spn-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.spn-card,.spn-card .photo img{transition:none}.spn-card.on .spn-body>*{animation:none}}
+.sched-touch{display:none}
+/* no readout here, so the note and the first row should not pretend there is one */
+@media (max-width:900px),(hover:none){.spn{grid-template-columns:minmax(0,1fr)}.spn-read{display:none}.spn-sched .sched-grid{grid-template-columns:1fr 1fr}.sched-touch{display:inline}.sched-fine{display:none}.spn-sched .sched-grid a.on{border-color:var(--seam);background:var(--deck-2)}.spn-sched .sched-grid a.on .sched-h::after{translate:0 0;background:#3c3d40;box-shadow:none}.spn-sched .sched-grid a.on .sched-n{color:var(--ink-3)}}
+@media (max-width:520px){.spn-sched .sched-grid{grid-template-columns:1fr}}
+</style>

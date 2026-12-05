@@ -1,32 +1,70 @@
 ---
-/* The problems customers describe, in their own words, each with the plain answer. */
+/* The problems customers describe, in their own words. One framed panel: the problems as short rows in
+   three columns (one column on phones); open a row to read what we do about it, one at a time.
+   Then "Sound familiar?" closes the panel. */
 import { problems } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <section class="sec sf" aria-labelledby="sf-h">
-  <div class="wrap sf-grid">
-    <div class="sf-side">
-      <h2 id="sf-h" class="t-h2" data-on>Sound familiar?</h2>
-      <p class="lead" data-on>Most calls start with one of these. Each one has a cause, and finding it is the first thing we do.</p>
-      <a class="btn btn-line" href="/services/troubleshooting-repairs/" data-on>How we troubleshoot <Icon name="arrow-right" size={18} class="ico-go" /></a>
+  <div class="wrap">
+    <div class="sf-panel" data-on>
+      <p class="sf-top label">What people tell us when they call</p>
+      <ul class="sf-grid">
+        {problems.slice(0, 6).map((p) => (
+          <li class="sf-item">
+            <details class="sf-d" name="sf">
+              <summary class="sf-s"><span class="sf-q">“{p.q}”</span><span class="sf-x" aria-hidden="true"></span></summary>
+              <p class="sf-a"><span class="led on" aria-hidden="true"></span><span>{p.a}</span></p>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <div class="sf-close">
+        <h2 id="sf-h" class="sf-h">Sound familiar?</h2>
+        <p class="sf-lead">Each one has a cause. Finding it is the first thing we do, and you get the price before any work starts.</p>
+        <a class="btn btn-line" href="/services/troubleshooting-repairs/">How we troubleshoot <Icon name="arrow-right" size={18} class="ico-go" /></a>
+      </div>
     </div>
-    <ul class="sf-list">
-      {problems.map((p, i) => (
-        <li data-on style={`--d:${i * 70}ms`}>
-          <p class="sf-q">“{p.q}”</p>
-          <p class="sf-a"><span class="led on" aria-hidden="true"></span>{p.a}</p>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 <style is:global>
-.sf-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.sf-side{position:sticky;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.sf-list{list-style:none;border-top:1px solid var(--seam)}
-.sf-list li{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--seam)}
-.sf-q{font-size:clamp(1.25rem,2vw,1.625rem);font-weight:400;line-height:1.3;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
-.sf-a{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:1rem;line-height:1.55}
-.sf-a .led.on{background:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.14),0 0 10px rgba(242,207,74,.5)}
-@media (max-width:900px){.sf-grid{grid-template-columns:minmax(0,1fr)}.sf-side{position:static}}
+.sf-panel{border:1px solid var(--seam);border-radius:var(--r-panel);background:var(--deck);box-shadow:var(--hl);overflow:hidden}
+.sf-top{padding:12px clamp(18px,2.2vw,28px);border-bottom:1px solid var(--seam)}
+.sf-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--seam)}
+.sf-item{position:relative;background:var(--deck);transition:background-color .3s var(--ease-out)}
+.sf-item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--volt);box-shadow:0 0 10px rgba(242,207,74,.55);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out);pointer-events:none}
+.sf-s{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:14px;min-height:60px;padding:12px clamp(18px,2.2vw,28px);list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sf-s::-webkit-details-marker{display:none}
+.sf-s:focus-visible{outline:2px solid var(--volt-hi);outline-offset:-2px;border-radius:6px}
+.sf-q{font-size:.9688rem;line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty;transition:color .3s var(--ease-out)}
+.sf-x{position:relative;width:12px;height:12px}
+.sf-x::before,.sf-x::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;border-radius:1px;background:var(--ink-3);transition-property:rotate,background-color;transition-duration:.3s;transition-timing-function:var(--ease-out)}
+.sf-x::after{rotate:90deg}
+.sf-d[open] .sf-x::after{rotate:0deg}
+.sf-d[open] .sf-x::before,.sf-d[open] .sf-x::after{background:var(--volt)}
+.sf-d[open] .sf-q{color:var(--volt-hi)}
+.sf-a{display:flex;align-items:baseline;gap:10px;padding:0 clamp(18px,2.2vw,28px) 16px;color:var(--ink-2);font-size:.9063rem;line-height:1.5}
+.sf-a .led.on{flex:none;transform:translateY(-2px);background:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.14),0 0 10px rgba(242,207,74,.5)}
+@supports selector(::details-content){
+  .sf-d{interpolate-size:allow-keywords}
+  .sf-d::details-content{block-size:0;overflow:clip;transition:block-size .3s var(--ease-out),content-visibility .3s allow-discrete}
+  .sf-d[open]::details-content{block-size:auto}
+}
+@media (hover:hover) and (pointer:fine){
+  .sf-item:hover{background:#151618}
+  .sf-item:hover::before{transform:scaleX(1)}
+  .sf-item:hover .sf-q{color:#fff}
+  .sf-item:hover .sf-x::before,.sf-item:hover .sf-x::after{background:var(--volt)}
+}
+.sf-close{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px clamp(20px,3vw,48px);padding:16px clamp(18px,2.2vw,28px);border-top:1px solid var(--seam);background:var(--deck-2)}
+.sf-h{font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.1;letter-spacing:-.02em;font-weight:400;color:var(--ink)}
+.sf-lead{color:var(--ink-2);font-size:.9375rem;line-height:1.5;max-width:56ch}
+@media (max-width:900px){.sf-close{grid-template-columns:minmax(0,1fr) auto}.sf-lead{grid-column:1/-1;grid-row:2}}
+@media (max-width:760px){
+  .sf-grid{grid-template-columns:minmax(0,1fr)}
+  .sf-s{min-height:54px;padding:12px 18px}
+  .sf-a{padding:0 18px 14px}
+  .sf-close{grid-template-columns:minmax(0,1fr);padding:16px 18px}.sf-close .btn{justify-self:start}.sf-lead{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){.sf-item,.sf-item::before,.sf-q,.sf-x::before,.sf-x::after,.sf-d::details-content{transition:none!important}}
 </style>

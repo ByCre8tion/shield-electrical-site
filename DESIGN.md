@@ -6,7 +6,7 @@ Shield shares an owner with Apex Builders. This file keeps the two brands apart.
 
 ## 0. What Shield is
 
-Shield Electrical is a licensed commercial and residential electrical contractor based in Chandler, Arizona, working across the Phoenix Valley and growing into more states. Services: commercial electrical, residential electrical, panel and AC upgrades, EV chargers, custom lighting and emergency repairs. Customers are homeowners and facility managers who want a licensed crew, a written price and power back on. The site must feel like the company that runs the grid, not a handyman.
+Shield Electrical LLC (ROC #366080) is a licensed residential and commercial electrical contractor with its office in Chandler, Arizona. Scottsdale is the main market; it serves 15 Valley cities and travels more than 100 miles. Services: troubleshooting and repairs, residential, commercial, panel upgrades, EV charger installation, dedicated circuits and outlets, lighting installation, new construction and remodels. Customers want the real cause found, explained in plain words and quoted before any work starts. All business facts live in `src/data/site.ts`. The site must feel like the company that runs the grid, not a handyman.
 
 ## 1. Shield is not Apex
 
@@ -36,9 +36,9 @@ Dark only. Neutrals are true greys with no tint, so yellow is the only color on 
 | `--wire` | `rgba(255,255,255,.07)` | Grid lines, wireframes |
 | `--seam` | `rgba(255,255,255,.10)` | Panel edges |
 | `--seam-2` | `rgba(255,255,255,.22)` | Outline controls (3:1) |
-| `--ink` | `#EDEDED` | Primary text, 17:1 |
-| `--ink-2` | `#A3A3A3` | Secondary text, 8:1 |
-| `--ink-3` | `#858585` | Captions and HUD labels, 5.4:1 |
+| `--ink` | `#F2F2F0` | Primary text |
+| `--ink-2` | `#BDBDBA` | Secondary text |
+| `--ink-3` | `#959593` | Captions and HUD labels |
 | `--volt` | `#F2CF4A` | Current, live data, active states, focus |
 | `--volt-hi` | `#FFE68A` | The bright core of a line or ping |
 | `--on-volt` | `#141208` | Text on yellow |
@@ -103,7 +103,7 @@ All canvases: cap 30fps, pause offscreen and in background tabs, draw one still 
 | **Primary button** | Light pill `--ink` with dark text and a dark circle holding the arrow at the end. Hover: the circle turns yellow and the arrow nudges. Press 0.96. (Reference: Hydraoo, RooFix.) |
 | **Secondary button** | Outline pill; a yellow beam runs the rim once on hover. Phone numbers in mono. |
 | **Hero kicker** | Two quiet lines above the headline, no chip and no glow: a live "Grid status Energized" readout, then "Licensed electrical contractor serving Scottsdale, AZ". |
-| **Trust row** | Overlapping round avatars of real reviewers (initials until photos exist) with "Rated 5.0 by Valley homeowners", then Google, Facebook and BBB marks. |
+| **Trust row** | Shown only once Shield's own Google reviews are connected: reviewer avatars (photo slots face1 to face4) with the real rating. Until then a quiet "Call or text" line with the phone number. |
 | **HUD corners** | Coordinates of the office, live Arizona time, grid status OK, scale ruler. Mono, grey, small. |
 | **Name plates** | Engraved plates for rating, years, license, BBB. Kept from v2. |
 | **Service tiles** | Breaker tiles with switch and spotlight. Kept from v2. |
@@ -126,7 +126,7 @@ Reduced motion: every canvas draws one still, lit frame. Nothing loops.
 
 ## 10. Voice
 
-Calm technician. "200 amp panel, power back the same afternoon." No hype, no exclamation marks, no em dashes, no hyphens in copy.
+Calm technician. "We check what your panel carries first, then quote the fix." No hype. Never claim response times, permits, insurance, guarantees, same day power or the cheapest price, no exclamation marks, no em dashes, no hyphens in copy.
 
 ## 11. Never
 
@@ -155,3 +155,9 @@ Audit with unslop by Damir Sokolovsky (@heydamir, CC BY 4.0). Light slop, polish
 - Section eyebrows removed; footer headings and meta in sentence case.
 - Decorative loops stopped (page header line, hero tick, map ping). The city, its radar ring and the globe stay as the moments.
 - Glow limited to the current. Name plates sit 2 by 2 on phones. Odometer digits match their label size.
+
+## 14. Cleanup pass (Dec 2026)
+
+- Nothing unconfirmed is shown: placeholder reviews, the Google rating and the BBB plate stay hidden until real; social icons render only with a link.
+- Trust plates: hundreds of satisfied customers (Jason's Instagram bio stat, approved by Ben), years, license, quoted first. The coverage ring lists where we work, so it no longer repeats the plates.
+- Section rhythm tightened (`--sec` 112px max), footer and closing panel shorter, services heading carries a one line lead.

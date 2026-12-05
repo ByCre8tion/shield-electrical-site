@@ -1,8 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostView from '../../components/PostView.astro';
-import posts from '../../data/posts.json';
+import published from '../../data/posts.json';
+import starters from '../../data/starter-posts.json';
 export function getStaticPaths() {
+  /* Starter guides keep their pages even after real posts arrive, so links to them never break */
+  const posts = [...published, ...starters.filter((s) => !published.some((p) => p.slug === s.slug))];
   return posts.filter((p) => p.slug !== 'post').map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
 }
 const { post } = Astro.props;

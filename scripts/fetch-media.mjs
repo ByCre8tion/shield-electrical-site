@@ -7,7 +7,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const src = await fs.readFile('src/data/site.ts', 'utf8');
-const slots = [...src.matchAll(/^\s{2}(\w+): \{ src: '([^']*)'/gm)].map(([, k, url]) => [k, url]);
+const slots = [...src.matchAll(/^\s{2}'?([\w-]+)'?: \{ src: '([^']*)'/gm)].map(([, k, url]) => [k, url]);
 const out = 'public/media'; await fs.mkdir(out, { recursive: true });
 const files = await fs.readdir('photos').catch(() => []);
 const local = new Map();

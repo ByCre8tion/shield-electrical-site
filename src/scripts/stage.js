@@ -21,10 +21,13 @@ export function stage(cv, scene) {
   };
   const still = () => { if (!st.w && !size()) return; ctx.clearRect(0, 0, st.w, st.h); scene.draw(st, true); };
 
+  // scene.fps: 30 by default to save battery; small scenes the eye follows closely (globe, wordmark) ask for 60.
+  // The 4ms slack stops a 30fps scene from skipping a whole frame when the browser's timing jitters.
+  const step = 1000 / (scene.fps || 30) - 4;
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
-    const d = last ? now - last : 33; last = now; acc += d;
-    if (acc < 33) return;
+    const d = last ? now - last : 16.7; last = now; acc += d;
+    if (acc < step) return;
     st.dt = Math.min(acc, 100) / 1000; st.t += st.dt; acc = 0;
     ctx.clearRect(0, 0, st.w, st.h); scene.draw(st, false);
   };

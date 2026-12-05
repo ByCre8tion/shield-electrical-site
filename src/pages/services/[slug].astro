@@ -15,19 +15,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 <Base title={s.title} description={`${s.short} Shield Electrical, licensed Arizona electricians serving Scottsdale and the Valley.`}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <PageHead title={s.title} lead={s.lead} crumbs={[{ label: 'Services', href: '/services/' }]} current={s.title} word={s.n}>
+  <PageHead title={s.title} lead={s.lead} crumbs={[{ label: 'Services', href: '/services/' }]} current={s.title} word={s.n} flow>
     <div class="btn-row" data-on><a class="btn btn-gold" href="#book">Book a service call <Icon name="arrow-right" size={18} class="ico-go" /></a><a class="btn btn-line" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call <span class="val">{company.phone}</span></a></div>
-  </PageHead>
-
-  <section class="sec tight" aria-labelledby="inc-h">
-    <div class="wrap split">
+    <div slot="after" class="split svc-top">
       <div data-on><Photo k={s.img} ratio="4 / 3" tag={`Circuit ${s.n}`} sizes="(max-width: 900px) 100vw, 50vw" /></div>
       <div class="svc-inc">
         <h2 id="inc-h" class="t-h2" data-on>What is included</h2>
         <ul class="chips" data-on>{s.includes.map((x) => <li><Icon name="check" size={16} />{x}</li>)}</ul>
       </div>
     </div>
-  </section>
+  </PageHead>
 
   <section class="sec tight" aria-labelledby="spec-h">
     <div class="wrap">
@@ -39,16 +36,19 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   {s.slug === 'panel-upgrades' && (
     <section class="sec tight" aria-labelledby="pc-h">
       <div class="wrap">
-        <div class="head"><h2 id="pc-h" class="t-h2" data-on>Is your panel ready for more?</h2><p class="lead" data-on>Three questions for a quick read on whether your panel can take a charger, spa or new appliance. We confirm it in person before recommending anything.</p></div>
+        <div class="head"><h2 id="pc-h" class="t-h2" data-on>Is your panel ready for more?</h2><p class="lead" data-on>Three questions for a quick read on whether your panel can take a charger, spa or new appliance.</p></div>
         <div data-on><PanelCheck /></div>
       </div>
     </section>
   )}
 
   <section class="sec tight" aria-labelledby="sfaq-h">
-    <div class="wrap split-7-5">
+    <div class="wrap hfaq">
+      <div class="hfaq-side">
+        <h2 id="sfaq-h" class="t-h2" data-on>Common questions</h2>
+        <a class="btn btn-line" href="/faq/" data-on>Every answer <Icon name="arrow-right" size={18} class="ico-go" /></a>
+      </div>
       <QA items={s.faq} />
-      <div class="head"><h2 id="sfaq-h" class="t-h2" data-on>Common questions</h2><a class="link small" href="/faq/">See every answer</a></div>
     </div>
   </section>
 
@@ -57,7 +57,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <QuoteForm preset={s.slug} />
       <div class="book-side">
         <h2 id="sq-h" class="t-h2">Book {/^[A-Z][a-z]/.test(s.title) ? s.title.charAt(0).toLowerCase() + s.title.slice(1) : s.title}</h2>
-        <p class="lead">Tell us what is going on. We will call or text you back to talk it through.</p>
+        <p class="lead">We call or text you back to talk it through.</p>
         <a class="panel next-svc" href={`/services/${next.slug}/`}><span class="small">Next service</span><span class="t-h3">{next.title}</span><Icon name="arrow-right" size={20} /></a>
       </div>
     </div>
@@ -71,7 +71,10 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 .svc-inc{display:flex;flex-direction:column;gap:24px}
 .book-side{display:flex;flex-direction:column;gap:22px;position:sticky;top:104px}
 .next-svc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px 22px;transition:border-color .2s var(--ease-out),box-shadow .25s var(--ease-out)}
-.next-svc .small{grid-column:1}.next-svc .t-h3{grid-column:1}.next-svc .ico{grid-column:2;grid-row:1/3;color:var(--gold)}
-@media (hover:hover){.next-svc:hover{border-color:rgba(242,207,74,.4);box-shadow:var(--glow)}}
-@media (max-width:900px){.book-side{position:static;order:-1}}
+.next-svc .small{grid-column:1}.next-svc .t-h3{grid-column:1}.next-svc .ico{grid-column:2;grid-row:1/3;color:var(--gold);transition:translate .3s var(--ease-out)}
+.book-side .t-h2{font-size:clamp(1.75rem,2.5vw,2.25rem);text-wrap:balance}
+@media (hover:hover) and (pointer:fine){.next-svc:hover .ico{translate:4px 0}}
+/* phones and tablets: heading, then the form, then the next service link */
+@media (max-width:900px){#book .split-7-5{display:flex;flex-direction:column;gap:22px}#book .book-side{display:contents}#book .book-side>h2{order:-2}#book .book-side>.lead{order:-1}#book .split-7-5>:first-child{margin-top:10px}#book .next-svc{order:1;margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.next-svc .ico{transition:none}}
 </style>

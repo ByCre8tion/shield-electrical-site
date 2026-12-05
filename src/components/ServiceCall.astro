@@ -3,11 +3,11 @@
    across the steps once the section is seen. */
 import { steps } from '../data/site';
 interface Props { title?: string; lead?: string }
-const { title = 'How a service call works', lead = 'No guessing and no surprise charges. This is every step, in order.' } = Astro.props;
+const { title = 'How a service call works', lead = '' } = Astro.props;
 ---
 <section class="sec scw" aria-labelledby="scw-h">
   <div class="wrap">
-    <div class="head scw-head"><h2 id="scw-h" class="t-h2" data-on>{title}</h2><p class="lead" data-on>{lead}</p></div>
+    <div class="head scw-head"><h2 id="scw-h" class="t-h2" data-on>{title}</h2>{lead && <p class="lead" data-on>{lead}</p>}</div>
     <ol class="scw-list" data-on>
       {steps.map((s, i) => (
         <li style={`--i:${i}`}>

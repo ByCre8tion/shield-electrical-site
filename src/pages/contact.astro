@@ -9,12 +9,12 @@ import JobTracker from '../components/JobTracker.astro';
 import { company } from '../data/site';
 ---
 <Base title="Book service" description="Book an electrician in Scottsdale and the Phoenix Valley. Call, text or send the form with a photo." noChat>
-  <PageHead title='Book a service call' lead="Tell us the problem in your own words. A photo helps. We will call or text you back to talk it through and set a time." current="Book service" />
+  <PageHead title='Book a service call' lead="Tell us the problem in your own words. A photo helps. We call or text you back to set a time." current="Book service" />
   <section class="sec tight">
     <div class="wrap split-7-5">
       <QuoteForm />
       <div class="contact-side">
-        <div class="panel em-alert"><span class="led fault" aria-hidden="true"></span><p><b>Urgent problem?</b> Call us and we will tell you how soon we can come. If anything is smoking, sparking or smells like burning, call 911 first.</p></div>
+        <div class="panel em-alert"><span class="led fault" aria-hidden="true"></span><p><b>Urgent problem?</b> Call us. If anything is smoking, sparking or smells like burning, call 911 first.</p></div>
         <JobTracker />
         <ul class="panel contact-list">
           <li><Icon name="phone" size={20} class="tb-ico" /><span><span class="small">Call</span><a class="val link" href={`tel:${company.tel}`}>{company.phone}</a></span></li>
@@ -36,5 +36,7 @@ import { company } from '../data/site';
 .contact-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0}
 .contact-list li+li{border-top:1px solid var(--seam)}
 .contact-list li>span{display:flex;flex-direction:column;gap:2px}
+/* the panels share one width; the social row and the seal keep their own */
+.contact-side>.panel{align-self:stretch}
 @media (max-width:900px){.contact-side{position:static}}
 </style>

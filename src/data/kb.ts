@@ -3,10 +3,24 @@ import { company, services, steps, faqGroups, areas, values } from './site';
 
 export const notes: string[] = [
   'Owners: Jason Kohlscheen (Founder and President) with partners Matthew Richards and Spencer Richards. Shield Electrical LLC is a licensed Arizona electrical contractor, ROC #366080, serving homes and businesses from Scottsdale across the Valley, with its office in Chandler.',
-  '11 years of combined experience. Every job is quoted before work starts. We find the actual cause before replacing parts and recommend only the work that is needed.',
+  '11 years of combined experience and hundreds of satisfied customers. Every job is quoted before work starts. We find the actual cause before replacing parts and recommend only the work that is needed.',
   'Urgent problems: call and we will tell you how soon we can come. If anything is sparking, smoking or smells like burning, leave the area and call 911 first.',
   'Never promise a response time, a specific price, a guarantee or that work is permitted. Never recommend DIY work inside a panel.',
   'Hours: Monday to Friday, 7am to 5pm Arizona time.',
+];
+
+/* Customer safe facts from Jason's onboarding (Nov 30, 2026). Left out on purpose: competitors, the
+   ideal client persona, and everything on the onboarding never list. */
+export const onboarding: string[] = [
+  'What Shield does: residential and commercial electrical service calls, troubleshooting, repairs and installations, from a dead outlet or a tripping breaker up to panel upgrades and larger improvements. Small service calls get the same care as big projects.',
+  'Add ons: surge protection and whole home surge protectors, smart switches and dimmers, motion sensor lighting, security and exterior lighting, smoke and carbon monoxide detector installation, electrical safety evaluations, generator connections and transfer switches.',
+  'Pricing: every job is quoted. We look at the problem, explain what we found and give the price before any work. We do not give repair prices without seeing the job, because the cause and the conditions decide the price.',
+  'How a job goes: you call, text or message us about the problem. We ask questions to understand it, talk through scheduling and the service call, and you pick a time that works for you. We arrive at the scheduled time, find the cause, explain it and give recommendations and the price before any extra work. Once you approve, we do the work, test it, clean up, walk you through what was done and follow up afterwards to make sure everything works.',
+  'Travel: we will travel more than 100 miles for the right job. The cities listed under service areas are where most work happens.',
+  'Products we install: Square D, Siemens, Eaton, Leviton, Lutron and Southwire. Testing is done with professional meters and circuit tracers.',
+  'What we believe: electrical service should solve the problem, not sell more work. Not every issue needs a major repair or an expensive upgrade. The first job is always finding the actual cause.',
+  'Common myths: a breaker that keeps tripping does not need a bigger breaker, and putting one in without checking the circuit can create a fire hazard. An outlet that still works can still have a loose connection or damaged wiring. Lights that flicker now and then can be simple, but persistent or widespread flicker can mean a loose connection and should be checked.',
+  'Instagram: @shieldele.',
 ];
 
 export const pages = [
@@ -27,6 +41,7 @@ const faqs = faqGroups.flatMap((g) => g.items);
 export const brief = [
   `COMPANY: ${company.name}, ${company.address}, ${company.city}. Phone ${company.phone}. Email ${company.email}. Hours ${company.hours}.`,
   ...notes,
+  'FROM THE ONBOARDING:', ...onboarding,
   'SERVICES:',
   ...services.map((s) => `- ${s.title}: ${s.lead} Includes: ${s.includes.join('; ')}. ${s.faq.map((f) => `Q: ${f.q} A: ${f.a}`).join(' ')}`),
   'PROCESS:', ...steps.map((s, i) => `${i + 1}. ${s.t}: ${s.d}`),
