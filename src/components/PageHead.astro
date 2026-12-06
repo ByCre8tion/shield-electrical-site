@@ -1,14 +1,26 @@
 ---
-/* Page header v3: grid texture, HUD line with breadcrumb and coordinates, a giant outlined word
-   behind the title, and a hairline of current running along the bottom edge. */
+/* Page header v5: grid texture, HUD line with breadcrumb and coordinates, and a hairline of current
+   along the bottom. Clean by default; art="map" puts the Valley street map with the Chandler office
+   glowing behind the title (Service areas only). */
 /* flow: the header runs straight into the content in the "after" slot, as one block with no divider */
-interface Props { title: string; lead?: string; crumbs?: { label: string; href: string }[]; current?: string; word?: string; flow?: boolean; place?: string; coords?: string }
-/* place and coords: the location line in the HUD; Service areas shows the Chandler office */
-const { title, lead, crumbs = [], current, word, flow = false, place = 'Scottsdale, AZ', coords = '33.4942° N 111.9261° W' } = Astro.props;
-const big = (word ?? current ?? '').toUpperCase();
+import cov from '../data/coverage-map.json';
+import { HOME } from '../data/places';
+interface Props { title: string; lead?: string; crumbs?: { label: string; href: string }[]; current?: string; flow?: boolean; place?: string; coords?: string; art?: string }
+/* place and coords: the location line in the HUD, the Chandler office to match the pin on the map */
+const { title, lead, crumbs = [], current, flow = false, place = 'Chandler, AZ', coords = '33.3062° N 111.8413° W', art } = Astro.props;
+/* breadcrumb trail for Google: Home > ... > this page */
+const trail = current ? [{ label: 'Home', href: '/' }, ...crumbs, { label: current, href: Astro.url.pathname }] : [];
+const crumbLd = trail.length ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, Astro.site).href })) } : null;
+const hx = ((HOME.lon - cov.lon0) / (cov.lon1 - cov.lon0)) * 100, hy = ((cov.lat0 - HOME.lat) / (cov.lat0 - cov.lat1)) * 100;
 ---
+{crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
 <section class:list={['phd gridbg', { 'phd-flow': flow }]}>
-  {big && <div class="phd-word" aria-hidden="true">{big}</div>}
+  {art === 'map' ? (
+  <div class="phd-map" aria-hidden="true" style={`aspect-ratio:${cov.w}/${cov.h};--hx:${hx.toFixed(2)}%;--hy:${hy.toFixed(2)}%`}>
+      <img src="/maps/valley-streets.svg" alt="" width={cov.w} height={cov.h} decoding="async" />
+      <i class="phd-pin"></i><span class="phd-pin-l hud">{HOME.n}</span>
+  </div>
+  ) : null}
   <div class="wrap phd-in">
     <div class="phd-hud">
       {current && <nav aria-label="Breadcrumb" class="crumbs"><ol>{[{ label: 'Home', href: '/' }, ...crumbs].map((c) => <li><a href={c.href}>{c.label}</a></li>)}<li aria-current="page">{current}</li></ol></nav>}

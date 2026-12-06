@@ -3,17 +3,17 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ServicePanel from '../../components/ServicePanel.astro';
 import CtaPanel from '../../components/CtaPanel.astro';
-import FieldGallery from '../../components/FieldGallery.astro';
+import Work from '../../components/Work.astro';
 import { addons } from '../../data/site';
 ---
-<Base title="Electrical services" description="Troubleshooting and repairs, residential and commercial electrical, panel upgrades, EV chargers, circuits, lighting and new construction across Scottsdale and the Valley.">
+<Base title="Electrical services in Scottsdale, Chandler and Phoenix" description="Troubleshooting and repairs, residential and commercial electrical, panel upgrades, EV chargers, circuits, lighting and new construction across Scottsdale and the Valley, with photos of our work.">
   <PageHead title='Every kind of electrical work' lead="Homes and businesses, small repairs to full builds." current="Services" flow>
     <div slot="after" data-on><ServicePanel /></div>
   </PageHead>
+  <Work />
   <section class="sec tight addons-sec"><div class="wrap">
     <div class="addons" data-on><h2 class="addons-t t-h3">Add to any visit</h2><ul>{addons.map((a) => <li>{a}</li>)}</ul></div>
   </div></section>
-  <FieldGallery title="On the job" />
   <CtaPanel title='Not sure which service you need?' text="Describe the problem or send a photo." />
 </Base>
 <style is:global>

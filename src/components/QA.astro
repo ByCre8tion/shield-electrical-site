@@ -1,14 +1,25 @@
 ---
 /* Questions as a numbered ledger: hairlines, no boxes. The open row lights its number and a line
-   of current runs under the question. */
-interface Props { items: { q: string; a: string }[]; start?: number }
+   of current runs under the question. Each question has its own address (#its-words), so a link or
+   a search result can open that exact answer; `more` adds a link to the full guide. */
+interface Props { items: { q: string; a: string; more?: string }[]; start?: number }
 const { items, start = 1 } = Astro.props;
+const slug = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').slice(0, 8).join('-');
 ---
 <div class="qa" data-on>
   {items.map((f, i) => (
-    <details>
+    <details id={slug(f.q)}>
       <summary><span class="qa-n val">{String(start + i).padStart(2, '0')}</span><span class="qa-q">{f.q}</span><span class="qa-x" aria-hidden="true"></span><span class="qa-line" aria-hidden="true"></span></summary>
-      <p class="ans">{f.a}</p>
+      <p class="ans">{f.a}{f.more && <> <a class="link qa-more" href={f.more}>Read the full guide</a></>}</p>
     </details>
   ))}
 </div>
+<script>
+  /* arriving on #a-question opens that answer */
+  const openHash = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView({ block: 'center' }); } };
+  openHash(); addEventListener('hashchange', openHash);
+</script>
+<style is:global>
+.qa-more{color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--seam-2)}
+@media (hover:hover){.qa-more:hover{border-color:var(--volt)}}
+</style>

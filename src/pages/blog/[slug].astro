@@ -11,9 +11,11 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const site = Astro.site!;
 const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.summary || undefined, datePublished: post.date, dateModified: post.updated ? new Date(post.updated).toISOString() : post.date, image: post.cover ? new URL(post.cover, site).href : undefined, author: { '@type': 'Organization', name: 'Shield Electrical' }, publisher: { '@type': 'Organization', name: 'Shield Electrical', logo: { '@type': 'ImageObject', url: new URL('/brand/shield-logo.svg', site).href } }, mainEntityOfPage: new URL(`/blog/${post.slug}/`, site).href };
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Blog', '/blog/'], [post.title, `/blog/${post.slug}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(p, site).href })) };
 ---
 <Base title={post.title} description={post.summary || `${post.title}, from the Shield Electrical blog.`} image={post.cover || undefined} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <PostView post={post} />
 </Base>
 <script>

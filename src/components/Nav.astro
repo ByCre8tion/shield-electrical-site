@@ -2,8 +2,8 @@
 import { company, nav } from '../data/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
-const main = nav.filter((l) => ['/', '/services/', '/gallery/', '/about/', '/service-areas/', '/blog/', '/faq/', '/careers/'].includes(l.href));
-const primary = nav.filter((l) => ['/', '/services/', '/gallery/', '/about/', '/blog/'].includes(l.href));
+const main = nav.filter((l) => ['/', '/services/', '/about/', '/service-areas/', '/blog/', '/faq/', '/careers/'].includes(l.href));
+const primary = nav.filter((l) => ['/', '/services/', '/about/', '/service-areas/', '/blog/'].includes(l.href));
 const secondary = nav.filter((l) => !primary.includes(l));
 const cur = (h: string) => ((h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined);
 ---

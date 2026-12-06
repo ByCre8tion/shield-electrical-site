@@ -237,19 +237,47 @@ function forms() {
       const bad = fields.filter((f) => !check(f));
       if (bad.length) { form.dispatchEvent(new CustomEvent('form:bad', { detail: bad[0] })); bad[0].focus(); return; }
       const btn = $('button[type=submit]', form), lab = $('[data-btn-label]', btn) || btn, label = lab.textContent;
-      btn.disabled = true; btn.setAttribute('aria-busy', 'true'); lab.textContent = 'Sending…';
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true'); lab.textContent = lab === btn ? 'Sending…' : 'Sending';
+      const stopLed = lab === btn ? () => {} : led(btn);
       try {
         const ep = form.dataset.endpoint;
         if (ep) { const r = await fetch(ep, { method: 'POST', body: new FormData(form) }); if (!r.ok) throw new Error('send'); }
-        else await new Promise((r) => setTimeout(r, 700)); /* Not connected yet */
+        else await new Promise((r) => setTimeout(r, 1600)); /* Not connected yet */
+        stopLed();
         const done = $('[data-done]', form.parentElement);
         form.hidden = true; if (done) { done.hidden = false; done.focus(); }
       } catch (err) {
         const fe = $('[data-form-err]', form); if (fe) fe.textContent = 'That did not send. Please try again or call us.';
       }
-      btn.disabled = false; btn.removeAttribute('aria-busy'); lab.textContent = label;
+      stopLed(); btn.disabled = false; btn.removeAttribute('aria-busy'); lab.textContent = label;
     });
   });
+}
+
+/* The sending light: a 5 by 5 grid of LEDs in the button. It cycles a pulse from the centre, a dot
+   running the edge and a scatter; lit dots fade out on their own (CSS), which leaves the glow trail.
+   Returns a stop function. */
+function led(btn) {
+  const box = document.createElement('span'); box.className = 'ldm'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<i></i>'.repeat(25);
+  const dots = [...box.children];
+  btn.classList.add('is-led'); btn.prepend(box);
+  const ring = (r) => { const o = []; for (let y = 2 - r; y <= 2 + r; y++) for (let x = 2 - r; x <= 2 + r; x++) if (Math.max(Math.abs(x - 2), Math.abs(y - 2)) === r) o.push(y * 5 + x); return o; };
+  const edge = [0, 1, 2, 3, 4, 9, 14, 19, 24, 23, 22, 21, 20, 15, 10, 5];
+  const inner = [6, 7, 8, 13, 18, 17, 16, 11];
+  const frames = [
+    ...[0, 1, 2, 1, 0, 1, 2].map((r) => [ring(r), 95]),
+    [[], 120],
+    ...edge.map((d, n) => [[d, inner[Math.floor(n / 2)]], 55]),
+    [[12], 110],
+    ...Array.from({ length: 8 }, (_, n) => [[(n * 7 + 3) % 25, (n * 11 + 17) % 25, (n * 13 + 5) % 25], 85]),
+  ];
+  const show = (lit) => dots.forEach((d, n) => d.classList.toggle('on', lit.includes(n)));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show([...ring(0), ...ring(1)]); return () => { box.remove(); btn.classList.remove('is-led'); }; }
+  let f = 0, t = 0;
+  const tick = () => { const [lit, ms] = frames[f++ % frames.length]; show(lit); t = window.setTimeout(tick, ms); };
+  tick();
+  return () => { clearTimeout(t); box.remove(); btn.classList.remove('is-led'); };
 }
 
 function reviews() {

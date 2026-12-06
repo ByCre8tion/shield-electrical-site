@@ -50,8 +50,13 @@
     ],
     "redirects": [
       {
+        "source": "/gallery{,/**}",
+        "destination": "/services/",
+        "type": 301
+      },
+      {
         "source": "/projects{,/**}",
-        "destination": "/gallery/",
+        "destination": "/services/",
         "type": 301
       },
       {

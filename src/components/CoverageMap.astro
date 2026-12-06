@@ -2,19 +2,19 @@
 /* Coverage map: the real Valley street grid (OpenStreetMap: freeways, arterials, rivers) with our
    Chandler office at the centre and its city limits lit gold. Scottsdale, Phoenix and Paradise Valley
    are the main cities (gold dots); every other city is named with its distance from the office.
-   Pointing at a city outlines it and draws the straight line from Chandler. */
-import { company } from '../data/site';
+   Pointing at a city outlines it and draws the straight line from Chandler. Choosing one (the list or
+   its name on the map) flies the map to that city and shows its card; choosing it again, Show all or
+   Escape flies back out.
+   Pocket map: the map starts folded like a paper map with a Shield cover and unfolds (four panels, an
+   accordion, one continuous move) when it scrolls into view or is tapped. The paper is a still image of
+   this same map (public/maps/valley-paper.webp), so the swap to the live map is seamless. */
+import { company, areas } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { variant?: 'full' | 'home' }
+const { variant = 'full' } = Astro.props;
 import map from '../data/coverage-map.json';
 
-const HOME = { n: 'Chandler', lat: 33.3062, lon: -111.8413 };
-const KEY = ['Scottsdale', 'Phoenix', 'Paradise Valley'];
-const places: [string, number, number][] = [
-  ['Scottsdale', 33.4942, -111.9261], ['Phoenix', 33.4484, -112.074], ['Paradise Valley', 33.5431, -111.9426],
-  ['Tempe', 33.4255, -111.94], ['Mesa', 33.4152, -111.8315], ['Gilbert', 33.3528, -111.789],
-  ['Fountain Hills', 33.6117, -111.7174], ['Glendale', 33.5387, -112.186], ['Rio Verde', 33.7225, -111.6757],
-  ['Peoria', 33.5806, -112.2374], ['Cave Creek', 33.8333, -111.9507], ['Anthem', 33.8673, -112.1468],
-  ['Gold Canyon', 33.3714, -111.4368], ['Coolidge', 32.9778, -111.5176],
-];
+import { HOME, KEY, places } from '../data/places';
 const { w: W, h: H, lon0, lon1, lat0, lat1 } = map;
 const cities = map.cities as Record<string, string>;
 const X = (lon: number) => ((lon - lon0) / (lon1 - lon0)) * W;
@@ -32,59 +32,129 @@ const onMap = pts.filter((p) => p.on);
 const offMap = pts.filter((p) => !p.on);
 const mi = (d: number) => `${Math.max(1, Math.round(d))} mi`;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+/* a label's place as a plain number of percent, so the camera can move it: --x, --y */
+const at = (x: number, y: number) => `--x:${((x / W) * 100).toFixed(3)};--y:${((y / H) * 100).toFixed(3)}`;
 const tenMi = (10 / (69.17 * k)) / (lon1 - lon0); /* 10 miles as a share of the map width */
 const byDist = (list: typeof pts) => [...list].sort((a, b) => a.d - b.d);
+const byName = new Map(pts.map((p) => [p.n, p]));
+const others = areas.filter((a) => a !== HOME.n && !KEY.includes(a)).map((a) => byName.get(a)!).filter(Boolean);
+const keyPts = KEY.map((a) => byName.get(a)!).filter(Boolean);
+/* every city button carries its own name and distance, so the card works from any of them */
+const cd = (p: (typeof pts)[number]) => ({ 'data-n': p.n, 'data-d': mi(p.d), 'data-key': p.key ? '1' : undefined });
 const groups = [
   { t: 'Main cities', list: byDist(pts.filter((p) => p.key)) },
   { t: 'Across the Valley', list: byDist(pts.filter((p) => !p.key)) },
 ];
 ---
-<div class="cs" data-cs style={`--hx:${pct(hx, W)};--hy:${pct(hy, H)}`}>
+<div class:list={['cs is-folded', { 'cs-v-home': variant === 'home' }]} data-cs style={`--hx:${pct(hx, W)};--hy:${pct(hy, H)}`}>
   <div class="cs-stage">
-    <div class="cs-map" style={`aspect-ratio:${W}/${H}`}>
-      <img class="cs-streets" src="/maps/valley-streets.svg" alt="" width={W} height={H} loading="lazy" decoding="async" />
-      <svg class="cs-ov" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-        <defs>
-          <radialGradient id="cs-glow"><stop offset="0" stop-color="#F2CF4A" stop-opacity=".45" /><stop offset="1" stop-color="#F2CF4A" stop-opacity="0" /></radialGradient>
-        </defs>
-        {pts.filter((p) => p.shape).map((p) => <path d={p.shape} class:list={['cs-city', { 'is-key': p.key }]} data-cs-i={p.i} />)}
-        <path d={cities[HOME.n]} class="cs-home-area" />
-        <line class="cs-line" x1={hx} y1={hy} x2={hx} y2={hy} data-cs-line />
-        <circle cx={hx} cy={hy} r="40" fill="url(#cs-glow)" class="cs-core" />
-        {onMap.map((p) => (
-          <g class:list={['cs-pt', { 'is-key': p.key }]} data-cs-i={p.i}>
-            <circle cx={p.x} cy={p.y} r="9" class="cs-halo" />
-            <circle cx={p.x} cy={p.y} r={p.key ? 5 : 3.6} class="cs-dot" />
-          </g>
-        ))}
-        <circle cx={hx} cy={hy} r="13" class="cs-home-ring" />
-        <circle cx={hx} cy={hy} r="6.5" class="cs-home" />
-      </svg>
+    <div class="cs-sheet">
+    <div class="cs-map" id="cs-map" style={`aspect-ratio:${W}/${H}`} data-w={W} data-h={H}>
+      <div class="cs-cam">
+        <img class="cs-streets" src="/maps/valley-streets.svg" alt="" width={W} height={H} loading="lazy" decoding="async" />
+        <svg class="cs-ov" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+          <defs>
+            <radialGradient id="cs-glow"><stop offset="0" stop-color="#F2CF4A" stop-opacity=".45" /><stop offset="1" stop-color="#F2CF4A" stop-opacity="0" /></radialGradient>
+          </defs>
+          {pts.filter((p) => p.shape).map((p) => <path d={p.shape} class:list={['cs-city', { 'is-key': p.key }]} data-cs-i={p.i} />)}
+          <path d={cities[HOME.n]} class="cs-home-area" />
+          <line class="cs-line" x1={hx} y1={hy} x2={hx} y2={hy} data-cs-line />
+          <circle cx={hx} cy={hy} r="40" fill="url(#cs-glow)" class="cs-core" />
+          {onMap.map((p) => (
+            <g class:list={['cs-pt', { 'is-key': p.key }]} data-cs-i={p.i}>
+              <circle cx={p.x} cy={p.y} r="9" class="cs-halo" />
+              <circle cx={p.x} cy={p.y} r={p.key ? 5 : 3.6} class="cs-dot" />
+            </g>
+          ))}
+          <circle cx={hx} cy={hy} r="13" class="cs-home-ring" />
+          <circle cx={hx} cy={hy} r="6.5" class="cs-home" />
+        </svg>
+      </div>
 
-      <span class="cs-l cs-l-home" style={`left:${pct(hx, W)};top:${pct(hy, H)}`}><b>{HOME.n}</b><small>Our office</small></span>
+      <span class="cs-l cs-l-home" style={at(hx, hy)}><b>{HOME.n}</b><small>Our office</small></span>
       {onMap.map((p) => (
-        <button type="button" class:list={['cs-l', `s-${p.side}`, { 'is-key': p.key }]} data-cs-i={p.i} data-x={p.x} data-y={p.y} style={`left:${pct(p.x, W)};top:${pct(p.y, H)}`}>
+        <button type="button" class:list={['cs-l', `s-${p.side}`, { 'is-key': p.key }]} data-cs-i={p.i} {...cd(p)} data-x={p.x} data-y={p.y} aria-pressed="false" style={at(p.x, p.y)}>
           <span>{p.n}</span><span class="val">{mi(p.d)}</span>
         </button>
       ))}
       {offMap.map((p) => (
-        <button type="button" class:list={['cs-off', { 'at-r': p.x > W * 0.7 }]} data-cs-i={p.i} style={p.x > W * 0.7 ? undefined : `left:${pct(Math.max(p.x, 40), W)}`}>
+        <button type="button" class:list={['cs-off', { 'at-r': p.x > W * 0.7 }]} data-cs-i={p.i} {...cd(p)} aria-pressed="false" style={p.x > W * 0.7 ? undefined : `left:${pct(Math.max(p.x, 40), W)}`}>
           <span>{p.n}</span><span class="val">{mi(p.d)}</span>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
       ))}
       <span class="cs-n val" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 2 12 13 8 10.5 4 13Z" fill="currentColor" /></svg>N</span>
       <span class="cs-scale val" aria-hidden="true" style={`--w:${(tenMi * 100).toFixed(2)}%`}><i></i>10 mi</span>
+      <div class="cs-chip" data-cs-chip>
+        <div aria-live="polite">
+          <p class="cs-chip-n" data-chip-n></p>
+          <p class="cs-chip-m"><span data-chip-k></span><span aria-hidden="true"> · </span><span class="val" data-chip-d></span> from our {HOME.n} office</p>
+        </div>
+        <div class="cs-chip-acts">
+          <a class="cs-chip-book" href="/contact/" data-chip-book><span>Book in <span data-chip-bn></span></span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          <button type="button" class="cs-chip-x" data-cs-reset><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.5 6V2.5H6M13.5 6V2.5H10M2.5 10v3.5H6M13.5 10v3.5H10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>Show all</button>
+        </div>
+      </div>
     </div>
+    <div class="pm" data-pm aria-hidden="true">
+      <div class="pm-track">
+        <div class="pm-p pm-p0"><div class="pm-f"></div><div class="pm-b"></div>
+          <div class="pm-p pm-p1"><div class="pm-f"></div>
+            <div class="pm-b pm-in">
+              <p class="pm-h">Key</p>
+              <ul class="pm-key">
+                <li><i class="k-home"></i>Our office</li><li><i class="k-key"></i>Main cities</li><li><i class="k-city"></i>City we serve</li>
+                <li><i class="k-line"></i>Straight line from {HOME.n}</li><li><i class="k-area"></i>City limits</li>
+              </ul>
+            </div>
+            <div class="pm-p pm-p2"><div class="pm-f"></div>
+              <div class="pm-b pm-in">
+                <p class="pm-h">Good to know</p>
+                <dl class="pm-dl">
+                  <div><dt>Office</dt><dd>{company.address}, {company.city}</dd></div>
+                  <div><dt>Hours</dt><dd>{company.hours}</dd></div>
+                  <div><dt>Farther out</dt><dd>We travel more than 100 miles for the right job.</dd></div>
+                  <div><dt>Call or text</dt><dd class="val">{company.phone}</dd></div>
+                </dl>
+              </div>
+              <div class="pm-p pm-p3"><div class="pm-f"></div>
+                <div class="pm-b pm-cover">
+                  <img class="pm-mark" src="/brand/mark.svg" alt="" width="40" height="40" />
+                  <p class="pm-t">Service<br />map</p>
+                  <p class="pm-sub hud">Phoenix Valley</p>
+                  <div class="pm-thumb"></div>
+                  <p class="pm-meta hud">{places.length + 1} cities<br />from {HOME.n}</p>
+                  <p class="pm-cue"><span>Unfold</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <noscript><style>.cs .pm{display:none}.cs .cs-map{visibility:visible}.cs .cs-map *{opacity:1}</style></noscript>
   </div>
 
+  {variant === 'home' ? (
+  <div class="cs-side cs-side-home">
+    <p class="cov-big"><span class="cov-n">{areas.length}</span> cities across the Valley</p>
+    <dl class="cov-list">
+      <div><dt><i class="cov-k is-home" aria-hidden="true"></i>Our office</dt><dd>{HOME.n}</dd></div>
+      <div><dt><i class="cov-k is-key" aria-hidden="true"></i>Main cities</dt><dd class="cov-picks">{keyPts.map((p) => <button type="button" class="cov-pick is-key" data-cs-i={p.i} {...cd(p)} aria-pressed="false" aria-controls="cs-map">{p.n}</button>)}</dd></div>
+      <div><dt><i class="cov-k" aria-hidden="true"></i>Also</dt><dd class="cov-picks">{others.map((p) => <button type="button" class="cov-pick" data-cs-i={p.i} {...cd(p)} aria-pressed="false" aria-controls="cs-map">{p.n}</button>)}</dd></div>
+    </dl>
+    <p class="cov-note">Tap a city to see it on the map. Farther out? Ask us, we travel.</p>
+    <a class="btn btn-line" href="/service-areas/">See every city we cover <Icon name="arrow-right" size={18} class="ico-go" /></a>
+  </div>
+  ) : (
   <div class="cs-side">
     <p class="label">Straight line from our {HOME.n} office</p>
     {groups.map((g) => (
       <div class="cs-group">
         <p class="cs-gt"><span>{g.t}</span><span class="val">{g.list.length}</span></p>
         <ol class:list={['cs-list', { 'is-key': g.list[0]?.key }]}>
-          {g.list.map((p) => <li><button type="button" data-cs-i={p.i} class:list={{ 'is-key': p.key }}><span class="cs-nm">{p.n}</span><span class="val cs-mi">{mi(p.d)}</span></button></li>)}
+          {g.list.map((p) => <li><button type="button" data-cs-i={p.i} {...cd(p)} aria-pressed="false" aria-controls="cs-map" class:list={{ 'is-key': p.key }}><span class="cs-nm">{p.n}</span><span class="val cs-mi">{mi(p.d)}</span></button></li>)}
         </ol>
       </div>
     ))}
@@ -92,29 +162,141 @@ const groups = [
     <p class="small cs-note">Outside these 15? We travel more than 100 miles for the right job. Call <a class="link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
     <p class="cs-src">Map data © OpenStreetMap contributors</p>
   </div>
+  )}
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-cs]').forEach((root) => {
+    const live = root.querySelector<HTMLElement>('.cs-map')!, pm = root.querySelector<HTMLElement>('[data-pm]')!;
+    const W = +live.dataset.w!, H = +live.dataset.h!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const all = [...root.querySelectorAll<HTMLElement | SVGElement>('[data-cs-i]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('button[data-cs-i]')];
     const line = root.querySelector<SVGLineElement>('[data-cs-line]')!;
-    const pos = new Map<string, [string, string]>();
-    root.querySelectorAll<HTMLElement>('.cs-l[data-x]').forEach((b) => pos.set(b.dataset.csI!, [b.dataset.x!, b.dataset.y!]));
+    const pos = new Map<string, [number, number]>();
+    root.querySelectorAll<HTMLElement>('.cs-l[data-x]').forEach((b) => pos.set(b.dataset.csI!, [+b.dataset.x!, +b.dataset.y!]));
+    const info = new Map<string, { n: string; d: string; key: boolean }>();
+    btns.forEach((b) => { if (b.dataset.n) info.set(b.dataset.csI!, { n: b.dataset.n, d: b.dataset.d!, key: b.dataset.key === '1' }); });
+
+    let sel: string | null = null;
     const hot = (i: string | null) => {
       all.forEach((el) => el.classList.toggle('hot', i !== null && el.dataset.csI === i));
       const p = i !== null ? pos.get(i) : undefined;
       root.classList.toggle('has-line', !!p);
-      if (p) { line.setAttribute('x2', p[0]); line.setAttribute('y2', p[1]); }
+      if (p) { line.setAttribute('x2', String(p[0])); line.setAttribute('y2', String(p[1])); }
     };
-    root.querySelectorAll<HTMLElement>('button[data-cs-i]').forEach((b) => {
-      b.addEventListener('pointerenter', () => hot(b.dataset.csI!)); b.addEventListener('focus', () => hot(b.dataset.csI!));
-      b.addEventListener('pointerleave', () => hot(null)); b.addEventListener('blur', () => hot(null));
+
+    /* Camera: --z is the zoom, --tx/--ty move the map in percent of its size. They are registered
+       properties, so they ease, and the names (outside the camera) are placed from the same values,
+       so they ride along without growing. */
+    let camT = 0;
+    const camera = (z: number, cx: number, cy: number) => {
+      const tx = Math.min(0, Math.max(1 - z, 0.5 - (z * cx) / W)) * 100;
+      const ty = Math.min(0, Math.max(1 - z, 0.5 - (z * cy) / H)) * 100;
+      root.classList.add('is-moving'); clearTimeout(camT);
+      camT = window.setTimeout(() => root.classList.remove('is-moving'), still ? 0 : 1050);
+      live.style.setProperty('--z', z.toFixed(4)); live.style.setProperty('--tx', tx.toFixed(3)); live.style.setProperty('--ty', ty.toFixed(3));
+      root.classList.toggle('is-zoomed', z > 1);
+    };
+    /* fit the city's limits with room around them; a city too big to fit centres on its name */
+    const frame = (i: string) => {
+      const p = pos.get(i);
+      if (!p) return camera(1, W / 2, H / 2);
+      const shape = root.querySelector<SVGGraphicsElement>(`.cs-city[data-cs-i="${i}"]`);
+      let z = 2.6, cx = p[0], cy = p[1];
+      if (shape) {
+        const b = shape.getBBox(), fit = Math.min(W / (b.width * 1.6), H / (b.height * 1.6));
+        z = Math.min(3.2, Math.max(1.6, fit));
+        if (fit >= 1.6) { cx = b.x + b.width / 2; cy = b.y + b.height / 2; }
+      }
+      camera(z, cx, cy);
+    };
+    const chip = { n: root.querySelector<HTMLElement>('[data-chip-n]')!, k: root.querySelector<HTMLElement>('[data-chip-k]')!, d: root.querySelector<HTMLElement>('[data-chip-d]')!, bn: root.querySelector<HTMLElement>('[data-chip-bn]')!, book: root.querySelector<HTMLAnchorElement>('[data-chip-book]')! };
+    const select = (i: string | null) => {
+      sel = i; hot(i);
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.csI === i)));
+      root.classList.toggle('is-sel', i !== null);
+      if (i === null) return camera(1, W / 2, H / 2);
+      const c = info.get(i)!;
+      chip.n.textContent = c.n; chip.k.textContent = c.key ? 'Main city' : 'City we serve'; chip.d.textContent = c.d;
+      /* the card books that city: the booking form opens with it filled in */
+      chip.bn.textContent = c.n; chip.book.href = `/contact/?city=${encodeURIComponent(c.n)}`;
+      frame(i);
+    };
+
+    /* Pocket map. is-folded: the card. Unfolding is one Web Animation per panel, sampled from the same
+       angle, so the paper stays centred the whole way. is-open: the live map under the paper. */
+    let open = false, started = false, touched = false, pending: string | null = null;
+    live.inert = true;
+    const paper = new Promise<void>((res) => { const im = new Image(); im.src = '/maps/valley-paper.webp'; im.decode().then(() => res(), () => res()); window.setTimeout(res, 1500); });
+    const done = () => {
+      open = true; live.inert = false; root.classList.add('is-open');
+      if (pending !== null) { const i = pending; pending = null; select(i); }
+    };
+    const unfold = () => {
+      if (started) return; started = true;
+      if (still) { root.classList.remove('is-folded'); done(); return; }
+      paper.then(() => requestAnimationFrame(() => {
+        const track = pm.querySelector<HTMLElement>('.pm-track')!;
+        const [p1, p2, p3] = ['.pm-p1', '.pm-p2', '.pm-p3'].map((s) => pm.querySelector<HTMLElement>(s)!);
+        const t: Keyframe[] = [], a: Keyframe[] = [], b: Keyframe[] = [];
+        for (let s = 0; s <= 32; s++) {
+          const u = s / 32, th = 180 * (1 - u), c = Math.cos((th * Math.PI) / 180);
+          const span = c >= 0 ? 2 * (1 + c) : 2 + c; /* how many panel widths the paper covers right now */
+          t.push({ transform: `translateX(${((2 - span / 2) * 25).toFixed(3)}%)` });
+          a.push({ transform: `rotateY(${(-th).toFixed(2)}deg) translateZ(${(u - 1).toFixed(3)}px)` });
+          b.push({ transform: `rotateY(${th.toFixed(2)}deg) translateZ(${(1 - u).toFixed(3)}px)` });
+        }
+        const opt: KeyframeAnimationOptions = { duration: 1800, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'both' };
+        const anims = [track.animate(t, opt), p1.animate(a, opt), p2.animate(b, opt), p3.animate(a, opt)];
+        root.classList.remove('is-folded'); /* the shading fades over the same time */
+        /* the names start fading in while the paper settles its last few degrees */
+        window.setTimeout(done, 1800 * 0.88);
+        anims[0].finished.then(() => anims.forEach((x) => x.cancel()), () => {});
+      }));
+    };
+    pm.addEventListener('click', () => { touched = true; unfold(); });
+
+    btns.forEach((b) => {
+      const i = b.dataset.csI!, inList = !!b.closest('.cs-side');
+      b.addEventListener('pointerenter', () => { hot(i); if (inList) unfold(); });
+      b.addEventListener('focus', () => { hot(i); if (inList) unfold(); });
+      b.addEventListener('pointerleave', () => hot(sel)); b.addEventListener('blur', () => hot(sel));
+      b.addEventListener('click', () => {
+        touched = true;
+        const next = sel === i ? null : i;
+        /* on a phone the list sits under the map: bring the map up to show the city */
+        if (next !== null && inList) {
+          const r = live.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > innerHeight) live.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+        }
+        if (open) select(next); else { pending = next; unfold(); }
+      });
     });
+    root.querySelector<HTMLButtonElement>('[data-cs-reset]')!.addEventListener('click', () => {
+      const was = sel; select(null);
+      root.querySelector<HTMLElement>(`.cs-side button[data-cs-i="${was}"]`)?.focus({ preventScroll: true });
+    });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel !== null) { e.preventDefault(); select(null); } });
+
+    if (still) { unfold(); return; }
+    /* unfolds by itself the first time most of it is on screen */
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      window.setTimeout(() => { if (!touched) unfold(); }, 450);
+    }, { threshold: 0.55 }).observe(pm);
   });
 </script>
 <style is:global>
+@property --z{syntax:'<number>';inherits:true;initial-value:1}
+@property --tx{syntax:'<number>';inherits:true;initial-value:0}
+@property --ty{syntax:'<number>';inherits:true;initial-value:0}
 .cs{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,2.4vw,36px);align-items:start}
 .cs-stage{position:relative;min-width:0}
-.cs-map{position:relative;border:1px solid var(--seam);border-radius:var(--r-panel);background:radial-gradient(120% 90% at var(--hx) var(--hy),#121314 0%,#0b0b0c 70%);box-shadow:var(--hl);overflow:hidden;isolation:isolate}
+.cs-map{position:relative;border:1px solid var(--seam);border-radius:var(--r-panel);background:radial-gradient(120% 90% at var(--hx) var(--hy),#121314 0%,#0b0b0c 70%);box-shadow:var(--hl);overflow:hidden;isolation:isolate;
+  --cam:cubic-bezier(.65,0,.35,1);transition:--z .95s var(--cam),--tx .95s var(--cam),--ty .95s var(--cam)}
+/* the camera: streets and shapes zoom together; dots keep their size */
+.cs-cam{position:absolute;inset:0;transform-origin:0 0;transform:translate(calc(var(--tx,0) * 1%),calc(var(--ty,0) * 1%)) scale(var(--z,1))}
+.cs.is-moving .cs-cam,.cs.is-moving .cs-streets{will-change:transform}
 .cs-streets,.cs-ov{position:absolute;inset:0;width:100%;height:100%}
 .cs-streets{opacity:.95;-webkit-mask-image:radial-gradient(85% 85% at var(--hx) var(--hy),#000 55%,transparent 100%);mask-image:radial-gradient(85% 85% at var(--hx) var(--hy),#000 55%,transparent 100%)}
 .cs-city{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;transition:fill .3s var(--ease-out),stroke .3s var(--ease-out)}
@@ -124,8 +306,9 @@ const groups = [
 .cs-line{stroke:var(--volt);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .2s var(--ease-out)}
 .cs.has-line .cs-line{opacity:1}
 .cs-core{animation:cs-breathe 4s ease-in-out infinite}
+.cs-dot,.cs-halo,.cs-home,.cs-home-ring{transform-box:fill-box;transform-origin:center;transform:scale(calc(1 / var(--z,1)))}
 .cs-home{fill:var(--volt);filter:drop-shadow(0 0 6px rgba(242,207,74,.9))}
-.cs-home-ring{fill:none;stroke:rgba(242,207,74,.6);stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:cs-pulse 3s var(--ease-out) infinite}
+.cs-home-ring{fill:none;stroke:rgba(242,207,74,.6);stroke-width:1.2;vector-effect:non-scaling-stroke;animation:cs-pulse 3s var(--ease-out) infinite}
 .cs-dot{fill:#d9d6cc;stroke:#0b0b0c;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:fill .25s var(--ease-out)}
 .cs-pt.is-key .cs-dot{fill:var(--volt);filter:drop-shadow(0 0 5px rgba(242,207,74,.7))}
 .cs-halo{fill:rgba(242,207,74,0);stroke:rgba(242,207,74,0);vector-effect:non-scaling-stroke;transition:fill .25s var(--ease-out),stroke .25s var(--ease-out)}
@@ -133,40 +316,143 @@ const groups = [
 .cs-pt.hot .cs-halo{fill:rgba(242,207,74,.16);stroke:rgba(242,207,74,.7)}
 @keyframes cs-pulse{0%{scale:1;opacity:1}100%{scale:2.4;opacity:0}}
 @keyframes cs-breathe{50%{opacity:.55}}
-.cs-l{position:absolute;display:inline-flex;align-items:baseline;gap:7px;padding:3px 6px;border-radius:6px;font:500 .8125rem/1.2 var(--display);color:var(--ink-2);white-space:nowrap;text-shadow:0 1px 6px #0b0b0c,0 0 2px #0b0b0c;transition:color .2s var(--ease-out),background-color .2s var(--ease-out)}
-.cs-l .val{font-size:.6875rem;color:var(--ink-3);transition:color .2s var(--ease-out)}
+/* names sit outside the camera, placed from the same numbers, so they move with the map but never grow */
+.cs-l{position:absolute;left:calc((var(--tx,0) + var(--z,1) * var(--x)) * 1%);top:calc((var(--ty,0) + var(--z,1) * var(--y)) * 1%);display:inline-flex;align-items:baseline;gap:7px;padding:3px 6px;border-radius:6px;font:500 .8125rem/1.2 var(--display);color:var(--ink-2);white-space:nowrap;text-shadow:0 1px 6px #0b0b0c,0 0 2px #0b0b0c;transition:color .2s var(--ease-out),background-color .2s var(--ease-out),opacity .45s var(--ease-out)}
+.cs-l .val{font-size:.75rem;color:var(--ink-3);transition:color .2s var(--ease-out)}
 .cs-l.s-r{translate:8px -50%}.cs-l.s-l{translate:calc(-100% - 8px) -50%}.cs-l.s-t{translate:-50% calc(-100% - 8px)}.cs-l.s-b{translate:-50% 8px}
 .cs-l.is-key{font-size:.9375rem;color:var(--volt-hi)}.cs-l.is-key .val{color:var(--ink-2)}
 .cs-l.hot,.cs-l:focus-visible{color:var(--volt-hi);background:rgba(11,11,12,.75)}.cs-l.hot .val{color:var(--volt)}
 .cs-l-home{flex-direction:column;align-items:flex-start;gap:1px;translate:18px -50%;color:var(--ink);pointer-events:none}
-.cs-l-home b{font-weight:500;font-size:1.1875rem;color:var(--volt-hi)}.cs-l-home small{font-size:.6875rem;color:var(--ink-2)}
-.cs-off{position:absolute;bottom:14px;translate:-50% 0;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--seam-2);border-radius:999px;background:rgba(11,11,12,.8);font:500 .8125rem/1 var(--display);color:var(--ink-2);white-space:nowrap;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.cs-l-home b{font-weight:500;font-size:1.1875rem;color:var(--volt-hi)}.cs-l-home small{font-size:.75rem;color:var(--ink-2)}
+.cs-off{position:absolute;bottom:14px;translate:-50% 0;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--seam-2);border-radius:999px;background:rgba(11,11,12,.8);font:500 .8125rem/1 var(--display);color:var(--ink-2);white-space:nowrap;transition:color .2s var(--ease-out),border-color .2s var(--ease-out),opacity .45s var(--ease-out)}
 .cs-off.at-r{right:14px;translate:none}.cs-off .val{font-size:.6875rem;color:var(--ink-3)}.cs-off svg{color:var(--volt)}
 .cs-off.hot,.cs-off:focus-visible{color:var(--volt-hi);border-color:rgba(242,207,74,.55)}
 .cs-n{position:absolute;top:16px;right:18px;display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;color:var(--ink-3)}
-.cs-scale{position:absolute;left:18px;top:16px;display:flex;flex-direction:column;gap:6px;width:var(--w);font-size:.6875rem;color:var(--ink-3)}
+.cs-scale{position:absolute;left:18px;top:16px;display:flex;flex-direction:column;gap:6px;width:var(--w);font-size:.6875rem;color:var(--ink-3);transition:opacity .3s var(--ease-out)}
 .cs-scale i{display:block;height:6px;border:1px solid var(--ink-3);border-top:0}
+.cs.is-sel .cs-scale{opacity:0}
+/* the chosen city's card */
+.cs-chip{position:absolute;left:14px;top:14px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(100% - 28px);padding:12px 14px;border:1px solid rgba(242,207,74,.32);border-radius:12px;background:rgba(11,11,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:var(--hl);
+  opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .25s var(--ease-out),translate .25s var(--ease-out),visibility 0s .25s}
+.cs.is-sel .cs-chip{opacity:1;visibility:visible;translate:0 0;transition:opacity .35s var(--ease-out) .25s,translate .35s var(--ease-out) .25s,visibility 0s}
+.cs-chip-n{font:500 1.0625rem/1.2 var(--display);color:var(--volt-hi)}
+.cs-chip-m{font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
+.cs-chip-m .val{color:var(--ink)}
+.cs-chip-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.cs-chip-book{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px 0 14px;border-radius:999px;background:var(--volt);font:500 .8125rem/1 var(--display);color:#0A0A0B;box-shadow:0 0 0 1px rgba(255,230,138,.4),0 8px 22px -10px rgba(242,207,74,.7);transition:background-color .2s var(--ease-out),translate .2s var(--ease-out)}
+.cs-chip-book svg{transition:translate .2s var(--ease-out)}
+.cs-chip-book:focus-visible{outline:2px solid var(--volt-hi);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.cs-chip-book:hover{background:var(--volt-hi)}.cs-chip-book:hover svg{translate:3px 0}}
+@media (pointer:coarse){.cs-chip-book{min-height:40px}}
+.cs-chip-x{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--seam-2);border-radius:999px;font:500 .75rem/1 var(--display);color:var(--ink-2);transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.cs-chip-x svg{color:var(--volt)}
+.cs-chip-x:focus-visible{outline:2px solid var(--volt-hi);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.cs-chip-x:hover{color:var(--ink);border-color:rgba(242,207,74,.5)}}
+@media (pointer:coarse){.cs-chip-x{min-height:40px}}
 .cs-side{display:flex;flex-direction:column;gap:18px}
 .cs-group{display:flex;flex-direction:column;gap:8px}
 .cs-gt{display:flex;justify-content:space-between;align-items:baseline;font:500 .8125rem/1.3 var(--display);color:var(--ink)}
 .cs-gt .val{font-size:.75rem;color:var(--ink-3)}
 .cs-list{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--seam)}
 .cs-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;margin:0;border-bottom:1px solid var(--seam);text-align:left;font-size:.9063rem;color:var(--ink);transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
-.cs-list button.is-key{min-height:42px;font-size:1rem;color:var(--volt-hi)}
+@media (pointer:coarse){.cs-list button{min-height:44px}}
+.cs-list button.is-key{min-height:44px;font-size:1rem;color:var(--volt-hi)}
 .cs-mi{font-size:.75rem;color:var(--ink-3);transition:color .2s var(--ease-out)}
 .cs-list button.hot,.cs-list button:focus-visible{background:rgba(242,207,74,.07);color:var(--volt-hi)}.cs-list button.hot .cs-mi{color:var(--volt)}
+.cs-list button[aria-pressed="true"]{background:rgba(242,207,74,.12);color:var(--volt-hi);box-shadow:inset 2px 0 0 var(--volt)}
+.cs-list button[aria-pressed="true"] .cs-mi{color:var(--volt)}
 .cs-list button:focus-visible{outline:2px solid var(--volt-hi);outline-offset:-2px;border-radius:6px}
 .cs-keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.75rem;color:var(--ink-3)}
 .cs-key{display:inline-flex;align-items:center;gap:7px}
 .cs-key i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d9d6cc}
 .cs-key .k-home{width:9px;height:9px;background:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.25),0 0 8px rgba(242,207,74,.8)}.cs-key .k-key{background:var(--volt)}
 .cs-note{color:var(--ink-2)}
-.cs-src{font-size:.6875rem;color:rgba(255,255,255,.4)}
+/* home: the short summary beside the same map; its city names fly the map too */
+.cs-side-home{align-self:center;align-items:flex-start;gap:22px}
+.cs-side-home .cov-list{display:flex;flex-direction:column;gap:14px;width:100%;border-top:1px solid var(--seam);padding-top:20px}
+.cs-side-home .cov-list dt{display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--ink-3,var(--ink-2));margin-bottom:4px}
+.cs-side-home .cov-list dd{margin:0}
+.cov-picks{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-8px}
+.cov-pick{min-height:34px;padding:0 8px;border-radius:8px;font-size:1rem;line-height:1.3;color:var(--ink);text-decoration:underline dotted rgba(255,255,255,.28);text-underline-offset:4px;transition:color .2s var(--ease-out),background-color .2s var(--ease-out),text-decoration-color .2s var(--ease-out)}
+.cov-pick.is-key{color:var(--volt-hi);text-decoration-color:rgba(242,207,74,.4)}
+.cov-pick.hot{color:var(--volt-hi);background:rgba(242,207,74,.07);text-decoration-color:var(--volt)}
+.cov-pick[aria-pressed="true"]{color:#0A0A0B;background:var(--volt);text-decoration-color:transparent}
+.cov-pick:focus-visible{outline:2px solid var(--volt-hi);outline-offset:2px}
+@media (pointer:coarse){.cov-pick{min-height:40px}}
+.cs-src{font-size:.75rem;color:rgba(255,255,255,.4)}
 @media (max-width:1100px){.cs{grid-template-columns:minmax(0,1fr)}.cs-list:not(.is-key){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}.cs-list.is-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}}
 @media (max-width:760px){
   .cs-l:not(.hot,.cs-l-home){opacity:0;pointer-events:none}.cs-l-home b{font-size:.9375rem}
   .cs-off{bottom:10px;font-size:.75rem}.cs-off.at-r{right:10px}.cs-n{top:10px;right:12px}.cs-scale{left:12px;top:10px}
+  .cs-chip{left:10px;top:10px;max-width:calc(100% - 20px);padding:10px 12px}.cs-chip-n{font-size:1rem}
   .cs-list:not(.is-key),.cs-list.is-key{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.cs-core,.cs-home-ring{animation:none}.cs-line,.cs-city,.cs-l{transition:none}}
+
+/* Pocket map */
+.cs-sheet{position:relative;overflow-x:clip;overflow-clip-margin:24px}
+/* the live map waits under the paper; once the paper is flat it shows at once, then the paper fades
+   and the names fade in, so nothing jumps */
+.cs:not(.is-open) .cs-map{visibility:hidden}
+.cs:not(.is-open) :is(.cs-l,.cs-off,.cs-n,.cs-scale){opacity:0}
+.cs-n{transition:opacity .45s var(--ease-out)}
+/* creases stay in the open map: four panels, alternately lit */
+.cs-map::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,255,255,.015) 0 25%,rgba(0,0,0,.1) 25% 50%,rgba(255,255,255,.015) 50% 75%,rgba(0,0,0,.1) 75%),
+  linear-gradient(90deg,transparent calc(25% - 1px),rgba(255,255,255,.07) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),rgba(255,255,255,.07) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),rgba(255,255,255,.07) calc(75% - 1px) 75%,transparent 75%)}
+.pm{position:absolute;inset:0;z-index:5;perspective:2000px;perspective-origin:50% 40%;cursor:pointer}
+.cs.is-open .pm{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s cubic-bezier(.37,0,.63,1),visibility 0s .9s}
+.pm-track{position:absolute;inset:0;transform-style:preserve-3d}
+.cs.is-folded .pm-track{transform:translateX(37.5%)}
+.pm-p{position:absolute;top:0;bottom:0;left:0;width:25%;transform-style:preserve-3d;transform-origin:0 50%}
+.cs:not(.is-open) :is(.pm-track,.pm-p){will-change:transform}
+.pm-p .pm-p{left:100%;width:100%}
+.pm-f,.pm-b{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pm-f{background:#0b0b0c url(/maps/valley-paper.webp) 0 0/400% 100% no-repeat}
+/* the creases: the same tint and fold lines the open map keeps, on the paper from the start */
+.pm-f::before{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(255,255,255,.015)}
+.pm-p1>.pm-f::before,.pm-p3>.pm-f::before{background:rgba(0,0,0,.1)}
+.pm-p0>.pm-f::before,.pm-p1>.pm-f::before,.pm-p2>.pm-f::before{box-shadow:inset -1px 0 0 rgba(255,255,255,.07)}
+.pm-p1>.pm-f{background-position:33.333% 0}.pm-p2>.pm-f{background-position:66.667% 0}.pm-p3>.pm-f{background-position:100% 0}
+.pm-p0>.pm-f{border-radius:var(--r-panel) 0 0 var(--r-panel)}.pm-p3>.pm-f{border-radius:0 var(--r-panel) var(--r-panel) 0}
+.pm-b{transform:rotateY(180deg);background:linear-gradient(160deg,#18191b,#101112 60%,#0d0e0f);border:1px solid rgba(255,255,255,.06)}
+/* light across each panel while it moves: valleys dark, ridges lit. Fades on the unfold's own curve */
+.pm-f::after,.pm-b::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s cubic-bezier(.37,0,.63,1)}
+.pm-p0>.pm-f::after,.pm-p2>.pm-f::after{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(0,0,0,.4))}
+.pm-p1>.pm-f::after,.pm-p3>.pm-f::after{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.04))}
+.pm-b::after{background:linear-gradient(90deg,rgba(0,0,0,.3),transparent)}
+.cs.is-folded .pm-f::after,.cs.is-folded .pm-b::after{opacity:1}
+/* folded: an accordion, the cover on top */
+.cs.is-folded .pm-p1{transform:rotateY(-180deg) translateZ(-1px)}
+.cs.is-folded .pm-p2{transform:rotateY(180deg) translateZ(1px)}
+.cs.is-folded .pm-p3{transform:rotateY(-180deg) translateZ(-1px)}
+/* inside panels: the key and the facts, seen as it opens */
+.pm-in{display:flex;flex-direction:column;gap:14px;padding:clamp(14px,2vw,24px);container-type:inline-size}
+.pm-h{font:500 .9375rem/1.2 var(--display);color:var(--ink)}
+.pm-key{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.8125rem;color:var(--ink-2)}
+.pm-key li{display:flex;align-items:center;gap:10px}
+.pm-key i{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:#d9d6cc}
+.pm-key .k-home{width:9px;height:9px;background:var(--volt);box-shadow:0 0 0 3px rgba(242,207,74,.25),0 0 8px rgba(242,207,74,.8)}.pm-key .k-key{background:var(--volt)}
+.pm-key .k-line{width:18px;height:0;border-radius:0;background:none;border-top:1.5px dashed var(--volt)}
+.pm-key .k-area{width:14px;height:10px;border-radius:2px;background:rgba(242,207,74,.14);border:1px solid rgba(242,207,74,.75)}
+.pm-dl{display:flex;flex-direction:column;gap:12px}
+.pm-dl dt{font:500 .75rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pm-dl dd{font-size:.8125rem;line-height:1.45;color:var(--ink-2)}
+@container (max-width:120px){.pm-key li{font-size:0;gap:0}.pm-dl dd{display:none}.pm-dl{gap:8px}}
+/* the cover */
+.pm-cover::after{display:none}
+.pm-cover{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(14px,1.8vw,22px);border-radius:var(--r-panel);border-color:rgba(242,207,74,.28);
+  background:radial-gradient(140% 60% at 0 0,rgba(242,207,74,.12),transparent 60%),linear-gradient(160deg,#1a1b1d,#0f1011 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);container-type:inline-size}
+.pm-cover::before{content:"";position:absolute;left:clamp(14px,1.8vw,22px);right:clamp(14px,1.8vw,22px);top:50%;height:1px;background:linear-gradient(90deg,var(--volt),transparent);opacity:.5}
+.pm-mark{width:clamp(28px,3vw,40px);height:auto}
+.pm-t{margin-top:auto;font:400 clamp(1.25rem,2.2vw,1.75rem)/1.05 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.pm-sub{color:var(--volt-hi)}
+.pm-thumb{align-self:stretch;flex:1 1 auto;min-height:40px;max-height:38%;border-radius:10px;border:1px solid var(--seam);background:#0b0b0c url(/maps/valley-paper.webp) 52% 62%/260% auto no-repeat;opacity:.9}
+.pm-meta{line-height:1.5}
+.pm-cue{display:inline-flex;align-items:center;gap:8px;font:500 .8125rem/1 var(--display);color:var(--volt-hi)}
+.pm-cue svg{transition:translate .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cs.is-folded .pm:hover .pm-cue svg{translate:4px 0}}
+@container (max-width:120px){.pm-t{font-size:1rem}.pm-meta,.pm-cue span{display:none}.pm-sub{font-size:.625rem;letter-spacing:.04em}.pm-thumb{max-height:30%}}
+@media (prefers-reduced-motion:reduce){.pm-f::after,.pm-b::after,.pm,.cs-map,.cs-chip,.cs-l,.cs-off,.cs-scale{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.cs-core,.cs-home-ring{animation:none}.cs-line,.cs-city{transition:none}}
 </style>

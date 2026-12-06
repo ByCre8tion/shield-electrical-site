@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { roles } from '../data/site';
 ---
-<Base title="Careers" description="Electrician jobs at Shield Electrical, serving Scottsdale and the Phoenix Valley. Journeyman, apprentice and service technician roles.">
+<Base title="Electrician jobs in Chandler and the Phoenix Valley" description="Electrician jobs at Shield Electrical in Chandler, serving Scottsdale and the Phoenix Valley. Journeyman, apprentice and service technician roles.">
   <PageHead title='Build your career with Shield' lead="We are hiring electricians who take pride in clean work and treat customers well." current="Careers">
     <div class="btn-row" data-on><a class="btn btn-gold" href="#apply">Apply now <Icon name="arrow-right" size={18} class="ico-go" /></a></div>
   </PageHead>
@@ -26,14 +26,9 @@ import { roles } from '../data/site';
   </section>
   <section class="sec" id="apply" aria-labelledby="apply-h">
     <div class="wrap cr-apply">
-      <div class="cr-apply-side">
+      <div class="cr-head">
         <h2 id="apply-h" class="t-h2" data-on>Apply in two minutes</h2>
         <p class="lead" data-on>Pick a role, tell us a little about you and attach a resume if you have one.</p>
-        <ol class="cr-steps" data-on>
-          <li><span class="val">01</span>Send the form</li>
-          <li><span class="val">02</span>We read every application</li>
-          <li><span class="val">03</span>We reach out if it is a fit</li>
-        </ol>
       </div>
       <div class="qf wo">
         <div class="wo-head"><span class="wo-title">Application</span><span class="wo-meta val"><span data-today>New application</span></span></div>
@@ -66,7 +61,11 @@ import { roles } from '../data/site';
           <p class="err" data-form-err role="alert"></p>
           <div class="qf-submit">
             <button class="btn btn-gold" type="submit"><span data-btn-label>Send application</span> <Icon name="arrow-right" size={18} class="ico-go" /></button>
-            <p class="wo-note">We read every application.</p>
+            <ol class="cr-steps" aria-label="What happens next">
+              <li><span class="val">01</span>Send the form</li>
+              <li><span class="val">02</span>We read every application</li>
+              <li><span class="val">03</span>We reach out if it is a fit</li>
+            </ol>
           </div>
         </form>
         <div class="qf-done" data-done hidden tabindex="-1"><span class="qf-tick" aria-hidden="true"><Icon name="check" size={26} /></span><h3 class="t-h3">Application sent</h3><p>Thanks. We will reach out if it is a fit.</p></div>
@@ -92,16 +91,15 @@ import { roles } from '../data/site';
 .cr-req{list-style:none;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px dashed var(--seam-2);align-self:stretch;font-size:.875rem;color:var(--ink-2)}
 .cr-req li{display:flex;gap:10px;align-items:flex-start}.cr-req .ico{color:var(--volt);flex:none;margin-top:3px}
 .cr-go{margin-top:auto}
-.cr-apply{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.cr-apply-side{display:flex;flex-direction:column;gap:20px;position:sticky;top:110px}
-.cr-apply-side .lead{max-width:36ch}
-.cr-steps{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--seam);margin-top:8px}
-.cr-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--seam);color:var(--ink-2)}
-.cr-steps .val{font-size:.75rem;color:var(--ink-3);padding-top:3px}
+/* Apply: heading on top, then one form; what happens next sits beside the send button */
+.cr-steps{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:0;padding:0;font-size:.875rem;color:var(--ink-2)}
+.cr-steps li{display:flex;align-items:baseline;gap:8px}
+.cr-steps li+li::before{content:"";align-self:center;width:28px;height:1px;margin:0 14px;background:repeating-linear-gradient(90deg,var(--seam-2) 0 4px,transparent 4px 8px)}
+.cr-steps .val{font-size:.75rem;color:var(--ink-3)}
 @media (hover:hover) and (pointer:fine){
   .cr-role:hover{translate:0 -3px;border-color:rgba(242,207,74,.35);box-shadow:0 18px 40px -22px rgba(242,207,74,.35)}
 }
 @media (max-width:1000px){.cr-roles{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.cr-apply{grid-template-columns:minmax(0,1fr)}.cr-apply-side{position:static}}
+@media (max-width:640px){.cr-steps{flex-direction:column;align-items:flex-start;gap:6px}.cr-steps li+li::before{display:none}}
 @media (prefers-reduced-motion:reduce){.cr-role{transition:none}.cr-role:hover{translate:none}}
 </style>

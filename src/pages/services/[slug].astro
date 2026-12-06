@@ -13,9 +13,9 @@ const i = services.findIndex((x) => x.slug === s.slug);
 const next = services[(i + 1) % services.length];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base title={s.title} description={`${s.short} Shield Electrical, licensed Arizona electricians serving Scottsdale and the Valley.`}>
+<Base title={`${s.title} in Scottsdale and Chandler, AZ`} description={`${s.short} Licensed electricians in Chandler, Scottsdale and the Valley.`}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <PageHead title={s.title} lead={s.lead} crumbs={[{ label: 'Services', href: '/services/' }]} current={s.title} word={s.n} flow>
+  <PageHead title={s.title} lead={s.lead} crumbs={[{ label: 'Services', href: '/services/' }]} current={s.title} flow>
     <div class="btn-row" data-on><a class="btn btn-gold" href="#book">Book a service call <Icon name="arrow-right" size={18} class="ico-go" /></a><a class="btn btn-line" href={`tel:${company.tel}`}><Icon name="phone" size={18} />Call <span class="val">{company.phone}</span></a></div>
     <div slot="after" class="split svc-top">
       <div data-on><Photo k={s.img} ratio="4 / 3" tag={`Circuit ${s.n}`} sizes="(max-width: 900px) 100vw, 50vw" /></div>

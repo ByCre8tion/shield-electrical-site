@@ -60,6 +60,8 @@ export function initGlobes() {
             ctx.strokeStyle = `rgba(242,207,74,${(1 - f) * .7})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(hq[0], hq[1], 4 + f * 34, 0, 7); ctx.stroke();
           }
           ctx.fillStyle = '#FFE68A'; ctx.beginPath(); ctx.arc(hq[0], hq[1], 3, 0, 7); ctx.fill();
+          // the leader label needs about 150px beside the pin; a small (phone) globe skips it, the HUD under it names the place
+          if (w < 260) return;
           ctx.strokeStyle = 'rgba(242,207,74,.7)'; ctx.beginPath(); ctx.moveTo(hq[0], hq[1]); ctx.lineTo(hq[0] + 46, hq[1] - 40); ctx.lineTo(hq[0] + 58, hq[1] - 40); ctx.stroke();
           ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'left';
           ctx.fillStyle = 'rgba(242,207,74,1)'; ctx.fillText('SHIELD', hq[0] + 62, hq[1] - 43);

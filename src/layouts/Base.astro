@@ -9,9 +9,9 @@ import PhoneBar from '../components/PhoneBar.astro';
 import Icon from '../components/Icon.astro';
 import { areas, company, services } from '../data/site';
 interface Props { title?: string; description?: string; noChat?: boolean; image?: string; ogType?: string; noindex?: boolean }
-const { title, description = 'Licensed Arizona electricians, ROC #366080, serving Scottsdale and the Valley. Troubleshooting, repairs, panel upgrades, EV chargers and lighting. We find the real cause and quote every job before work starts.', noChat = false, image, ogType = 'website', noindex = false } = Astro.props;
+const { title, description = 'Licensed Arizona electricians in Chandler, ROC #366080, serving Scottsdale and the Valley. Repairs, panels, EV chargers and lighting, quoted before work starts.', noChat = false, image, ogType = 'website', noindex = false } = Astro.props;
 const ogImg = new URL(image || '/brand/og.jpg?v=3', Astro.site).href;
-const full = title ? `${title} | Shield Electrical` : 'Shield Electrical | Electricians in Scottsdale and the Phoenix Valley';
+const full = title ? `${title} | Shield Electrical` : 'Shield Electrical | Electricians in Chandler, Scottsdale and the Phoenix Valley';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org', '@type': 'Electrician', name: company.name, url: Astro.site?.href, telephone: company.tel, email: company.email,

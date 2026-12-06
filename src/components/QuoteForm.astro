@@ -3,13 +3,19 @@
    Step 1 is a tap on a service (it moves on by itself), step 2 is what is going on, step 3 is how
    to reach you. A line of current fills the progress rail as you go. Same fields and validation as
    before (src/scripts/site.js forms), stepping lives in src/scripts/steps.js. */
-import { services, company } from '../data/site';
+import { services, company, areas } from '../data/site';
 import Icon from './Icon.astro';
 interface Props { preset?: string; compact?: boolean }
 const { preset = '', compact = false } = Astro.props;
 const icon: Record<string, string> = { 'troubleshooting-repairs': 'wrench', residential: 'house-line', commercial: 'buildings', 'panel-upgrades': 'gauge', 'ev-charging': 'plug-charging', 'circuits-outlets': 'plugs-connected', lighting: 'lightbulb-filament', 'construction-remodels': 'briefcase' };
 const opts = [...services.map((s) => ({ v: s.title, slug: s.slug, i: icon[s.slug] || 'lightning', em: !!s.emergency })), { v: 'Not sure yet', slug: '', i: 'question', em: false }];
 const steps = ['The job', 'Details', 'Your info'];
+/* what happens once it is sent, shown in the same panel along the bottom */
+const next = [
+  ['We call or text you', 'To learn about the problem.'],
+  ['A time that fits', 'Set around your schedule.'],
+  ['A price first', 'We find the cause and quote the repair first.'],
+];
 ---
 <div class="qf sc" data-steps data-step-at="1">
   <ol class="sc-rail" aria-hidden="true">
@@ -17,6 +23,8 @@ const steps = ['The job', 'Details', 'Your info'];
     <span class="sc-meter"><span></span></span>
   </ol>
   <form class="qf-form" data-form data-endpoint="" novalidate enctype="multipart/form-data">
+    <!-- filled from ?city= (the city chips on Service areas link here) -->
+    <p class="sc-city" data-qf-city data-areas={JSON.stringify(areas)} hidden><Icon name="map-pin" size={16} /><span>Booking in <b data-qf-city-name></b></span><button type="button" class="sc-city-x" data-qf-city-clear>Change</button><input type="hidden" name="city" value="" data-qf-city-input /></p>
     <fieldset class="sc-step" data-step="1">
       <legend class="sc-q">What do you need help with?</legend>
       <div class="sc-tiles" role="radiogroup" aria-describedby="qf-service-err">
@@ -59,4 +67,37 @@ const steps = ['The job', 'Details', 'Your info'];
     <h3 class="t-h3">Request received</h3>
     <p>Jason will call or text you to set a time. Urgent? Call <a class="tel link" href={`tel:${company.tel}`}>{company.phone}</a>.</p>
   </div>
+  <div class="sc-next">
+    <p class="sc-next-t">After you send</p>
+    <ol class="sc-next-list">
+      {next.map(([t, d], i) => <li><span class="val">{String(i + 4).padStart(2, '0')}</span><span><b>{t}</b><span>{d}</span></span></li>)}
+    </ol>
+    <p class="sc-next-call">Rather talk now? Call or text <a class="val" href={`tel:${company.tel}`}>{company.phone}</a></p>
+  </div>
 </div>
+<script>
+  /* a city from the link fills the form; only cities we serve are taken */
+  const want = (new URLSearchParams(location.search).get('city') || '').trim().toLowerCase();
+  if (want) document.querySelectorAll<HTMLElement>('[data-qf-city]').forEach((row) => {
+    const city = (JSON.parse(row.dataset.areas || '[]') as string[]).find((a) => a.toLowerCase() === want);
+    if (!city) return;
+    const input = row.querySelector<HTMLInputElement>('[data-qf-city-input]')!;
+    row.querySelector<HTMLElement>('[data-qf-city-name]')!.textContent = city;
+    input.value = city; row.hidden = false;
+    row.querySelector('[data-qf-city-clear]')!.addEventListener('click', () => {
+      row.hidden = true; input.value = '';
+      history.replaceState(null, '', location.pathname + location.hash);
+      row.closest('form')?.querySelector<HTMLElement>('input:not([type=hidden])')?.focus();
+    });
+  });
+</script>
+<style is:global>
+.sc-city{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:18px;padding:8px 8px 8px 14px;border:1px solid rgba(242,207,74,.35);border-radius:var(--r-pill);background:rgba(242,207,74,.06);font-size:.9375rem;color:var(--ink-2)}
+.sc-city[hidden]{display:none}
+.sc-city svg{color:var(--volt)}
+.sc-city b{font-weight:500;color:var(--volt-hi)}
+.sc-city-x{margin-left:auto;min-height:32px;padding:0 14px;border:1px solid var(--seam-2);border-radius:var(--r-pill);font-size:.8125rem;color:var(--ink-2);transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.sc-city-x:focus-visible{outline:2px solid var(--volt-hi);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.sc-city-x:hover{color:var(--ink);border-color:rgba(242,207,74,.5)}}
+@media (pointer:coarse){.sc-city-x{min-height:40px}}
+</style>

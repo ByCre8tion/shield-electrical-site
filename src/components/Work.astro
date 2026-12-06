@@ -1,0 +1,58 @@
+---
+/* Our work: the job photos, one per kind of work, in a bento grid on the Services page (this used to be
+   the Gallery page). Every tile opens the service it shows, so the photos and the services are one thing. */
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { projects } from '../data/site';
+---
+<section class="sec tight work" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 id="work-h" class="t-h2" data-on>Our work</h2>
+      <p class="lead" data-on>Panels, lighting, EV chargers and commercial build outs across the Valley. Tap a job to see the service.</p>
+      <p class="hint" data-on>Layout examples. Real Shield projects and photos replace these before launch.</p>
+    </div>
+    <ul class="proj">
+      {projects.map((p) => (
+        <li data-on>
+          <a href={`/services/${p.service}/`}>
+            <Photo k={p.img} ratio="4 / 3" sizes='(max-width: 560px) 100vw, (max-width: 900px) 50vw, 60vw' />
+            <span class="pj-cap">
+              <span class="pj-scope val"><span class="led on" aria-hidden="true"></span>{p.scope}</span>
+              <span class="pj-t">{p.title}<Icon name="arrow-right" size={18} class="pj-go" /></span>
+              {(p.city || p.spec) && <span class="small">{[p.city, p.spec].filter(Boolean).join('. ')}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style is:global>
+.work-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(28px,3.4vw,48px)}
+.work-head .hint{font-size:.8125rem;color:var(--ink-3)}
+/* Bento: wide and narrow, then flipped, then two halves. Every tile in a row is the same height. */
+.proj{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(240px,24vw,400px);gap:16px}
+.proj li{position:relative;grid-column:span 6;border-radius:var(--r-panel);overflow:hidden;isolation:isolate}
+.proj li:nth-child(1),.proj li:nth-child(4){grid-column:span 7}.proj li:nth-child(2),.proj li:nth-child(3){grid-column:span 5}
+.proj a{position:absolute;inset:0;display:block;border-radius:inherit;color:inherit}
+.proj a:focus-visible{outline:2px solid var(--volt-hi);outline-offset:3px}
+.proj .photo{position:absolute;inset:0;height:100%;aspect-ratio:auto!important}
+.proj .photo img{object-position:center 30%;transition:filter .6s var(--ease-out),scale 1.2s var(--ease-out)}
+.proj a::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,0) 45%,rgba(10,10,11,.88));border-radius:inherit}
+.pj-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(18px,2vw,28px);transition:translate .5s var(--ease-out)}
+.pj-scope{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;color:var(--ink-2)}
+.pj-scope .led.on{background:var(--volt);box-shadow:0 0 8px rgba(242,207,74,.6)}
+.pj-t{display:inline-flex;align-items:center;gap:10px;font-size:clamp(1.125rem,1.5vw,1.5rem);font-weight:400;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+.pj-go{flex:none;color:var(--volt);transition:translate .3s var(--ease-out)}
+.pj-cap::after{content:"";position:absolute;left:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);bottom:0;height:1px;background:var(--volt);box-shadow:0 0 10px rgba(242,207,74,.6);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .proj a:hover .photo img{scale:1.04}
+  .proj a:hover .pj-cap{translate:0 -6px}
+  .proj a:hover .pj-cap::after{transform:scaleX(1)}
+  .proj a:hover .pj-go{translate:4px 0}
+}
+@media (max-width:900px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:clamp(220px,40vw,340px)}.proj li,.proj li:nth-child(n){grid-column:span 1}.proj li:nth-child(1),.proj li:nth-child(6){grid-column:span 2}}
+@media (max-width:560px){.proj{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.proj li,.proj li:nth-child(n){grid-column:auto}.proj li{overflow:visible}.proj a{position:relative}.proj .photo{position:relative;height:auto;aspect-ratio:4 / 3!important;border-radius:var(--r-panel)}.proj a::after{display:none}.pj-cap{position:relative;padding:14px 4px 0}}
+@media (prefers-reduced-motion:reduce){.proj .photo img,.pj-cap,.pj-cap::after,.pj-go{transition:none}}
+</style>

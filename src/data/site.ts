@@ -29,7 +29,6 @@ export const team = [
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Gallery', href: '/gallery/' },
   { label: 'About', href: '/about/' },
   { label: 'Service areas', href: '/service-areas/' },
   { label: 'Blog', href: '/blog/' },
@@ -223,9 +222,9 @@ export const faqGroups = [
     { q: 'Should I try to fix it myself?', a: 'Resetting a breaker once is fine. Anything inside the panel or near live wiring needs a licensed electrician. A fix that misses the real cause can create a fire hazard.' },
   ]},
   { g: 'Common myths', items: [
-    { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that keeps tripping may be warning you about an overloaded circuit, faulty wiring or a damaged appliance. A bigger breaker without checking the circuit can create a serious fire hazard.' },
-    { q: 'If the outlet still works, is it safe?', a: 'Not always. Outlets can have loose connections or damaged wiring and still work.' },
-    { q: 'Are flickering lights a big deal?', a: 'Occasional flickering can have a simple cause. If it keeps happening or spreads across rooms, it may mean a loose connection or circuit problem.' },
+    { q: 'My breaker keeps tripping. Do I just need a bigger breaker?', a: 'No. A breaker that keeps tripping may be warning you about an overloaded circuit, faulty wiring or a damaged appliance. A bigger breaker without checking the circuit can create a serious fire hazard.', more: '/blog/why-does-my-breaker-keep-tripping/' },
+    { q: 'If the outlet still works, is it safe?', a: 'Not always. Outlets can have loose connections or damaged wiring and still work.', more: '/blog/warm-outlet-or-switch-when-to-worry/' },
+    { q: 'Are flickering lights a big deal?', a: 'Occasional flickering can have a simple cause. If it keeps happening or spreads across rooms, it may mean a loose connection or circuit problem.', more: '/blog/flickering-lights-when-to-worry/' },
     { q: 'Which warning signs should I not ignore?', a: 'Flickering lights, buzzing outlets, warm switches and breakers that keep tripping. Each can have a simple cause, but get it checked before it gets worse.' },
     { q: 'Is the cheapest electrician the best deal?', a: 'Price matters, but a repair that misses the cause costs more when the problem comes back. Ask how they will find the cause, and get the price before the work starts.' },
   ]},
@@ -240,14 +239,15 @@ export const roles = [
 
 
 export const projects = [
-  { slug: 'p1', title: 'Troubleshooting and repairs', city: '', scope: 'Repairs', img: 'troubleshooting', spec: '' },
-  { slug: 'p2', title: 'Panel upgrade', city: '', scope: 'Panels', img: 'ba-after', spec: '' },
-  { slug: 'p3', title: 'Lighting installation', city: '', scope: 'Lighting', img: 'lighting', spec: '' },
-  { slug: 'p4', title: 'EV charger installation', city: '', scope: 'EV charging', img: 'ev', spec: '' },
-  { slug: 'p5', title: 'Commercial build out', city: '', scope: 'Commercial', img: 'commercial-buildout', spec: '' },
-  { slug: 'p6', title: 'New construction', city: '', scope: 'Construction', img: 'construction', spec: '' },
+  { slug: 'p1', title: 'Troubleshooting and repairs', city: '', scope: 'Repairs', img: 'troubleshooting', spec: '', service: 'troubleshooting-repairs' },
+  { slug: 'p2', title: 'Panel upgrade', city: '', scope: 'Panels', img: 'ba-after', spec: '', service: 'panel-upgrades' },
+  { slug: 'p3', title: 'Lighting installation', city: '', scope: 'Lighting', img: 'lighting', spec: '', service: 'lighting' },
+  { slug: 'p4', title: 'EV charger installation', city: '', scope: 'EV charging', img: 'ev', spec: '', service: 'ev-charging' },
+  { slug: 'p5', title: 'Commercial build out', city: '', scope: 'Commercial', img: 'commercial-buildout', spec: '', service: 'commercial' },
+  { slug: 'p6', title: 'New construction', city: '', scope: 'Construction', img: 'construction', spec: '', service: 'construction-remodels' },
 ];
-/* Real Shield jobs only. Titles describe the slot; add city and detail once Jason sends the job. */
+/* Real Shield jobs only. Titles describe the slot; add city and detail once Jason sends the job.
+   Shown as Our work on the Services page; service = the service page each photo opens. */
 
 export const socials = [
   { key: 'google', label: 'Google Business Profile', href: '' },

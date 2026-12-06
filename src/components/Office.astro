@@ -11,12 +11,19 @@ import Icon from './Icon.astro';
     <a class="link small" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address + ' ' + company.city)}`} target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
   <div data-on>
-    <ul class="chips">{areas.map((a) => <li>{a}</li>)}</ul>
-    
+    <p class="label office-pick">Pick your city to book</p>
+    <ul class="chips office-chips">{areas.map((a) => <li><a href={`/contact/?city=${encodeURIComponent(a)}`}>{a}<Icon name="arrow-right" size={14} class="oc-go" /></a></li>)}</ul>
   </div>
 </div>
 <style is:global>
 .office{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
 .office-card{padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.office-pick{margin-bottom:14px}
+.office-chips li{padding:0;min-height:0;border:0;background:none}
+.office-chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 16px;border-radius:var(--r-pill);border:1px solid var(--seam-2);background:var(--deck);color:var(--ink);transition:border-color .2s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.office-chips .oc-go{color:var(--ink-3);transition:color .2s var(--ease-out),translate .2s var(--ease-out)}
+.office-chips a:focus-visible{outline:2px solid var(--volt-hi);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.office-chips a:hover{border-color:rgba(242,207,74,.55);background:rgba(242,207,74,.07);color:var(--volt-hi)}.office-chips a:hover .oc-go{color:var(--volt);translate:2px 0}}
+@media (pointer:coarse){.office-chips a{min-height:44px}}
 @media (max-width:860px){.office{grid-template-columns:minmax(0,1fr)}}
 </style>

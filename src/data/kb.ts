@@ -27,7 +27,6 @@ export const pages = [
   { label: 'Home', href: '/', about: 'overview, services, reviews, service areas' },
   { label: 'Services', href: '/services/', about: 'all eight services and add ons' },
   ...services.map((s) => ({ label: s.title, href: `/services/${s.slug}/`, about: s.short })),
-  { label: 'Gallery', href: '/gallery/', about: 'photos of recent work' },
   { label: 'About', href: '/about/', about: 'Jason, Matthew and Spencer, and what we stand for' },
   { label: 'Service areas', href: '/service-areas/', about: 'cities served' },
   { label: 'Blog', href: '/blog/', about: 'guides and news on panels, chargers, lighting and safety' },

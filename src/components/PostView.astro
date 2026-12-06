@@ -3,10 +3,12 @@
    src/scripts/blog.js fills for posts published since the last build. */
 import { md, fmtDate, readMins } from '../scripts/blog-render.js';
 import Icon from './Icon.astro';
+import ReadLine from './ReadLine.astro';
 interface Props { post?: { slug: string; title: string; summary: string; body: string; cover: string; date: string; updated: number } | null }
 const { post = null } = Astro.props;
 ---
 <article class="post" data-post-view={post?.slug || ''} data-updated={post?.updated || 0}>
+  <ReadLine />
   <header class="phd gridbg post-head">
     <div class="wrap phd-in">
       <div class="phd-hud">
