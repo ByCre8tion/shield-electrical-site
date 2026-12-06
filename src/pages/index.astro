@@ -10,7 +10,6 @@ import Reviews from '../components/Reviews.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import FieldGallery from '../components/FieldGallery.astro';
 import Icon from '../components/Icon.astro';
-import FaqSection from '../components/FaqSection.astro';
 ---
 <Base>
   <Hero />
@@ -37,8 +36,6 @@ import FaqSection from '../components/FaqSection.astro';
 
   <Coverage />
 
-  <FaqSection />
-
   <section class="sec" id="book" aria-labelledby="book-h">
     <div class="wrap">
       <div class="book-head">
@@ -52,6 +49,8 @@ import FaqSection from '../components/FaqSection.astro';
   </section>
 </Base>
 <style is:global>
+/* home is a short page: less air between sections (FAQ lives on /faq/) */
+main:has(> .hero) > .sec{padding-block:clamp(44px,6vw,80px)}
 .svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 .svc-head .t-h2{max-width:16ch}
 .svc-head .btn{flex:none}

@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 ---
 <section class="sec sf" aria-labelledby="sf-h">
   <div class="wrap">
-    <div class="sf-panel" data-on>
+    <div class="sf-panel plate" data-on>
       <p class="sf-top label">What people tell us when they call</p>
       <ul class="sf-grid">
         {problems.slice(0, 6).map((p) => (
@@ -29,6 +29,8 @@ import Icon from './Icon.astro';
 </section>
 <style is:global>
 .sf-panel{border:1px solid var(--seam);border-radius:var(--r-panel);background:var(--deck);box-shadow:var(--hl);overflow:hidden}
+/* sits right under the trust strip, so the two read as one block */
+main > .trustbar-wrap + .sec.sf{padding-top:12px}
 .sf-top{padding:12px clamp(18px,2.2vw,28px);border-bottom:1px solid var(--seam)}
 .sf-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--seam)}
 .sf-item{position:relative;background:var(--deck);transition:background-color .3s var(--ease-out)}

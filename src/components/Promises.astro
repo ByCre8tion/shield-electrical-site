@@ -33,5 +33,7 @@ import { promises } from '../data/site';
 .pr-grid h3{font-size:1.1875rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .pr-grid p{font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
 @media (max-width:980px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-grid li:nth-child(3){padding-left:0;border-left:0}.pr-grid li:nth-child(n+3){border-top:1px solid var(--seam);margin-top:20px}}
-@media (max-width:560px){.pr-grid{grid-template-columns:minmax(0,1fr)}.pr-grid li,.pr-grid li+li{padding:22px 0 4px;border-left:0}.pr-grid li+li{border-top:1px solid var(--seam)}.pr-grid li:nth-child(n+3){margin-top:0}}
+@media (max-width:560px){.pr-grid li{gap:8px;padding:18px 12px 4px 0}.pr-grid li:nth-child(even){padding-left:12px}.pr-grid li:nth-child(n+3){margin-top:12px}.pr-grid h3{font-size:1rem}.pr-grid p{font-size:.8125rem;line-height:1.5}}
+/* phones skip this section to keep the home page short */
+@media (max-width:640px){.pr{display:none}}
 </style>

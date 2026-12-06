@@ -72,5 +72,7 @@ const { compact = false } = Astro.props as { compact?: boolean };
 @media (prefers-reduced-motion:reduce){.dir-roll>span,.dir-line{transition:none}}
 /* compact (home): number, name, arrow */
 .dir-compact .dir-row a{grid-template-columns:64px minmax(0,1fr) 24px;min-height:88px;padding:22px 8px}
-@media (max-width:900px){.dir-compact .dir-row a{grid-template-columns:28px minmax(0,1fr) 20px;grid-template-areas:"n t go";padding:18px 10px 18px 0}}
+/* home on wide screens: two columns, so the eight services take four rows */
+@media (min-width:1000px){.dir-compact .dir-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,64px)}.dir-compact .dir-row a{grid-template-columns:44px minmax(0,1fr) 24px;min-height:76px;padding:16px 8px}.dir-compact .dir-t{font-size:clamp(1.25rem,1.9vw,1.625rem)}}
+@media (max-width:900px){.dir-compact .dir-row a{grid-template-columns:28px minmax(0,1fr) 20px;grid-template-areas:"n t go";min-height:64px;padding:12px 10px 12px 0}.dir-compact .dir-t{font-size:1.25rem}}
 </style>

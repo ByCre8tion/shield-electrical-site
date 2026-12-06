@@ -113,15 +113,14 @@ html:not(.js) .hm-glow{opacity:1}
 /* Narrower screens: the city stays behind the hero like on desktop, smaller and anchored bottom right
    (city.js scales it to the hero), with room under the copy so it shows */
 @media (max-width:1100px){
-  .hero{min-height:0;justify-content:flex-start;padding-block:128px clamp(230px,30vw,300px)}
-  .hero-fade{background:linear-gradient(90deg,var(--night) 0%,rgba(10,10,11,.8) 34%,rgba(10,10,11,0) 62%),linear-gradient(0deg,var(--night) 0%,rgba(10,10,11,0) 12%)}
+  .hero{min-height:0;justify-content:flex-start;padding-block:128px 72px}
+  .hero-fade{background:linear-gradient(0deg,var(--night) 0%,rgba(10,10,11,0) 12%)}
   .hero-hud,.hero-tr{display:none}
   .hero-copy .lead{max-width:40ch}
 }
 @media (max-width:640px){
   .hero-copy .lead{max-width:none}
-  .hero{padding-bottom:clamp(250px,76vw,320px)}
-  .hero-fade{background:linear-gradient(180deg,var(--night) 0%,rgba(10,10,11,.9) 48%,rgba(10,10,11,.5) 66%,rgba(10,10,11,0) 82%),linear-gradient(0deg,var(--night) 0%,rgba(10,10,11,0) 8%)}
+  .hero{padding-bottom:56px}
 }
 @media (max-width:640px){.hero-call{display:none}.tr-src{display:none}.hero-copy h1{font-size:clamp(2.1rem,10.6vw,2.6rem)}}
 </style>

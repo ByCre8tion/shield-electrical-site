@@ -37,12 +37,16 @@ export function initCity() {
       build(st) {
         mobile = st.w <= 1100 && st.w / st.h < 2.2;
         const span = (2 * N + 1) * C;
-        if (mobile) {
-          /* behind the hero, smaller, sitting on the bottom right: the city is about 150F wide and its
-             ground reaches about 56F below the origin */
-          const phone = st.w <= 640;
-          F = (phone ? st.w * 1.1 : Math.min(st.w * .7, 720)) / 150;
-          ox = st.w * (phone ? .56 : .7); oy = st.h - 56 * F - (phone ? 0 : 12);
+        const mk = mobile && cv.parentElement.querySelector('.hero-mark');
+        if (mk) {
+          /* small, beside the Shield mark like the desktop pairing: the city is about 150F wide,
+             its towers rise about 40F above the origin and its ground reaches about 56F below */
+          const r = mk.getBoundingClientRect(), c = cv.getBoundingClientRect();
+          const left = r.right - c.left + 10, room = st.w - 10 - left;
+          F = Math.min(room, st.w <= 640 ? 250 : 290) / 150;
+          ox = left + room / 2; oy = r.top - c.top + r.height * .52;
+        } else if (mobile) {
+          F = st.w * .7 / 150; ox = st.w * .6; oy = st.h - 56 * F;
         } else {
           F = Math.min(st.w * .7, st.h * 1.2) / span;
           ox = st.w * .68; oy = st.h * .6;
@@ -96,7 +100,7 @@ export function initCity() {
         // Utility feed marker
         const f0 = pts[0];
         ctx.fillStyle = `rgba(${VOLT},.9)`; ctx.fillRect(f0[0] - 3, f0[1] - 3, 6, 6);
-        label(ctx, f0[0] - 10, f0[1] + 4, 'UTILITY FEED', 'rgba(255,255,255,.5)', 'right');
+        if (!mobile) label(ctx, f0[0] - 10, f0[1] + 4, 'UTILITY FEED', 'rgba(255,255,255,.5)', 'right');
 
         // Current head
         if (head && travel < 1) {
@@ -115,11 +119,13 @@ export function initCity() {
             ctx.stroke();
           }
           const top = P(bx, T.b.h, bz), tag = [top[0] + 34, top[1] - 46];
+          if (!mobile) {
           ctx.strokeStyle = `rgba(${VOLT},${.8 * lit})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(tag[0], tag[1] + 6); ctx.lineTo(tag[0] + 10, tag[1] + 6); ctx.stroke();
           ctx.globalAlpha = lit;
           label(ctx, tag[0] + 14, tag[1] + 2, `CIRCUIT 0${tgt + 1}`, `rgba(${VOLT},1)`, 'left');
           label(ctx, tag[0] + 14, tag[1] + 16, 'ENERGIZED  200A', 'rgba(237,237,237,.9)', 'left');
           ctx.globalAlpha = 1;
+          }
         }
       },
     };
