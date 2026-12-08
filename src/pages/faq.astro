@@ -17,7 +17,7 @@ const total = faqGroups.reduce((n, g) => n + g.items.length, 0);
       <div class="faq-find" role="search">
         <label class="sr-only" for="faq-q">Search the answers</label>
         <Icon name="magnifying-glass" size={20} class="faq-find-ico" />
-        <input class="faq-find-in" id="faq-q" type="search" placeholder="Search answers, like breaker or flickering" autocomplete="off" spellcheck="false" aria-describedby="faq-count" />
+        <input class="faq-find-in" id="faq-q" type="search" placeholder="Search answers, like breaker or flickering" data-short="Search, like breaker" autocomplete="off" spellcheck="false" aria-describedby="faq-count" />
         <button class="faq-find-x" type="button" aria-label="Clear search" hidden><Icon name="x" size={16} /></button>
       </div>
       <p class="faq-count" id="faq-count" aria-live="polite" data-total={total}>{total} questions</p>
@@ -35,6 +35,9 @@ const total = faqGroups.reduce((n, g) => n + g.items.length, 0);
   <CtaPanel title='Still have a question?' />
 </Base>
 <script>
+  /* phones: a shorter hint so it fits the box */
+  { const q = document.getElementById('faq-q') as HTMLInputElement | null; const mq = matchMedia('(max-width:640px)'); const long = q?.placeholder || '';
+    const fit = () => { if (q) q.placeholder = mq.matches ? (q.dataset.short || long) : long; }; fit(); mq.addEventListener('change', fit); }
   const root = document.querySelector<HTMLElement>('[data-faq]');
   if (root) {
     const input = root.querySelector<HTMLInputElement>('.faq-find-in')!;
