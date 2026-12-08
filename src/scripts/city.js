@@ -43,8 +43,8 @@ export function initCity() {
              its towers rise about 40F above the origin and its ground reaches about 56F below */
           const r = mk.getBoundingClientRect(), c = cv.getBoundingClientRect();
           const left = r.right - c.left + 10, room = st.w - 10 - left;
-          F = Math.min(room, st.w <= 640 ? 250 : 290) / 150;
-          ox = left + room / 2; oy = r.top - c.top + r.height * .52;
+          F = Math.min(room * 1.5, st.w <= 640 ? 370 : 420) / 150; // a little zoomed in: the outer blocks may crop at the edge
+          ox = left + room * .6; oy = r.top - c.top + r.height * .52;
         } else if (mobile) {
           F = st.w * .7 / 150; ox = st.w * .6; oy = st.h - 56 * F;
         } else {

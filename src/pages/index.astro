@@ -2,31 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import TrustBar from '../components/TrustBar.astro';
-import Directory from '../components/Directory.astro';
 import SoundFamiliar from '../components/SoundFamiliar.astro';
 import Promises from '../components/Promises.astro';
 import Coverage from '../components/Coverage.astro';
 import Reviews from '../components/Reviews.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import FieldGallery from '../components/FieldGallery.astro';
-import Icon from '../components/Icon.astro';
 ---
 <Base>
   <Hero />
   <TrustBar />
 
   <SoundFamiliar />
-
-  <section class="sec" aria-labelledby="svc-h">
-    <div class="wrap">
-      <div class="svc-head">
-        <h2 id="svc-h" class="t-h2" data-on>From a single outlet to a full build out</h2>
-        <a class="btn btn-line" href="/services/" data-on>See every service <Icon name="arrow-right" size={18} class="ico-go" /></a>
-      </div>
-      <Directory compact />
-    </div>
-  </section>
-
 
   <Promises />
 
@@ -51,9 +38,6 @@ import Icon from '../components/Icon.astro';
 <style is:global>
 /* home is a short page: less air between sections (FAQ lives on /faq/) */
 main:has(> .hero) > .sec{padding-block:clamp(44px,6vw,80px)}
-.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.svc-head .t-h2{max-width:16ch}
-.svc-head .btn{flex:none}
 /* Booking: heading on top, then one panel: the form, with what happens after you send along its bottom */
 .book-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px clamp(32px,6vw,96px);margin-bottom:clamp(28px,4vw,48px)}
 .book-head .lead{max-width:44ch}

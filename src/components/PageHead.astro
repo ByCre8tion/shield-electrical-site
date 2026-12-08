@@ -30,5 +30,5 @@ const hx = ((HOME.lon - cov.lon0) / (cov.lon1 - cov.lon0)) * 100, hy = ((cov.lat
     {lead && <p class="lead" data-on>{lead}</p>}
     <slot />
   </div>
-  {flow ? <div class="wrap phd-after"><slot name="after" /></div> : <div class="phd-line" aria-hidden="true"><span></span></div>}
+  {flow ? <div class="wrap phd-after"><slot name="after" /></div> : <div class="phd-line" aria-hidden="true"></div>}
 </section>

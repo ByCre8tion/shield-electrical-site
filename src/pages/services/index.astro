@@ -22,4 +22,6 @@ import { addons } from '../../data/site';
 .addons-t{color:var(--ink)}
 .addons ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .addons li{padding:8px 14px;border:1px solid var(--seam);border-radius:999px;font-size:.875rem;color:var(--ink-2)}
-@media (max-width:760px){.addons{grid-template-columns:minmax(0,1fr)}}</style>
+@media (max-width:760px){.addons{grid-template-columns:minmax(0,1fr)}}
+/* phones skip the add ons list */
+@media (max-width:640px){.addons-sec{display:none}}</style>

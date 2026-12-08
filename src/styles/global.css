@@ -334,7 +334,6 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .phd-flow .phd-map{top:0;height:clamp(560px,62vw,860px);translate:0 -18%}
 .phd-flow.gridbg::before{-webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
 .phd-line{position:relative;height:1px;background:var(--seam);overflow:hidden}
-.phd-line span{position:absolute;top:0;left:var(--gut);width:96px;height:1px;background:var(--volt)}
 @media (max-width:640px){.phd-geo{display:none}}
 
 /* Touch polish: no gray tap flash (focus rings still show), press feedback on tappable controls,
@@ -522,3 +521,8 @@ textarea.sc-in{min-height:132px;resize:vertical}
     radial-gradient(circle at calc(100% - 9px) 9px,#4c4e52 0 1.7px,rgba(0,0,0,.7) 2.3px,transparent 3px),
     radial-gradient(circle at 9px calc(100% - 9px),#4c4e52 0 1.7px,rgba(0,0,0,.7) 2.3px,transparent 3px),
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#4c4e52 0 1.7px,rgba(0,0,0,.7) 2.3px,transparent 3px)}
+
+/* phones: the form ends at Send; the "After you send" strip is desktop only */
+@media (max-width:640px){.sc-next{display:none}}
+/* phones: no logo or tagline at the top of the footer */
+@media (max-width:640px){.foot-tag,.foot-brand>img{display:none}}

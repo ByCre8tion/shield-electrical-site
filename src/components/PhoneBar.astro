@@ -15,12 +15,16 @@ const onBook = Astro.url.pathname.startsWith('/contact');
 @media (max-width:640px){
   .pbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     background:rgba(11,11,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--seam);
-    transition:translate .3s var(--ease-out)}
+    transition:translate .3s var(--ease-out),visibility 0s}
+  /* Mobile browsers move or resize their own toolbars while you scroll (iOS Safari's floating bar most of all),
+     and for a moment a bar pinned to bottom:0 can sit above the real screen edge. This apron continues the
+     bar's background far below it, so the page never shows through under the buttons on any phone. */
+  .pbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:60vh;background:rgb(11,11,12)}
   .pbar .btn{flex:1;justify-content:center;min-height:48px;padding:0 14px;font-size:.9375rem}
   .pbar .pbar-call{flex:2;gap:6px;padding:0 10px}
   .pbar-call .val{font-size:.75rem;white-space:nowrap}
   /* the hero already shows both buttons; the bar slides in once it scrolls away */
-  .in-hero .pbar,.menu-open .pbar{translate:0 110%}
+  .in-hero .pbar,.menu-open .pbar{translate:0 110%;visibility:hidden;transition:translate .3s var(--ease-out),visibility 0s .3s}
   /* chat launcher sits just above the bar */
   .dp{bottom:calc(82px + env(safe-area-inset-bottom))!important;transition:bottom .3s var(--ease-out)}
   .in-hero .dp{bottom:max(14px,env(safe-area-inset-bottom))!important}

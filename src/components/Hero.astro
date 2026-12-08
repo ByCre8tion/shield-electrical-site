@@ -44,7 +44,6 @@ const sources = [{ k: 'google', l: 'Google' }, { k: 'facebook', l: 'Facebook' }]
       </div>
       )}
       {/* phones hide the hero Call button, so this line carries the number there (hidden from 641px up) */}
-      <p class="hero-reach" data-on><span class="led on" aria-hidden="true"></span>Call or text <a class="val" href={`tel:${company.tel}`}>{company.phone}</a><span class="hr-sep" aria-hidden="true"></span><span>Quoted before any work starts</span></p>
     </div>
   </div>
 
@@ -90,12 +89,6 @@ html:not(.js) .hm-glow{opacity:1}
 .editing .faces .ed-slot .ed-btn{min-height:30px;padding:0 10px;font-size:.75rem}
 .editing .faces .ed-name{font-size:.5625rem}
 .faces>span:nth-child(2){background:#3a3b3e}.faces>span:nth-child(3){background:#232426}.faces>span:nth-child(4){background:#47484c}
-.hero-reach{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px;font-size:.875rem;color:var(--ink-3)}
-.hero-reach a{font-size:.875rem;color:var(--ink);border-bottom:1px solid var(--seam-2);transition:border-color var(--t-fast) var(--ease-out)}
-@media (hover:hover){.hero-reach a:hover{border-color:var(--volt)}}
-.hr-sep{width:1px;height:14px;background:var(--seam-2)}
-@media (min-width:641px){.hero-reach{display:none}}
-@media (max-width:520px){.hr-sep,.hero-reach>span:last-child{display:none}}
 .tr-t{display:flex;flex-direction:column;line-height:1.3}
 .tr-t b{font-weight:500;font-size:.875rem;color:var(--ink)}
 /* five gold stars above the customers line */

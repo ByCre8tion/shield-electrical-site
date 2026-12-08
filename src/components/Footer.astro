@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="foot-cols">
       <div class="foot-brand">
         <img src="/brand/shield-logo.svg" alt="Shield Electrical" width="190" height="43" />
-        <p>Licensed residential and commercial electrical contractor.</p>
+        <p class="foot-tag">Licensed residential and commercial electrical contractor.</p>
         <Socials />
       </div>
       <nav aria-label="Services" class="foot-col"><h2 class="label">Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul></nav>
