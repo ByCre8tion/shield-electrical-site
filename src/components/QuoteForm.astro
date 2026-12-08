@@ -1,7 +1,7 @@
 ---
-/* Booking form as a guided service call: one question at a time, three short steps.
-   Step 1 is a tap on a service (it moves on by itself), step 2 is what is going on, step 3 is how
-   to reach you. A line of current fills the progress rail as you go. Same fields and validation as
+/* Booking form as a guided service call: one question at a time, two short steps.
+   Step 1 is a tap on a service (it moves on by itself), step 2 is how to reach you
+   (the old Details step, message and photos, was removed 12-08). A line of current fills the progress rail as you go. Same fields and validation as
    before (src/scripts/site.js forms), stepping lives in src/scripts/steps.js. */
 import { services, company, areas } from '../data/site';
 import Icon from './Icon.astro';
@@ -9,7 +9,7 @@ interface Props { preset?: string; compact?: boolean }
 const { preset = '', compact = false } = Astro.props;
 const icon: Record<string, string> = { 'troubleshooting-repairs': 'wrench', residential: 'house-line', commercial: 'buildings', 'panel-upgrades': 'gauge', 'ev-charging': 'plug-charging', 'circuits-outlets': 'plugs-connected', lighting: 'lightbulb-filament', 'construction-remodels': 'briefcase' };
 const opts = [...services.map((s) => ({ v: s.title, slug: s.slug, i: icon[s.slug] || 'lightning', em: !!s.emergency })), { v: 'Not sure yet', slug: '', i: 'question', em: false }];
-const steps = ['The job', 'Details', 'Your info'];
+const steps = ['The job', 'Your info'];
 /* what happens once it is sent, shown in the same panel along the bottom */
 const next = [
   ['We call or text you', 'To learn about the problem.'],
@@ -35,17 +35,6 @@ const next = [
       <span class="err" id="qf-service-err"></span>
     </fieldset>
     <fieldset class="sc-step" data-step="2" hidden>
-      <legend class="sc-q">What is going on?</legend>
-      <div class="sc-f"><label for="qf-msg">A sentence or two is plenty</label><textarea class="sc-in" id="qf-msg" name="message" rows="4" required placeholder="Breaker keeps tripping in the kitchen. Would like it looked at this week." data-msg="A sentence or two helps us price it right." aria-describedby="qf-msg-err"></textarea><span class="err" id="qf-msg-err"></span></div>
-      {!compact && (
-        <div class="sc-f">
-          <label class="sc-drop" for="qf-photos"><Icon name="camera" size={20} /><span><b>Add photos</b> of the panel or the problem <span class="opt">optional</span></span></label>
-          <input class="sr-only" id="qf-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="qf-photos-list" />
-          <span class="hint" id="qf-photos-list" aria-live="polite"></span>
-        </div>
-      )}
-    </fieldset>
-    <fieldset class="sc-step" data-step="3" hidden>
       <legend class="sc-q">Where should we reach you?</legend>
       <div class="sc-grid">
         <div class="sc-f"><label for="qf-name">Full name</label><input class="sc-in" id="qf-name" name="name" autocomplete="name" required data-msg="Add your name." aria-describedby="qf-name-err" /><span class="err" id="qf-name-err"></span></div>
@@ -59,7 +48,7 @@ const next = [
       <button class="sc-back" type="button" data-back hidden><Icon name="arrow-left" size={18} /> Back</button>
       <button class="btn btn-gold" type="button" data-next><span>Continue</span> <Icon name="arrow-right" size={18} class="ico-go" /></button>
       <button class="btn btn-gold" type="submit" hidden><span data-btn-label>Send request</span> <Icon name="arrow-right" size={18} class="ico-go" /></button>
-      <p class="sc-note" aria-live="polite" data-step-note>Step 1 of 3. About a minute.</p>
+      <p class="sc-note" aria-live="polite" data-step-note>Step 1 of 2. About a minute.</p>
     </div>
   </form>
   <div class="qf-done" data-done hidden tabindex="-1">

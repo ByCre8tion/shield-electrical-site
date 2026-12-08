@@ -2,7 +2,6 @@
 /* Footer v3: particle wordmark, then a turning particle globe beside plain link columns.
    References: particle footer, globe stats. Canvases in src/scripts/wordmark.js and globe.js. */
 import { company, nav, services } from '../data/site';
-import Socials from './Socials.astro';
 import BbbSeal from './BbbSeal.astro';
 const year = new Date().getFullYear();
 ---
@@ -17,7 +16,6 @@ const year = new Date().getFullYear();
       <div class="foot-brand">
         <img src="/brand/shield-logo.svg" alt="Shield Electrical" width="190" height="43" />
         <p class="foot-tag">Licensed residential and commercial electrical contractor.</p>
-        <Socials />
       </div>
       <nav aria-label="Services" class="foot-col"><h2 class="label">Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul></nav>
       <nav aria-label="Company" class="foot-col"><h2 class="label">Company</h2><ul>{nav.filter((l) => l.href !== '/services/' && l.href !== '/').map((l) => <li><a href={l.href}>{l.label}</a></li>)}<li><a href="/contact/">Book service</a></li></ul></nav>

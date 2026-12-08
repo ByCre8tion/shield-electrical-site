@@ -169,7 +169,7 @@ export const addons = ['Surge protection', 'Whole home surge protectors', 'Smart
 
 /* How a service call works, from the onboarding journey */
 export const steps = [
-  { t: 'You reach out', d: 'Call, text or send the form. A photo helps.' },
+  { t: 'You reach out', d: 'Call, text or send the form.' },
   { t: 'We ask the right questions', d: 'We learn about the problem and set a time that fits your schedule.' },
   { t: 'We find the cause', d: 'We troubleshoot, explain what we found and give you a price before any repair.' },
   { t: 'We fix it right', d: 'Once you approve, we fix it, test it, clean up and walk you through it.' },

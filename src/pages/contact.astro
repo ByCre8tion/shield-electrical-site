@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import Socials from '../components/Socials.astro';
 import BbbSeal from '../components/BbbSeal.astro';
 import Icon from '../components/Icon.astro';
 import { company } from '../data/site';
 ---
 <Base title="Book an electrician in Chandler, Scottsdale and Phoenix" description="Book an electrician in Chandler, Scottsdale and the Phoenix Valley. Call, text or send the form with a photo." noChat>
-  <PageHead title='Book a service call' lead="Tell us the problem in your own words. A photo helps. We call or text you back to set a time." current="Book service" />
+  <PageHead title='Book a service call' lead="Pick the job and leave your number. We call or text you back to set a time." current="Book service" />
   <section class="sec tight">
     <div class="wrap split-7-5">
       <QuoteForm />
@@ -20,7 +19,6 @@ import { company } from '../data/site';
           <li><Icon name="map-pin" size={20} class="tb-ico" /><span><span class="small">Office</span><span>{company.address}, {company.city}</span></span></li>
           <li><Icon name="clock" size={20} class="tb-ico" /><span><span class="small">Hours</span><span>{company.hours}</span></span></li>
         </ul>
-        <Socials />
         <BbbSeal />
       </div>
     </div>

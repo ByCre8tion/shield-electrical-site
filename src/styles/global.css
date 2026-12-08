@@ -378,15 +378,14 @@ a,button,label,summary{touch-action:manipulation}
 
 /* Guided booking form (service call). One question at a time; current fills the rail. */
 .sc{border:1px solid var(--seam);border-radius:var(--r-panel);background:linear-gradient(180deg,#141516,#101112);overflow:hidden}
-.sc-rail{position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:18px clamp(20px,3vw,32px) 20px;gap:12px}
+.sc-rail{position:relative;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:18px clamp(20px,3vw,32px) 20px;gap:12px}
 .sc-rail li{display:flex;align-items:baseline;gap:8px;font-size:.8125rem;color:var(--ink-3);transition:color var(--t-med) var(--ease-out)}
 .sc-rail li .val{font-size:.75rem}
 .sc-rail li.on{color:var(--ink)}.sc-rail li.on .val{color:var(--volt)}
 .sc-rail li.done{color:var(--ink-2)}
 .sc-meter{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--seam)}
-.sc-meter span{position:absolute;inset:0;background:var(--volt);box-shadow:0 0 10px rgba(242,207,74,.55);transform-origin:left;transform:scaleX(.3333);transition:transform var(--t-slow) var(--ease-out)}
-.sc[data-step-at="2"] .sc-meter span{transform:scaleX(.6667)}
-.sc[data-step-at="3"] .sc-meter span{transform:scaleX(1)}
+.sc-meter span{position:absolute;inset:0;background:var(--volt);box-shadow:0 0 10px rgba(242,207,74,.55);transform-origin:left;transform:scaleX(.5);transition:transform var(--t-slow) var(--ease-out)}
+.sc[data-step-at="2"] .sc-meter span{transform:scaleX(1)}
 .sc .qf-form{padding:clamp(24px,3.4vw,40px) clamp(20px,3vw,40px) clamp(20px,3vw,32px)}
 .sc-step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:20px}
 .sc-step:not([hidden]){animation:sc-in .35s var(--ease-out) both}
@@ -525,4 +524,4 @@ textarea.sc-in{min-height:132px;resize:vertical}
 /* phones: the form ends at Send; the "After you send" strip is desktop only */
 @media (max-width:640px){.sc-next{display:none}}
 /* phones: no logo or tagline at the top of the footer */
-@media (max-width:640px){.foot-tag,.foot-brand>img{display:none}}
+@media (max-width:640px){.foot .foot-brand{display:none}}
