@@ -45,6 +45,12 @@ import { services } from '../data/site';
     const rows = [...root.querySelectorAll<HTMLElement>('[data-spn-i]')], cards = [...root.querySelectorAll<HTMLElement>('[data-spn-card]')];
     const pick = (i: number) => { rows.forEach((r, k) => r.classList.toggle('on', k === i)); cards.forEach((c, k) => c.classList.toggle('on', k === i)); };
     rows.forEach((r, i) => { r.addEventListener('pointerenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
+    /* phones and tablets have no hover: each breaker throws on by itself as its row scrolls into view */
+    if (!matchMedia('(hover:hover)').matches || matchMedia('(max-width:900px)').matches) {
+      const links = [...root.querySelectorAll<HTMLElement>('.sched-grid a')];
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const k = links.indexOf(e.target as HTMLElement); (e.target as HTMLElement).style.setProperty('--d', `${(k % 2) * 90 + 60}ms`); e.target.classList.add('lit'); io.unobserve(e.target); }), { rootMargin: '0px 0px -12% 0px' });
+      links.forEach((a) => io.observe(a));
+    }
   });
 </script>
 <style is:global>
@@ -103,4 +109,7 @@ import { services } from '../data/site';
 /* no readout here, so the note and the first row should not pretend there is one */
 @media (max-width:900px),(hover:none){.spn{grid-template-columns:minmax(0,1fr)}.spn-read{display:none}.spn-sched .sched-grid{grid-template-columns:1fr 1fr}.sched-touch{display:inline}.sched-fine{display:none}.spn-sched .sched-grid a.on{border-color:var(--seam);background:var(--deck-2)}.spn-sched .sched-grid a.on .sched-h::after{translate:0 0;background:#3c3d40;box-shadow:none}.spn-sched .sched-grid a.on .sched-n{color:var(--ink-3)}}
 @media (max-width:520px){.spn-sched .sched-grid{grid-template-columns:1fr}}
+/* phones and tablets: the breaker throws on as the row scrolls in (see the script above) */
+@media (max-width:900px),(hover:none){.spn-sched .sched-grid a.lit .sched-h::after{translate:0 10px;background:var(--volt);box-shadow:0 0 8px rgba(242,207,74,.5);transition-delay:var(--d,0ms)}.spn-sched .sched-grid a.lit .sched-n{color:var(--volt-hi);transition:color .22s var(--ease-out) var(--d,0ms)}}
+@media (prefers-reduced-motion:reduce){.sched-h::after{transition:none!important}}
 </style>

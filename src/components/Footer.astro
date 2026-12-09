@@ -37,7 +37,6 @@ const year = new Date().getFullYear();
 .foot-word{display:block;width:100%;height:clamp(84px,11vw,160px)}
 .wm-bloom{position:absolute;left:0;top:0;width:420px;height:300px;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;
   background:radial-gradient(closest-side,rgba(255,230,138,.15),rgba(242,207,74,.09) 30%,rgba(242,207,74,.04) 55%,rgba(242,207,74,.012) 78%,rgba(242,207,74,0))}
-@media (hover:none){.wm-bloom{display:none}}
 .foot-main{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(24px,3vw,40px) clamp(32px,4vw,56px)}
 .foot-globe{position:relative;aspect-ratio:1;max-width:340px;width:100%}
 .foot-globe canvas{width:100%;height:100%}
@@ -57,12 +56,15 @@ const year = new Date().getFullYear();
 @media (max-width:980px){.foot-main{grid-template-columns:minmax(0,1fr)}.foot-globe{margin:0 auto;max-width:420px}}
 /* phones: finger sized footer links, and a smaller globe so the links come sooner */
 @media (pointer:coarse){.foot-col ul{gap:0}.foot-col a{display:inline-block;padding-block:9px}.foot-col h2{margin-bottom:6px}}
-/* phones: one short column. Contact first, services in two tight columns, company links in one
-   wrapped row, no globe (the wordmark already carries the look) */
+/* phones: one short column. Contact first with a small turning globe beside it, services in two
+   tight columns, company links in one wrapped row */
 @media (max-width:640px){
   .foot{padding-top:24px}
   .foot-word{height:56px}
-  .foot-globe{display:none}
+  /* the globe stays, small, beside the contact block */
+  .foot-main{position:relative}
+  .foot-globe{position:absolute;top:10px;right:var(--gut);width:124px;max-width:none;margin:0;z-index:1}
+  .foot-globe-hud{display:none}
   .foot-main{padding-block:12px 24px;gap:0}
   .foot-cols{grid-template-columns:minmax(0,1fr);gap:24px}
   .foot .foot-col h2{margin-bottom:8px}

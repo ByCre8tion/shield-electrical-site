@@ -1,7 +1,7 @@
 /* Hero scene: a wireframe city at night. A line of current leaves the utility feed, runs the streets
    and powers one building: its edges and windows light and a radar ring pulses from its base.
    Then it moves to the next building. The Shield mark in the hero sits above it. */
-import { stage, seeded, reduceMotion } from './stage.js';
+import { stage, seeded, reduceMotion, finePointer } from './stage.js';
 
 const C = 10, G = 3.4, B = C - G, N = 5;
 const VOLT = '242,207,74';
@@ -55,7 +55,8 @@ export function initCity() {
       },
       draw(st, isStill) {
         const { ctx, w, h } = st;
-        const ty = .62 + (st.inside ? (st.mx - .5) * .14 : 0);
+        /* desktop: the city turns a little with the mouse; phones: it sways slowly by itself */
+        const ty = .62 + (st.inside ? (st.mx - .5) * .14 : (!finePointer && !isStill ? Math.sin(st.t * .35) * .06 : 0));
         yaw += (ty - yaw) * .06;
         const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
         const P = (x, y, z) => {
@@ -118,12 +119,12 @@ export function initCity() {
             for (let a = 0; a <= 40; a++) { const t = a / 40 * Math.PI * 2, p = P(bx + Math.cos(t) * R, 0, bz + Math.sin(t) * R); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
             ctx.stroke();
           }
-          const top = P(bx, T.b.h, bz), tag = [top[0] + 34, top[1] - 46];
-          if (!mobile) {
+          const top = P(bx, T.b.h, bz), tag = mobile ? [Math.min(top[0] + 18, st.w - 96), Math.max(top[1] - 30, 14)] : [top[0] + 34, top[1] - 46];
+          {
           ctx.strokeStyle = `rgba(${VOLT},${.8 * lit})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(tag[0], tag[1] + 6); ctx.lineTo(tag[0] + 10, tag[1] + 6); ctx.stroke();
           ctx.globalAlpha = lit;
           label(ctx, tag[0] + 14, tag[1] + 2, `CIRCUIT 0${tgt + 1}`, `rgba(${VOLT},1)`, 'left');
-          label(ctx, tag[0] + 14, tag[1] + 16, 'ENERGIZED  200A', 'rgba(237,237,237,.9)', 'left');
+          if (!mobile) label(ctx, tag[0] + 14, tag[1] + 16, 'ENERGIZED  200A', 'rgba(237,237,237,.9)', 'left');
           ctx.globalAlpha = 1;
           }
         }

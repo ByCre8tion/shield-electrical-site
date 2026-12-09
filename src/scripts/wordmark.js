@@ -1,9 +1,10 @@
 /* Particle wordmark above the footer: SHIELD drawn in fine grey particles, wired like a live circuit.
    - Power on: when it first comes into view the particles settle into the letters from left to right.
    - Live: settled letters, nothing moving on their own.
+   - Phones: the same warm lens sweeps across the word by itself every few seconds.
    - Cursor: under a soft warm bloom, dots near it ease aside and glow yellow, leaving a short warm trail, then spring home and cool.
      The letters never tear. Reduced motion: one still frame, fully assembled. */
-import { stage, seeded } from './stage.js';
+import { stage, seeded, finePointer } from './stage.js';
 
 const LENS = 150;           // cursor glow radius in px
 
@@ -58,6 +59,13 @@ export function initWordmarks() {
         if (born < 0) born = t;
         const life = t - born, span = (parts.maxX - parts.minX) || 1;
 
+        // phones have no cursor: after the letters settle, the warm lens sweeps across the word on its own,
+        // once every 6.5 seconds (left to right in about 2.6s, then rests)
+        if (!finePointer && life > 2.2) {
+          const k = ((life - 2.2) % 6.5) / 2.6;
+          st.inside = k < 1;
+          if (st.inside) { st.px = parts.minX - 40 + (parts.maxX - parts.minX + 80) * k; st.py = st.h * (.5 + Math.sin(k * Math.PI) * .08); }
+        }
         // the lens eases toward the pointer, so fast moves feel smooth
         lensOn += ((st.inside ? 1 : 0) - lensOn) * (1 - Math.exp(-dt * 5));
         const follow = lensX < -9000 ? 1 : 1 - Math.exp(-dt * 9);
