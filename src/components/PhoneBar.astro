@@ -28,7 +28,8 @@ const onBook = Astro.url.pathname.startsWith('/contact');
   /* chat launcher sits just above the bar */
   .dp{bottom:calc(82px + env(safe-area-inset-bottom))!important;transition:bottom .3s var(--ease-out)}
   .in-hero .dp{bottom:max(14px,env(safe-area-inset-bottom))!important}
-  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  /* room under the footer for the bar only; the chat launcher sits to the right of the last line */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.pbar,.dp{transition:none}}
 </style>
