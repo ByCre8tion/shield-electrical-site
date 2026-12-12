@@ -14,6 +14,11 @@ Products we install: Square D, Siemens, Eaton, Leviton, Lutron and Southwire. Te
 What we believe: electrical service should solve the problem, not sell more work. Not every issue needs a major repair or an expensive upgrade. The first job is always finding the actual cause.
 Common myths: a breaker that keeps tripping does not need a bigger breaker, and putting one in without checking the circuit can create a fire hazard. An outlet that still works can still have a loose connection or damaged wiring. Lights that flicker now and then can be simple, but persistent or widespread flicker can mean a loose connection and should be checked.
 Instagram: @shieldele.
+What customers worry about: being overcharged, paying for a visit and then getting an expensive estimate, being pushed into repairs they do not need, someone inexperienced making it worse, and a small problem turning into a big one. What settles it: clear communication, upfront service call pricing expectations, plain explanations, a licensed contractor, and knowing what was found, what it needs, what it costs and the next steps before approving any work.
+What customers care about besides price: doing it once properly, speed, and being kept informed. Common words they use: "My breaker keeps tripping and I cannot figure out why", "I just need an electrician I can trust to come out and fix it right", "I do not want this small problem turning into something bigger".
+Mistakes we help customers avoid: ignoring warning signs like flickering lights, buzzing outlets, warm switches and breakers that keep tripping; attempting repairs from online videos; hiring only on the lowest price; and replacing parts without finding the actual problem.
+Jason moved to Arizona as a young man with no job, no contacts and little money, and has since started three businesses and sold one.
+Never criticize other electrical contractors, never exaggerate hazards or use scare tactics, never guarantee a system is completely safe or that a repair prevents every future problem, and never claim work is code compliant or permitted unless verified for that job.
 SERVICES:
 - Troubleshooting and repairs: A breaker that keeps tripping is a warning, not the problem. We test the circuit, find the cause and price the fix before we start. Includes: Breakers that keep tripping; Outlets and switches that stopped working; Flickering or dimming lights; Partial or full power loss; Warm switches and buzzing outlets; Faulty wiring and loose connections. Q: My breaker keeps tripping. Do I just need a bigger breaker? A: No. A breaker that keeps tripping is warning you about something, like an overloaded circuit, faulty wiring or a damaged appliance. A bigger breaker without checking the circuit can create a fire hazard. Q: Can you find the problem and give me a price before doing the work? A: Yes, every time. We troubleshoot, show you what we found and give you a price. Nothing happens until you say yes.
 - Residential electrical: One outlet or a list of fixes, small jobs get the same care as big ones. We show up when we say we will and leave the work area clean. Includes: Repairs and troubleshooting; Outlets and switches; Ceiling fans and fixtures; Smart switches and dimmers; Smoke and CO detectors; Home electrical upgrades. Q: If an outlet still works, is it safe? A: Not always. Outlets can have loose connections or damaged wiring and still work. Warm covers, buzzing or scorch marks mean it needs a look. Q: Is a small job worth a call? A: Yes. Small problems are easier and cheaper to fix before they grow.
@@ -24,7 +29,7 @@ SERVICES:
 - Lighting installation: Recessed, LED, exterior and security lighting for homes and businesses, plus the switches and sensors that control it. Includes: Recessed lighting; LED upgrades; Interior fixtures; Exterior and security lighting; Motion sensor lighting; Smart switches and dimmers. Q: Are flickering lights a big deal? A: Sometimes it is a loose bulb or a bad dimmer. If it keeps happening or affects several rooms, it can mean a loose connection or circuit problem and should be checked. Q: Do you install smart switches? A: Yes, including Lutron and Leviton, set up and tested before we leave.
 - New construction and remodels: From the first rough in to the last switch plate, we wire new builds and remodels and keep the builder or homeowner informed the whole way. Includes: Complete wiring; Rough ins; Finish work; Panels and service for new builds; Lighting and fixture installs; Remodel and addition wiring. Q: Do you work with builders and homeowners? A: Both. We work with general contractors on new builds and directly with homeowners on remodels.
 PROCESS:
-1. You reach out: Call, text or send the form. A photo helps.
+1. You reach out: Call, text or send the form.
 2. We ask the right questions: We learn about the problem and set a time that fits your schedule.
 3. We find the cause: We troubleshoot, explain what we found and give you a price before any repair.
 4. We fix it right: Once you approve, we fix it, test it, clean up and walk you through it.
@@ -54,7 +59,6 @@ PAGES:
 - Dedicated circuits and outlets (/services/circuits-outlets/): New circuits, appliance connections, extra outlets and specialty connections.
 - Lighting installation (/services/lighting/): Interior, exterior, recessed, LED and security lighting.
 - New construction and remodels (/services/construction-remodels/): Complete wiring, rough ins, finish work and installs for new builds and renovations.
-- Gallery (/gallery/): photos of recent work
 - About (/about/): Jason, Matthew and Spencer, and what we stand for
 - Service areas (/service-areas/): cities served
 - Blog (/blog/): guides and news on panels, chargers, lighting and safety
@@ -141,3 +145,108 @@ How old is it? Older panels, or panels with breakers that trip often, deserve a 
 ## How we handle it
 
 We check your panel before we install, so you know which option fits your home. You get the price before any work starts. Call or text Shield Electrical at (480) 392 1001.
+
+GUIDE: Why does my bathroom outlet keep shutting off? (/blog/why-does-my-bathroom-outlet-keep-shutting-off/)
+The outlet with the TEST and RESET buttons is a GFCI, short for ground fault circuit interrupter. It watches the current going out and coming back. If even a small amount goes missing, it assumes the current is leaking through water or a person, and it cuts the power in a fraction of a second.
+
+So when it shuts off, it is doing its job. The question is what it noticed.
+
+## The usual causes
+
+Moisture. Steam from a shower, a splash at the sink or water in an outdoor box can be enough to trip it.
+
+A device with a fault. Hair dryers, curling irons and old extension cords are common. If it trips every time one thing is plugged in, that thing is the likely cause.
+
+An outlet that is wearing out. GFCIs do not last forever. An older one can start tripping for no clear reason, or stop resetting at all.
+
+A fault further down the line. One GFCI often protects other outlets after it. A problem at any of them can trip the first one.
+
+## Dead outlet, no tripped breaker?
+
+Look for a GFCI somewhere else. One reset button can control outlets in another bathroom, the garage or outside. Press RESET firmly on each one you find.
+
+## What you can safely check
+
+1. Unplug everything on the outlets that went dead.
+2. Dry the area if there is any water around.
+3. Press RESET until it clicks.
+4. Plug things back in one at a time.
+
+## When to stop and call
+
+- It will not reset, or trips again with nothing plugged in.
+- The outlet feels warm, looks scorched or smells like burning.
+- It keeps tripping and you cannot find a pattern.
+
+## How we handle it
+
+We trace what is tripping it before we replace anything, and you get the price before any work starts. Call or text Shield Electrical at (480) 392 1001.
+
+GUIDE: Warm outlet or switch: when to worry (/blog/warm-outlet-or-switch-when-to-worry/)
+Heat means power is being lost somewhere it should not be. A little warmth in the right place can be fine. Heat in the wrong place is one of the clearest warnings your wiring can give you.
+
+## What can be normal
+
+- A dimmer switch that feels slightly warm while the lights are on. Dimmers give off some heat by design.
+- The plug of a space heater or hair dryer that is a bit warm after running a while.
+
+## What is not normal
+
+- The outlet or switch cover itself feels hot to the touch.
+- Brown or black marks around the slots or the cover.
+- A burning or melted plastic smell.
+- Buzzing, crackling or a plug that sparks when you pull it out.
+- Lights that flicker when you touch the switch.
+
+## Why it happens
+
+A loose connection. A screw that has worked loose or a wire pushed into the back of the outlet instead of fastened to it. Loose connections heat up under load.
+
+A worn outlet. Over years the contacts lose their grip, so plugs fit loosely and run hot.
+
+Too much on one circuit. Heaters, kettles and microwaves pull a lot of current. Several on one circuit add up.
+
+## What to do right now
+
+1. Unplug everything from that outlet.
+2. If it is hot, smells or is discolored, switch off its breaker and leave it off.
+3. Do not use it again until it has been checked.
+
+Do not paint over it, tape it or push the plug in harder. Heat at an outlet does not fix itself.
+
+## How we handle it
+
+We open it up, find where the heat is coming from and fix the cause, not only the cover. You get the price before any work starts. Call or text Shield Electrical at (480) 392 1001.
+
+GUIDE: Half the house lost power, but nothing tripped (/blog/half-the-house-lost-power/)
+Most homes get power on two separate lines that come in together. Each line feeds about half of your circuits. Big appliances like the AC, the dryer and the range use both at once.
+
+When one of those lines is lost, half the house goes dark while the other half works. No breaker trips, because nothing on your side was overloaded. The power simply is not arriving.
+
+## Signs it is one line
+
+- Some rooms have power, others are completely dead.
+- The AC, dryer or oven will not run, or runs strangely.
+- Every breaker is still on.
+
+## Check this first
+
+1. Look at the breakers. Push any that sit in the middle fully off, then on.
+2. Ask a neighbor if they lost power too.
+3. Call your utility company. Their side runs up to the meter, and a loose or failed connection there is a common cause. Checking it is their job.
+
+## If the utility says their side is fine
+
+The problem is likely at your main breaker or a connection inside the panel. That work needs a licensed electrician. Do not open the panel yourself.
+
+## Call right away if
+
+- Lights get much brighter or much dimmer when something turns on.
+- You smell burning near the panel or the meter.
+- You hear buzzing or see scorch marks at the panel.
+
+Until it is checked, switch off sensitive electronics and large appliances.
+
+## How we handle it
+
+We test where the power stops, show you what we found and give you the price before any work starts. Call or text Shield Electrical at (480) 392 1001.

@@ -12,6 +12,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
+/* Every reply waits 8 seconds with the typing dots showing, so the chat feels like a person answering.
+   Safety emergencies (sparking, smoke, burning smell) skip the wait and show the call 911 card right away. */
+const REPLY_DELAY = 8000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const store = {
   get: (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },
@@ -136,10 +140,10 @@ export function initDispatch() {
   }
   const add = (item) => { S.items.push(item); save(); const el = paint(item, true, S.items.length - 1); scrollEnd(); return el; };
 
-  async function typing(min = 700) {
+  async function typing(min = REPLY_DELAY) {
     const el = row('bot', '<div class="dp-bub" aria-label="Shield is typing"><span class="dp-dots"><i></i><i></i><i></i></span></div>', true);
     side = null; scrollEnd();
-    await wait(min);
+    await (min >= REPLY_DELAY ? sleep(min) : wait(min));
     return () => { el.remove(); side = log.lastElementChild?.classList.contains('dp-row') ? (log.lastElementChild.classList.contains('me') ? 'me' : 'bot') : null; };
   }
   function setBusy(b) { busy = b; sync(); }
@@ -156,7 +160,7 @@ export function initDispatch() {
   /* ---------- conversation ---------- */
   async function bot(s, min) {
     setBusy(true);
-    const done = await typing(min);
+    const done = await typing();
     done(); add({ t: 'bot', s });
     setBusy(false);
   }
@@ -179,7 +183,7 @@ export function initDispatch() {
   async function ask(text) {
     S.hist.push({ role: 'user', content: text }); S.hist = S.hist.slice(-24); save();
     setBusy(true);
-    const [a, done] = await Promise.all([answer(text), typing(650)]);
+    const [a, done] = await Promise.all([answer(text), typing()]);
     done();
     S.hist.push({ role: 'assistant', content: a }); save();
     add({ t: 'bot', s: a });
@@ -220,7 +224,7 @@ export function initDispatch() {
       if (digits.length !== 10) return bot('That number does not look right. Please send a 10 digit mobile number.');
       f.d.phone = digits; S.flow = null; save(); hint();
       setBusy(true);
-      const done = await typing(500);
+      const done = await typing();
       done(); add({ t: 'card', k: 'confirm', d: { topic: TOPIC[f.kind], msg: f.d.msg, name: f.d.name, phone: digits } });
       setBusy(false);
     }
