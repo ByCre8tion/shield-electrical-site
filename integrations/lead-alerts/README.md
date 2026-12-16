@@ -5,7 +5,7 @@ It emails a branded "New service request" message to:
 
 ap@, admin@, info@, jasonk@, matthewr@ and spencerr@shieldelectrical.com
 
-The web app URL goes in `src/data/leads.ts`. Until it is set, the form cannot send.
+Live: the "Shield lead alerts" Apps Script on jasonk@shieldelectrical.com, URL in `src/data/leads.ts`.
 
 ## Set up (about 10 minutes, on jasonk@shieldelectrical.com)
 
