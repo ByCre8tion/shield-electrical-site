@@ -4,10 +4,11 @@
    Firebase function, answering from functions/knowledge.txt) once it is switched on, otherwise to the
    site's built in quick answers in kb.ts. Booking hands the request to the visitor's own texts or email
    until data-sms-endpoint is connected (Phase 3); nothing is ever faked as sent. Logic: scripts/dispatch.js */
+import { leadEndpoint } from '../data/leads';
 import Icon from './Icon.astro';
 import { company } from '../data/site';
 ---
-<div class="dp" id="dp" data-sms-endpoint="" data-ai-endpoint="" data-tel={company.tel} data-phone={company.phone} data-email={company.email}>
+<div class="dp" id="dp" data-sms-endpoint={leadEndpoint} data-ai-endpoint="" data-tel={company.tel} data-phone={company.phone} data-email={company.email}>
   <div class="dp-note" id="dpNote" hidden>
     <button type="button" class="dp-note-card" id="dpNoteOpen">
       <span class="dp-av"><span class="dp-face"><img src="/brand/jason.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /></span><span class="dp-on" aria-hidden="true"></span></span>

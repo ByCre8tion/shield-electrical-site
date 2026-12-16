@@ -236,8 +236,9 @@ export function initDispatch() {
     btn.disabled = true; btn.lastChild.textContent = 'Sending…';
     try {
       const d = item.d;
-      const r = await fetch(root.dataset.smsEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: d.topic, message: d.msg, name: d.name, phone: d.phone, page: location.pathname }) });
-      if (!r.ok) throw new Error('send');
+      const r = await fetch(root.dataset.smsEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'chat', topic: d.topic, message: d.msg, name: d.name, phone: d.phone, page: location.pathname }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.ok === false) throw new Error('send');
       item.d.sent = true; save();
       el.innerHTML = avatar + card(item);
       await bot(`Sent. Jason will text you at ${fmtPhone(item.d.phone)} to talk it through. If it is urgent, call ${phone}.`);

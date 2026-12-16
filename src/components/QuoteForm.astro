@@ -4,6 +4,7 @@
    (the old Details step, message and photos, was removed 12-08). A line of current fills the progress rail as you go. Same fields and validation as
    before (src/scripts/site.js forms), stepping lives in src/scripts/steps.js. */
 import { services, company, areas } from '../data/site';
+import { leadEndpoint } from '../data/leads';
 import Icon from './Icon.astro';
 interface Props { preset?: string; compact?: boolean }
 const { preset = '', compact = false } = Astro.props;
@@ -22,7 +23,9 @@ const next = [
     {steps.map((t, i) => <li data-rail={i + 1}><span class="val">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}
     <span class="sc-meter"><span></span></span>
   </ol>
-  <form class="qf-form" data-form data-endpoint="" novalidate enctype="multipart/form-data">
+  <form class="qf-form" data-form data-endpoint={leadEndpoint} novalidate>
+    <!-- spam trap: hidden from people, bots fill it in -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
     <!-- filled from ?city= (the city chips on Service areas link here) -->
     <p class="sc-city" data-qf-city data-areas={JSON.stringify(areas)} hidden><Icon name="map-pin" size={16} /><span>Booking in <b data-qf-city-name></b></span><button type="button" class="sc-city-x" data-qf-city-clear>Change</button><input type="hidden" name="city" value="" data-qf-city-input /></p>
     <fieldset class="sc-step" data-step="1">

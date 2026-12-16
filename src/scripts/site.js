@@ -241,7 +241,14 @@ function forms() {
       const stopLed = lab === btn ? () => {} : led(btn);
       try {
         const ep = form.dataset.endpoint;
-        if (ep) { const r = await fetch(ep, { method: 'POST', body: new FormData(form) }); if (!r.ok) throw new Error('send'); }
+        if (ep) {
+          /* JSON as plain text, so the Apps Script web app takes it without a CORS preflight */
+          const data = { ...Object.fromEntries(new FormData(form)), kind: 'form', page: location.pathname };
+          const q = new URLSearchParams(location.search); ['utm_source', 'utm_campaign'].forEach((k) => { if (q.get(k)) data[k] = q.get(k); });
+          const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.ok === false) throw new Error('send');
+        }
         else await new Promise((r) => setTimeout(r, 1600)); /* Not connected yet */
         stopLed();
         const done = $('[data-done]', form.parentElement);
