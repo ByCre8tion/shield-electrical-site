@@ -56,11 +56,12 @@ const cur = (h: string) => ((h === '/' ? path === '/' : path.startsWith(h)) ? 'p
 .menu-btn .ico{grid-area:1/1;transition-property:opacity,scale,filter;transition-duration:var(--t-med);transition-timing-function:var(--ease-out)}
 .mb-close,[aria-expanded=true] .mb-open{opacity:0;scale:.25;filter:blur(4px)}
 [aria-expanded=true] .mb-close{opacity:1;scale:1;filter:blur(0)}
-/* Menu sheet: fades in, links rise in one after another, once per open */
-.sheet{transition:opacity var(--t-med) var(--ease-out)}
+/* Menu sheet: fades in, links rise in one after another, once per open. Closing is one quick fade, faster than opening. */
+.sheet{transition:opacity .2s var(--ease-out)}
+.sheet[hidden]{opacity:0;pointer-events:none;transition:opacity .11s ease-out,display .11s allow-discrete}
 @starting-style{.sheet{opacity:0}.sheet-main li,.sheet-more,.sheet-foot{opacity:0;translate:0 16px}}
-.sheet-main li,.sheet-more,.sheet-foot{transition-property:opacity,translate;transition-duration:.45s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 40ms + 40ms)}
-@media (prefers-reduced-motion:reduce){.sheet,.sheet-main li,.sheet-more,.sheet-foot{transition:none}}
+.sheet-main li,.sheet-more,.sheet-foot{transition-property:opacity,translate;transition-duration:.35s;transition-timing-function:var(--ease-out);transition-delay:calc(var(--i,0) * 30ms + 20ms)}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet[hidden],.sheet-main li,.sheet-more,.sheet-foot{transition:none}}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;place-items:center;border:1px solid var(--seam-2);transition:border-color .2s var(--ease-out),background-color .2s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.menu-btn:hover{border-color:rgba(242,207,74,.5);background:rgba(242,207,74,.06)}.nav-logo:hover img{filter:drop-shadow(0 0 8px rgba(242,207,74,.45))}}
 .sheet{position:fixed;inset:0;z-index:49;background:var(--night);overflow-y:auto;overscroll-behavior:contain;padding:96px 16px 40px}

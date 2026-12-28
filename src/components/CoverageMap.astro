@@ -279,11 +279,13 @@ const groups = [
     root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel !== null) { e.preventDefault(); select(null); } });
 
     if (still) { unfold(); return; }
-    /* unfolds by itself the first time most of it is on screen */
+    /* unfolds by itself the first time most of it is on screen; on wide screens the map is far bigger, so it
+       starts sooner and nobody meets a small folded card in a big empty space */
+    const wide = innerWidth > 1440;
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      window.setTimeout(() => { if (!touched) unfold(); }, 450);
-    }, { threshold: 0.55 }).observe(pm);
+      window.setTimeout(() => { if (!touched) unfold(); }, wide ? 0 : 450);
+    }, { threshold: wide ? 0.2 : 0.55 }).observe(pm);
   });
 </script>
 <style is:global>

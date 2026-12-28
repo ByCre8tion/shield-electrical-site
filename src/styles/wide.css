@@ -1,0 +1,159 @@
+/* Wide screens (Dec 2026): what each block does with the room above 1440px. The page width, side space and root
+   size are set in global.css (search "Wide screens"). Everything starts from its 1440 value and grows smoothly.
+   Selectors start with :root so they win over the component styles. Nothing here touches 1440 and below. */
+@media (min-width:1441px){
+  /* shared pieces: fixed pixel sizes that should keep up with the type */
+  :root .btn:not(.nav-cta){min-height:3.25rem;padding-inline:1.5rem}
+  :root .btn-gold:has(.ico-go):not(.nav-cta){padding-right:6px}
+  :root .btn-gold:not(.nav-cta) .ico-go{padding:calc(1.625rem - 15px)}
+  :root .chips{gap:.5rem}
+  :root .chips li,:root .office-chips a{min-height:2.5rem}
+  :root .spec-c{padding:1.375rem}
+  :root .t-h2{font-size:clamp(3rem,2.9vw,4.25rem)}
+  :root .book-side .t-h2{font-size:clamp(2.25rem,2.1vw,3rem)}
+
+  /* hero */
+  :root .hero-copy{max-width:max(600px,33vw);gap:1.375rem}
+  :root .hero-copy h1{font-size:clamp(3.25rem,3.45vw,5.25rem)}
+  :root .hero-mark{width:max(188px,8.4vw)}
+  :root .faces>span{width:2.125rem;height:2.125rem}
+  :root .editing .faces>span{width:112px;height:112px}
+
+  /* fact strip */
+  :root .trustbar>li{min-height:5.25rem}
+  :root .tb-badge,:root .tb-gdot{width:2.375rem;height:2.375rem}
+
+  /* photo grids: the rows grow with the columns, so faces stay in frame */
+  :root .fg-grid{grid-template-rows:repeat(2,min(calc(274px + (100vw - 1440px) * .135),440px));gap:.875rem}
+  :root .proj{grid-auto-rows:min(calc(346px + (100vw - 1440px) * .19),580px);gap:1rem}
+
+  /* coverage map */
+  :root .cov-n{font-size:clamp(5rem,6.6vw,10.5rem)}
+  :root .cov-big{font-size:clamp(1.125rem,1.15vw,1.625rem)}
+  :root .cov-pick{font-size:clamp(1rem,.95vw,1.3125rem);min-height:2.25rem}
+  :root .cs-side-home .cov-list dt{font-size:.875rem}
+  :root .cs-side-home .cov-list dd{font-size:clamp(1rem,.95vw,1.3125rem)}
+
+  /* the names on the map keep their laptop size until the map is big enough, so no two of them touch */
+  :root .cs-l{font-size:clamp(13px,.625vw,16px)}
+  :root .cs-l.is-key{font-size:clamp(14px,.72vw,18.5px)}
+  :root .cs-l .val{font-size:clamp(12px,.58vw,15px)}
+
+  /* about */
+  :root .ab-big p{font-size:clamp(2.375rem,2.3vw,3.125rem)}
+  :root .ab-mono,:root .ab-vi{width:3.25rem;height:3.25rem}
+  :root .ab-vals li{grid-template-columns:3.25rem minmax(0,1fr)}
+
+  /* chat window: same proportions as on a laptop, it only keeps up with its text */
+  :root .dp-panel{width:min(24.5rem,calc(100vw - 32px));height:min(40rem,calc(100dvh - 40px))}
+  :root .dp-note{width:min(18.75rem,calc(100vw - 40px))}
+
+  /* contact */
+  :root .contact-list li{padding-block:clamp(14px,1vw,26px)}
+  :root .contact-list{padding-inline:1.375rem}
+  :root .contact-list li>span>:last-child{font-size:1.125rem}
+
+  /* blog */
+  :root .bl-row:not(.bl-lead)>a:not(:has(.bl-cover.ph)){grid-template-columns:minmax(0,1fr) clamp(200px,14vw,360px) 24px}
+  :root .bl-lead .bl-t{font-size:clamp(2.75rem,2.9vw,4.25rem)}
+  :root .bl-lead .bl-d{font-size:1.125rem}
+  :root .post-cover{max-width:68.75rem}
+
+  /* closing call and footer */
+  :root .ctap-in h2{font-size:clamp(3rem,3.2vw,4.75rem)}
+  :root .foot-word{height:clamp(158px,9vw,232px)}
+  :root .foot-globe{max-width:max(340px,19vw)}
+  :root .foot-brand img{height:2.375rem}
+}
+
+/* From 1600 there is room for a second column: headings sit beside their content instead of above it */
+@media (min-width:1600px){
+  /* page heads: title left, the line and buttons right, on the title's bottom edge. Not where the map sits right */
+  :root .phd:not(.post-head,:has(.phd-map)) .phd-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr auto;column-gap:clamp(48px,5vw,128px)}
+  :root .phd .phd-hud{grid-column:1 / -1}
+  :root .phd:not(.post-head,:has(.phd-map)) .phd-h{grid-column:1;grid-row:2 / 4;align-self:end}
+  :root .phd:not(.post-head,:has(.phd-map)) .phd-in>.lead{grid-column:2;grid-row:2;align-self:end;margin-bottom:.4rem}
+  :root .phd:not(.post-head,:has(.phd-map)) .phd-in>.lead:last-child{grid-row:2 / 4}
+  :root .phd .phd-in>.btn-row{grid-column:2;grid-row:3}
+
+  /* section heads with a line of text: heading left, line right */
+  :root .head{max-width:none}
+  :root .head:has(.lead),:root .work-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,5vw,128px);align-items:end}
+  :root .work-head>h2{grid-row:1 / 3}
+  :root .work-head>:not(h2){grid-column:2}
+
+  /* how every job goes: heading left, Jason's line right */
+  :root .pr-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,5vw,128px);align-items:start}
+  :root .pr-quote{max-width:none}
+  :root .pr-quote p{font-size:clamp(1.75rem,1.75vw,2.375rem)}
+
+  /* map: a little less wide, so all of it fits the screen, and the list beside it runs its full height */
+  :root .cs{grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:clamp(36px,3.4vw,88px);align-items:stretch}
+  :root .cs-stage{align-self:start}
+  :root .cs-side:not(.cs-side-home) .cs-group:has(.cs-list:not(.is-key)){flex:1}
+  :root .cs-side:not(.cs-side-home) .cs-list:not(.is-key){flex:1}
+  :root .cs-list:not(.is-key) li{flex:1;display:flex}
+  :root .cs-side-home{gap:clamp(22px,1.6vw,40px)}
+  :root .cs-side-home .cov-list{gap:clamp(14px,1.2vw,30px);padding-top:clamp(20px,1.5vw,38px)}
+
+  /* booking: what happens after you send moves beside the form */
+  #book .sc{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:auto 1fr}
+  #book .sc>*{grid-column:1}
+  #book .sc-next{grid-column:2;grid-row:1 / 4;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:28px;padding:clamp(24px,2.2vw,56px);border-top:0;border-left:1px dashed var(--seam-2)}
+  #book .sc-next-list{grid-row:auto;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2vw,48px)}
+  #book .sc-next-list b{font-size:1.25rem}
+  #book .sc-next-list li>span:last-child>span{font-size:1rem}
+  #book .sc-next-call{justify-self:start;grid-row:auto}
+
+  /* the same on every service page: heading and line on top, then the full width form */
+  #book .split-7-5{display:flex;flex-direction:column;align-items:stretch;gap:clamp(28px,2.4vw,56px)}
+  #book .book-side{order:-1;position:static;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px 64px}
+  :root #book .book-side .t-h2{font-size:clamp(3rem,2.9vw,4.25rem)}
+
+  /* contact page: the details run as tall as the form */
+  :root .contact-side{position:static;align-self:stretch}
+  :root .contact-list{flex:1;display:flex;flex-direction:column}
+  :root .contact-list li{flex:1;align-items:center}
+
+  /* services: the switches share the height of the photo card */
+  :root .spn-sched{display:flex;flex-direction:column}
+  :root .spn-sched .sched-grid{flex:1;grid-auto-rows:1fr}
+  :root .spn-sched .sched-grid a{height:100%}
+  :root .spn-ph .photo{aspect-ratio:2 / 1!important}
+  :root .sched-l{font-size:1.0625rem}
+  :root .specs{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  /* questions: heading left, list right */
+  :root .hfaq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(48px,5vw,128px);align-items:start}
+  :root .hfaq-side{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:24px}
+
+  /* FAQ page: two columns of questions, three once there is room */
+  :root .faq-wrap{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,3vw,64px) clamp(48px,4vw,96px);align-items:start}
+  :root .faq-find{grid-column:1}
+  :root .faq-count{grid-column:2;margin:0;align-self:center}
+  :root .faq-none{grid-column:1 / -1}
+  :root .faq-group{grid-column:1;grid-row:2}
+  :root .faq-group:nth-of-type(3){grid-row:3}
+  :root .faq-group:nth-of-type(4){grid-column:2;grid-row:2 / 4}
+
+  /* careers: words beside the video and beside the form */
+  :root .wrap:has(>.cr-vid),:root .cr-apply{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(48px,4vw,96px)}
+  :root .wrap:has(>.cr-vid)>.cr-head,:root .cr-apply>.cr-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;margin:0}
+  :root .cr-apply{align-items:start}
+
+  /* blog rows: title, summary, cover */
+  :root .bl-row:not(.bl-lead)>a:not(:has(.bl-cover.ph)){grid-template-columns:minmax(0,5fr) minmax(0,4fr) clamp(200px,14vw,360px) 24px;grid-template-areas:". . c go" "m m c go" "t d c go" ". . c go";grid-template-rows:1fr auto auto 1fr}
+  :root .bl-lead>a:not(:has(.bl-cover.ph)){grid-template-areas:". c go" "m c go" "t c go" "d c go" ". c go";grid-template-rows:1fr auto auto auto 1fr}
+
+  /* panel check: the three questions share the height of the readout */
+  :root .pc-form{justify-content:space-evenly}
+}
+@media (min-width:2100px){
+  :root .cs{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  :root .faq-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :root .faq-wrap .faq-group:nth-of-type(n){grid-column:auto;grid-row:2}
+}
+@media (min-width:1600px){
+  /* while searching, the matching groups close up to the left, under the search box */
+  :root .faq-wrap:has(.faq-group[hidden]) .faq-group:nth-of-type(n){grid-column:auto;grid-row:2}
+}
